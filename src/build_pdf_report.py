@@ -124,10 +124,13 @@ def main() -> None:
     tok = json.loads(Path("outputs/deep_eda/tokenizer_truncation.json").read_text())
     dev_full = json.loads(Path("outputs/deep_eda/dev_benchmark_full.json").read_text())
     hier = json.loads(Path("outputs/deep_eda/hierarchical_9to3.json").read_text())
+    ce = json.loads(Path("outputs/deep_eda/cross_encoder_baseline.json").read_text())
+    qinfo = json.loads(Path("outputs/deep_eda/question_info_type.json").read_text())
 
     abl_tbl = pd.read_csv("outputs/deep_eda/ablation_table.csv")
     dev_tbl = pd.read_csv("outputs/deep_eda/dev_benchmark_table.csv")
     ev_tbl = pd.read_csv("outputs/deep_eda/evasion_9class_stats.csv")
+    qinfo_dev_tbl = pd.read_csv("outputs/deep_eda/question_info_type_dev_errors.csv")
 
     fs = audit["format_shifts"]
     da = audit["dev_annotators"]
@@ -277,11 +280,18 @@ def main() -> None:
     story.append(styled_table(err_rows, st, col_widths=[4.4*cm, 1.1*cm, 2.7*cm, 2.2*cm, 2.2*cm, 2.2*cm, 2.4*cm], align_right_from=1))
     md_lines.append("\n" + md_table(err_rows) + "\n")
 
+    s2_m = dev_full["dev_models"]["CSE-UOI Stage 2"]["strict_mixed"]
+    s2_m2 = dev_full["dev_models"]["CSE-UOI Stage 2"]["strict_mixed_two"]
+    s2_ann = dev_full["cse_uoi_stage1_to_stage2"]["stage2_mixed_two_error_annotators"]
     add_body(
-        "<b>同答異標個案（中文意譯）：</b>"
-        "(1) <b>救回案例 Dev 119 vs 299</b>：記者問小布希「是否已與歐麥特及辛尼奧拉總理直接通話？若無，為何沒有？」。布希回答已和兩國領導層保持溝通並說明外交立場，但未正面確認是否「親自與兩位總理直接通話」。"
-        "Gold：119 為 <code>Ambivalent</code>（未答是否直接通話）、299 為 <code>Clear Reply</code>（已交代外交理由）。Stage 1 兩題皆猜 Clear Reply；Stage 2 將 119 修正為 Ambivalent，<b>成功救回</b>該回合。"
-        "(2) <b>失去案例 Dev 77 vs 171</b>：記者問「現在是否該稱伊拉克處於內戰？若還不是，門檻是什麼？」。布希回答「我們並未處於內戰」，並稱這只是宗派衝突而非內戰，但未定義具體門檻。"
+        f"<b>模型究竟怎麼錯的（CSE-UOI Stage 2 子題同判瓶頸）：</b>在 37 組同答異標回合中，Stage 2 全對 {s2_m['exact_turns']} 組、未能全對 {37 - s2_m['exact_turns']} 組，其中高達 <b>{s2_m['failed_constant']}/{37 - s2_m['exact_turns']} ({s2_m['failed_constant']/(37 - s2_m['exact_turns'])*100:.1f}%)</b> 把所有子題都判成同一類。"
+        f"若進一步限制在「恰好兩個子問題」的 24 組回合（排除題數越多越難全對的影響），Stage 2 兩題皆對 {s2_m2['exact_turns']}/24、未能全對 {24 - s2_m2['exact_turns']}/24，且失敗回合中 <b>{s2_m2['failed_constant']}/{24 - s2_m2['exact_turns']} (100%)</b> 兩題被判成同一類（其中 {s2_ann['disagreed']}/{s2_ann['failed_rows']} 筆錯題在人類標註者間也存在分歧）。"
+    )
+    add_body(
+        "<b>同答異標個案（忠於原始逐字稿意譯）：</b>"
+        "(1) <b>救回案例 Dev 119 vs 299</b>：記者問「是否已與歐麥特及辛尼奧拉總理直接通話？若無，為何沒有？」。小布希原始回答為 <code>\"Because Condi is handling those conversations, and she's doing a fine job of doing so.Yes.\"</code>"
+        "（「因為康迪（萊斯）正負責處理那些對話，而且她做得很好。Yes.」，末尾 Yes. 屬原始逐字稿拼接雜訊）。該回答僅說明交由國務卿處理的原因（故 299 為 <code>Clear Reply</code>），未正面確認總統本人是否直接通話（故 119 為 <code>Ambivalent / Implicit</code>）。Stage 1 兩題皆猜 Clear Reply；Stage 2 將 119 修正為 Ambivalent，成功救回。"
+        "(2) <b>失去案例 Dev 77 vs 171</b>：記者問「現在是否該稱伊拉克處於內戰？若還不是，門檻是什麼？」。布希回答「我們並未處於內戰」，並稱這是宗派衝突而非內戰，但未定義具體門檻。"
         "Gold：171 為 <code>Clear Reply</code>、77 為 <code>Ambivalent</code>。Stage 1 兩題皆答對；Stage 2 將 171 誤改為 Ambivalent，導致該回合從全對變成失分。"
     )
 
@@ -289,11 +299,14 @@ def main() -> None:
 
     # Section 4: Truncation & GPU Evidence
     add_h1("四、Tokenizer 截斷與 RTX 3090 GPU 候選證據位置（P0 修正）")
+    tr_ft = tr_g["only_second_512_candidate_status_among_gt512"]["fully_truncated"]
+    dv_ft = dv_g["only_second_512_candidate_status_among_gt512"]["fully_truncated"]
+    ev_ft = ev_g["only_second_512_candidate_status_among_gt512"]["fully_truncated"]
     tok_tbl = [
         ["切分 (每列完整輸入)", "中位 Toks", "P90 Toks", ">512 列數", "完整保留", "部分截斷", "完全截斷 (only_second)"],
-        ["Train (n=3,448)", f"{tr_rob['median']:.0f}", f"{tr_rob['p90']:.0f}", f"{tr_rob['gt_512_count']} ({tr_rob['gt_512_pct']}%)", f"{tr_g['only_second_512_candidate_status_among_gt512']['fully_retained']}", f"{tr_g['only_second_512_candidate_status_among_gt512']['partially_truncated']}", f"{tr_g['only_second_512_candidate_status_among_gt512']['fully_truncated']} ({tr_g['best_sent_after_512_among_gt512_pct']}%)"],
-        ["Dev (n=308)", f"{dv_rob['median']:.0f}", f"{dv_rob['p90']:.0f}", f"{dv_rob['gt_512_count']} ({dv_rob['gt_512_pct']}%)", f"{dv_g['only_second_512_candidate_status_among_gt512']['fully_retained']}", f"{dv_g['only_second_512_candidate_status_among_gt512']['partially_truncated']}", f"{dv_g['only_second_512_candidate_status_among_gt512']['fully_truncated']} ({dv_g['best_sent_after_512_among_gt512_pct']}%)"],
-        ["Eval Clean (n=237)", f"{ev_rob['median']:.0f}", f"{ev_rob['p90']:.0f}", f"{ev_rob['gt_512_count']} ({ev_rob['gt_512_pct']}%)", f"{ev_g['only_second_512_candidate_status_among_gt512']['fully_retained']}", f"{ev_g['only_second_512_candidate_status_among_gt512']['partially_truncated']}", f"{ev_g['only_second_512_candidate_status_among_gt512']['fully_truncated']} ({ev_g['best_sent_after_512_among_gt512_pct']}%)"],
+        ["Train (n=3,448)", f"{tr_rob['median']:.0f}", f"{tr_rob['p90']:.0f}", f"{tr_rob['gt_512_count']} ({tr_rob['gt_512_pct']}%)", f"{tr_g['only_second_512_candidate_status_among_gt512']['fully_retained']}", f"{tr_g['only_second_512_candidate_status_among_gt512']['partially_truncated']}", f"{tr_ft} ({tr_ft/tr_g['gt_512_rows']*100:.2f}%)"],
+        ["Dev (n=308)", f"{dv_rob['median']:.0f}", f"{dv_rob['p90']:.0f}", f"{dv_rob['gt_512_count']} ({dv_rob['gt_512_pct']}%)", f"{dv_g['only_second_512_candidate_status_among_gt512']['fully_retained']}", f"{dv_g['only_second_512_candidate_status_among_gt512']['partially_truncated']}", f"{dv_ft} ({dv_ft/dv_g['gt_512_rows']*100:.2f}%)"],
+        ["Eval Clean (n=237)", f"{ev_rob['median']:.0f}", f"{ev_rob['p90']:.0f}", f"{ev_rob['gt_512_count']} ({ev_rob['gt_512_pct']}%)", f"{ev_g['only_second_512_candidate_status_among_gt512']['fully_retained']}", f"{ev_g['only_second_512_candidate_status_among_gt512']['partially_truncated']}", f"{ev_ft} ({ev_ft/ev_g['gt_512_rows']*100:.2f}%)"],
     ]
     story.append(styled_table(tok_tbl, st, col_widths=[2.9*cm, 1.8*cm, 1.8*cm, 2.5*cm, 1.9*cm, 1.9*cm, 4.4*cm], align_right_from=1))
     md_lines.append("\n" + md_table(tok_tbl) + "\n")
@@ -311,22 +324,49 @@ def main() -> None:
         f"相較 <code>a_only_tfidf</code>（0.5000，416 全對率 <b>0%</b>）差值 +0.0073（95% CI [{boot_tr['tfidf_basic_vs_a_only_tfidf']['lower95']:+.4f}, {boot_tr['tfidf_basic_vs_a_only_tfidf']['upper95']:+.4f}]），而 <code>tfidf+adapted</code>（0.5005）未再帶來增益。"
     )
 
-    h_rows = [["Train URL 5-Fold (TF-IDF+basic)", "Macro-F1", "Clear F1", "Ambiv F1", "NonRep F1", "416 全對率", "480 誤分歧"]]
-    for mk in ["direct_3class_balanced", "direct_3class_unweighted", "hier_9to3_balanced", "hier_9to3_unweighted"]:
+    h_rows = [["Train URL 5-Fold (TF-IDF+basic / CE)", "Macro-F1", "Clear F1", "Ambiv F1", "NonRep F1", "416 全對", "416 失敗同判", "480 誤分歧"]]
+    for mk in ["direct3", "balanced9", "balanced9_parent_prior", "balanced3_weights_on9"]:
         r = hier["models"][mk]
-        h_rows.append([mk, f"{r['macro_f1']:.5f}", f"{r['clear_reply_f1']:.4f}", f"{r['ambivalent_f1']:.4f}", f"{r['non_reply_f1']:.4f}", f"{r['mixed416_exact_rate']*100:.2f}%", f"{r['same480_false_div_rate']*100:.2f}%"])
-    story.append(styled_table(h_rows, st, col_widths=[4.6*cm, 2.0*cm, 2.0*cm, 2.0*cm, 2.0*cm, 2.3*cm, 2.3*cm], align_right_from=1))
+        h_rows.append([
+            mk, f"{r['macro_f1']:.4f}", f"{r['clear_reply_f1']:.3f}", f"{r['ambivalent_f1']:.3f}",
+            f"{r['non_reply_f1']:.3f}", f"{r['mixed416_exact_turns']}/416", f"{r['mixed416_failed_constant']}/{416 - r['mixed416_exact_turns']}", f"{r['same480_false_div_turns']}/480"
+        ])
+    ce_tr = ce["train_url_5fold_oof"]
+    ce_dv = ce["dev_5fold_ensemble"]
+    h_rows.append([
+        "RoBERTa-base CE (Train 5F OOF)", f"{ce_tr['macro_f1']:.4f}", f"{ce_tr['per_class_f1']['Clear Reply']:.3f}",
+        f"{ce_tr['per_class_f1']['Ambivalent']:.3f}", f"{ce_tr['per_class_f1']['Clear Non-Reply']:.3f}",
+        f"{ce_tr['strict_mixed']['exact_turns']}/416", f"{ce_tr['strict_mixed']['failed_constant']}/{416 - ce_tr['strict_mixed']['exact_turns']}", f"{ce_tr['strict_same']['varied_turns']}/480"
+    ])
+    story.append(styled_table(h_rows, st, col_widths=[4.4*cm, 1.7*cm, 1.7*cm, 1.7*cm, 1.7*cm, 1.8*cm, 2.2*cm, 2.0*cm], align_right_from=1))
     md_lines.append("\n" + md_table(h_rows) + "\n")
+    hb = hier["paired_bootstrap"]
+    ce_b = ce["train_oof_bootstrap_vs_tfidf_basic"]
     add_body(
-        f"<b>TeleAI 9→3 實驗結論：</b>在線性模型下，<code>hier_9to3_balanced</code>（0.4127）與 <code>unweighted</code>（0.4144）皆顯著落後直接三分類（-0.0946，95% CI [{hier['paired_bootstrap']['hier_balanced_vs_direct_balanced']['lower95']:.4f}, {hier['paired_bootstrap']['hier_balanced_vs_direct_balanced']['upper95']:.4f}]）："
-        "平衡權重使五個 Ambivalent 子類機率加總壓垮 Clear Reply（F1 僅 0.1001），不加權則壓垮罕見 Non-Reply（F1 0.1570）。這說明 9→3 階層推論需依賴高準確率的微調 Transformer，而非線性分類器。"
+        f"<b>九轉三類別權重修正（關鍵消融）：</b>九分類結構中 Clear/Ambiv/NonRep 分別含 1/5/3 個細類，使用 <code>class_weight='balanced'</code> 會讓三大類隱含總權重變成 <b>1:5:3</b>，導致 <code>balanced9</code> 僅得 0.4127。"
+        f"將九分類樣本權重改依三大類等權（<code>balanced3_weights_on9</code>）後，Macro-F1 躍升至 <b>{hier['models']['balanced3_weights_on9']['macro_f1']:.4f}</b>（較 <code>balanced9</code> +{hb['balanced3_weights_on9_vs_balanced9']['delta']:.4f}, 95% CI [{hb['balanced3_weights_on9_vs_balanced9']['lower95']:+.4f}, {hb['balanced3_weights_on9_vs_balanced9']['upper95']:+.4f}]；"
+        f"較 <code>direct3</code> +{hb['balanced3_weights_on9_vs_direct3']['delta']:.4f}, 95% CI [{hb['balanced3_weights_on9_vs_direct3']['lower95']:+.4f}, {hb['balanced3_weights_on9_vs_direct3']['upper95']:+.4f}]），推翻「九轉三必須依賴 Transformer」之推論。"
     )
-    add_figure(story, Path("outputs/figures/fig5_gpu_embedding_space.png"), "圖 5：BGE-base QA 交互向量 UMAP 投影與九細類語意相似度分布。", st)
+    add_body(
+        f"<b>RTX 3090 GPU Cross-Encoder 基準（RoBERTa-base, 5-Fold）：</b>在 Train 5-Fold OOF 達 <b>{ce_tr['macro_f1']:.4f}</b>（較 <code>direct3</code> +{ce_b['delta']:.4f}, 95% CI [{ce_b['lower95']:+.4f}, {ce_b['upper95']:+.4f}]），且 480 同標誤分歧大幅降至 <b>{ce_tr['strict_same']['varied_turns']}/480 ({ce_tr['strict_same']['varied_turns']/480*100:.1f}%)</b>；"
+        f"於 Dev (n=308) 5-Fold 整合達 <b>{ce_dv['macro_f1']:.4f}</b>（同標誤分歧僅 {ce_dv['strict_same']['varied_turns']}/49）。然而，在 416 組異標回合僅對 <b>{ce_tr['strict_mixed']['exact_turns']}/416 (3.8%)</b>、Dev 37 組僅對 <b>{ce_dv['strict_mixed']['exact_turns']}/37 (8.1%)</b>，"
+        f"失敗回合中高達 <b>{ce_tr['strict_mixed']['failed_constant']}/{416 - ce_tr['strict_mixed']['exact_turns']} (92.5%)</b>（Dev {ce_dv['strict_mixed']['failed_constant']}/{37 - ce_dv['strict_mixed']['exact_turns']} = 97.1%）全判成同一類——實證標準 CE 仍嚴重依賴回答而忽略指定子問題！"
+    )
+    add_figure(story, Path("outputs/figures/fig8_cross_encoder_weights_infotype.png"), "圖 8：九轉三權重消融、RoBERTa-base Cross-Encoder 子題同判瓶頸，以及 Dev 依問題資訊類型的錯誤分布。", st, width_cm=14.6)
+    md_lines.append("\n![圖 8](../outputs/figures/fig8_cross_encoder_weights_infotype.png)\n")
 
-    # Section 6: Roadmap
-    add_h1("六、建模組優先實驗建議（P5 交接）")
-    add_body("1. <b>第一優先｜Cross-Encoder 子問題敏感度訓練：</b>使用固定 <code>outputs/handoff/folds_url_5fold.csv</code>，以相同 <code>DeBERTa-v3-base</code> / <code>RoBERTa-large</code> 比較「標準 Cross-Entropy」與「同回合子題 Hard-Negative 對比訓練」，同時監控 416/37 異標全對率與 480/49 同標誤分歧率。")
-    add_body("2. <b>第二優先｜長回答證據保留對照：</b>針對超過 512 tokens 的長回答，比較「從頭截斷」、「問句引導選句」、「SG-UniBuc-NLP 表示向量 Max-Pooling」與「AI@UMS 視窗機率平均」，並可參考 SyntaxMind 標註問題要求的資訊類型（時間/數量/理由/是非）。")
+    # Section 6: 2x2 Factorial Roadmap
+    add_h1("六、期末專題定位與 2×2 實驗路線圖（A/B/C/D）")
+    add_body("<b>專題主線定位：</b><i>Subquestion-Aware Political Evasion Detection（政治人物迴避偵測中的子問題辨識能力）</i>——核心研究問題為「能否讓模型在面對同一段回答時，更準確地辨別哪些子問題有被回答，同時避免對原本應該同標的子問題過度區分？」。")
+    road_tbl = [
+        ["實驗組別", "Cross-Encoder", "同答異標配對損失", "資訊類型特徵/提示", "研究目的與優先順序"],
+        ["A (已完成基準)", "Yes", "—", "—", "建立深層基準（已實證 RoBERTa-base 存在 92.5% 失敗同判）"],
+        ["B (最優先核心)", "Yes", "Yes", "—", "加入 L = L_CE + λ L_pair（含同標控制組），直接攻克子題同判"],
+        ["C (獨立消融)", "Yes", "—", "Yes", "獨立驗證時間/數量/理由/方法等資訊類型對降低 ~20% 錯誤率之貢獻"],
+        ["D (完整整合)", "Yes", "Yes", "Yes", "驗證配對訓練與資訊類型之互補性；長回答選句/滑窗視 A/B 結果再測"],
+    ]
+    story.append(styled_table(road_tbl, st, col_widths=[2.6*cm, 2.1*cm, 2.6*cm, 2.6*cm, 7.3*cm], align_right_from=None))
+    md_lines.append("\n" + md_table(road_tbl) + "\n")
 
     doc.build(story)
     out_md.write_text("\n".join(md_lines), encoding="utf-8")

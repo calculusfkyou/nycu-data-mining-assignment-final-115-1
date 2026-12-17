@@ -18,14 +18,13 @@
 3. **CSE-UOI Stage 1 → Stage 2 Audit (`code/dcg_stage2.py`)**:
    - `_DCG` triggered on `100` rows (using Gemini output length + Grok consensus, *not* president answer length), changing **33 predictions — all to `Ambivalent`** (`20` fixed, `13` broken, net `+7`).
    - It halved `strict_same` false divergence (`13/49 → 7/49`, 5,000-URL bootstrap `-12.2 pp`, 95% CI `[-24.2%, 0.0%]`), but `strict_mixed` exact turns slipped (`19/37 → 18/37`; rescued `5`, lost `6`, 95% CI `[-20.5%, +12.2%]`).
-4. **Validation Split Leakage & Train URL 5-Fold OOF**:
-   - Across 3 seeds (`QA TF-IDF`), `Random Stratified` leaks **59.41%** of validation rows from training turns (`0.5381` vs `0.4840` for `Group by URL`).
-   - On fixed URL 5-fold OOF, `tfidf+basic` = **0.50727** (`60/416` exact, `156/480 = 32.5%` false div) beats `qa_tfidf` (`+0.0224`, 95% CI `[+0.0074, +0.0380]`), whereas `a_only_tfidf` (`0.5000`) gets **0/416 (0%)** exact turns.
-5. **Truncation (`only_second`, 512) & RTX 3090 GPU Evidence Position (`BAAI/bge-base-en-v1.5`)**:
-   - **28.57%** of Train (`985/3,448`) and **32.47%** of Dev (`100/308`) exceed 512 RoBERTa tokens. Under `truncation="only_second", max_length=512`, **218/985** Train `>512` candidate evidence sentences are `fully_truncated` and `102/985` are `partially_truncated`.
-   - Frozen `BGE-base + LR` scores **0.4875** (vs `tfidf+basic` `0.5073`, 95% CI `[-0.0448, +0.0047]`).
-6. **TeleAI-Style 9→3 Hierarchical Baseline (Train URL 5-Fold)**:
-   - Under linear `TF-IDF+basic`, 9→3 probability summation (`0.4127` balanced / `0.4144` unweighted) significantly underperforms direct 3-class (`0.5073`, `-0.0946`, 95% CI `[-0.1154, -0.0735]`).
+   - Crucially, **15/19 (78.9%)** of Stage 2's failed `strict_mixed` turns and **11/11 (100%)** of its failed two-question `strict_mixed_two` turns (`8/11` with human annotator disagreement) predicted the **same class for every sub-question**.
+4. **RTX 3090 GPU `RoBERTa-base` Cross-Encoder & Question Info-Type Analysis**:
+   - Fine-tuned `roberta-base` (`truncation="only_second", max_length=512`, balanced CE) achieves **0.5346** Train URL 5-Fold OOF (`+0.0273` vs `direct3`, 95% CI `[-0.0002, +0.0539]`) and **0.5641** on Dev (`5-fold ensemble`), with low `strict_same` false divergence (`38/480 = 7.9%` Train, `2/49 = 4.1%` Dev) — yet **370/400 (92.5%)** of failed Train mixed turns and **33/34 (97.1%)** of failed Dev mixed turns collapse to constant predictions!
+   - By question info-type on Dev, `CSE-UOI Stage 2` errors are lowest on `Yes/No` (`12.0%`) and ~1.6–2× higher on `Method/How` (`23.5%`), `Reason/Why` (`22.2%`), `Entity/Fact` (`19.6%`), and `Time/When` (`19.1%`).
+5. **Truncation (`only_second`, 512) & 9→3 Parent-Class Weight Fix**:
+   - **28.57%** of Train (`985/3,448`) and **32.47%** of Dev (`100/308`) exceed 512 RoBERTa tokens; **218/985 (22.13%)** Train candidate evidence sentences are `fully_truncated` under `truncation="only_second"`.
+   - Fixing 9-class `class_weight="balanced"` (implicit `1:5:3` coarse weights, `0.4127`) to equal 3-parent-class sample weights (`balanced3_weights_on9`) jumps Macro-F1 to **0.5112** (`+0.0985`, 95% CI `[+0.0769, +0.1197]`; `+0.0039` vs `direct3`, 95% CI `[-0.0071, +0.0139]`).
 
 ---
 

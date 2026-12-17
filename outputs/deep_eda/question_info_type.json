@@ -1,0 +1,138 @@
+{
+  "train_by_info_type": [
+    {
+      "info_type": "Yes/No",
+      "train_n": 1297,
+      "train_pct": 37.62,
+      "clear_reply_pct": 30.84,
+      "ambivalent_pct": 58.37,
+      "non_reply_pct": 10.79,
+      "tfidf_basic_err_pct": 42.71,
+      "roberta_ce_err_pct": 43.72
+    },
+    {
+      "info_type": "Entity/Fact",
+      "train_n": 1500,
+      "train_pct": 43.5,
+      "clear_reply_pct": 31.53,
+      "ambivalent_pct": 57.27,
+      "non_reply_pct": 11.2,
+      "tfidf_basic_err_pct": 43.4,
+      "roberta_ce_err_pct": 46.67
+    },
+    {
+      "info_type": "Method/How",
+      "train_n": 181,
+      "train_pct": 5.25,
+      "clear_reply_pct": 26.52,
+      "ambivalent_pct": 66.85,
+      "non_reply_pct": 6.63,
+      "tfidf_basic_err_pct": 42.54,
+      "roberta_ce_err_pct": 49.72
+    },
+    {
+      "info_type": "Reason/Why",
+      "train_n": 165,
+      "train_pct": 4.79,
+      "clear_reply_pct": 27.88,
+      "ambivalent_pct": 64.85,
+      "non_reply_pct": 7.27,
+      "tfidf_basic_err_pct": 37.58,
+      "roberta_ce_err_pct": 53.33
+    },
+    {
+      "info_type": "Time/When",
+      "train_n": 260,
+      "train_pct": 7.54,
+      "clear_reply_pct": 28.46,
+      "ambivalent_pct": 65.0,
+      "non_reply_pct": 6.54,
+      "tfidf_basic_err_pct": 40.38,
+      "roberta_ce_err_pct": 41.15
+    },
+    {
+      "info_type": "Quantity/HowMuch",
+      "train_n": 45,
+      "train_pct": 1.31,
+      "clear_reply_pct": 24.44,
+      "ambivalent_pct": 60.0,
+      "non_reply_pct": 15.56,
+      "tfidf_basic_err_pct": 46.67,
+      "roberta_ce_err_pct": 44.44
+    }
+  ],
+  "dev_errors_by_info_type": [
+    {
+      "info_type": "Yes/No",
+      "dev_n": 108,
+      "dev_pct": 35.06,
+      "clear_reply_pct": 18.52,
+      "Local TF-IDF+basic": 44.44,
+      "RoBERTa-base (5F Ens)": 31.48,
+      "CLaC Encoder": 22.22,
+      "CLaC Prompt": 13.89,
+      "CSE-UOI Stage 1": 17.59,
+      "CSE-UOI Stage 2": 12.04
+    },
+    {
+      "info_type": "Entity/Fact",
+      "dev_n": 143,
+      "dev_pct": 46.43,
+      "clear_reply_pct": 32.87,
+      "Local TF-IDF+basic": 43.36,
+      "RoBERTa-base (5F Ens)": 39.86,
+      "CLaC Encoder": 25.87,
+      "CLaC Prompt": 21.68,
+      "CSE-UOI Stage 1": 18.18,
+      "CSE-UOI Stage 2": 19.58
+    },
+    {
+      "info_type": "Method/How",
+      "dev_n": 17,
+      "dev_pct": 5.52,
+      "clear_reply_pct": 23.53,
+      "Local TF-IDF+basic": 29.41,
+      "RoBERTa-base (5F Ens)": 29.41,
+      "CLaC Encoder": 17.65,
+      "CLaC Prompt": 35.29,
+      "CSE-UOI Stage 1": 41.18,
+      "CSE-UOI Stage 2": 23.53
+    },
+    {
+      "info_type": "Reason/Why",
+      "dev_n": 18,
+      "dev_pct": 5.84,
+      "clear_reply_pct": 27.78,
+      "Local TF-IDF+basic": 27.78,
+      "RoBERTa-base (5F Ens)": 44.44,
+      "CLaC Encoder": 33.33,
+      "CLaC Prompt": 16.67,
+      "CSE-UOI Stage 1": 22.22,
+      "CSE-UOI Stage 2": 22.22
+    },
+    {
+      "info_type": "Time/When",
+      "dev_n": 21,
+      "dev_pct": 6.82,
+      "clear_reply_pct": 14.29,
+      "Local TF-IDF+basic": 42.86,
+      "RoBERTa-base (5F Ens)": 42.86,
+      "CLaC Encoder": 19.05,
+      "CLaC Prompt": 19.05,
+      "CSE-UOI Stage 1": 19.05,
+      "CSE-UOI Stage 2": 19.05
+    },
+    {
+      "info_type": "Quantity/HowMuch",
+      "dev_n": 1,
+      "dev_pct": 0.32,
+      "clear_reply_pct": 0.0,
+      "Local TF-IDF+basic": 0.0,
+      "RoBERTa-base (5F Ens)": 0.0,
+      "CLaC Encoder": 0.0,
+      "CLaC Prompt": 0.0,
+      "CSE-UOI Stage 1": 0.0,
+      "CSE-UOI Stage 2": 0.0
+    }
+  ]
+}

@@ -44,6 +44,7 @@
         "exact_rate": 0.0,
         "constant_turns": 37,
         "varied_turns": 0,
+        "failed_constant": 37,
         "alignment_delta": 0.0
       },
       "strict_mixed_two": {
@@ -55,6 +56,7 @@
         "exact_rate": 0.0,
         "constant_turns": 24,
         "varied_turns": 0,
+        "failed_constant": 24,
         "alignment_delta": 0.0
       },
       "strict_same": {
@@ -66,6 +68,7 @@
         "exact_rate": 0.8367,
         "constant_turns": 49,
         "varied_turns": 0,
+        "failed_constant": 8,
         "alignment_delta": 0.0
       }
     },
@@ -108,6 +111,7 @@
         "exact_rate": 0.1081,
         "constant_turns": 14,
         "varied_turns": 23,
+        "failed_constant": 14,
         "alignment_delta": 0.0209
       },
       "strict_mixed_two": {
@@ -119,6 +123,7 @@
         "exact_rate": 0.0833,
         "constant_turns": 13,
         "varied_turns": 11,
+        "failed_constant": 13,
         "alignment_delta": 0.0
       },
       "strict_same": {
@@ -130,6 +135,7 @@
         "exact_rate": 0.2857,
         "constant_turns": 23,
         "varied_turns": 26,
+        "failed_constant": 9,
         "alignment_delta": 0.0
       }
     },
@@ -172,6 +178,7 @@
         "exact_rate": 0.0,
         "constant_turns": 37,
         "varied_turns": 0,
+        "failed_constant": 37,
         "alignment_delta": 0.0
       },
       "strict_mixed_two": {
@@ -183,6 +190,7 @@
         "exact_rate": 0.0,
         "constant_turns": 24,
         "varied_turns": 0,
+        "failed_constant": 24,
         "alignment_delta": 0.0
       },
       "strict_same": {
@@ -194,6 +202,7 @@
         "exact_rate": 0.4898,
         "constant_turns": 49,
         "varied_turns": 0,
+        "failed_constant": 25,
         "alignment_delta": 0.0
       }
     },
@@ -236,6 +245,7 @@
         "exact_rate": 0.1351,
         "constant_turns": 23,
         "varied_turns": 14,
+        "failed_constant": 23,
         "alignment_delta": 0.0238
       },
       "strict_mixed_two": {
@@ -247,6 +257,7 @@
         "exact_rate": 0.1667,
         "constant_turns": 16,
         "varied_turns": 8,
+        "failed_constant": 16,
         "alignment_delta": 0.0208
       },
       "strict_same": {
@@ -258,6 +269,7 @@
         "exact_rate": 0.4286,
         "constant_turns": 32,
         "varied_turns": 17,
+        "failed_constant": 11,
         "alignment_delta": 0.0
       }
     },
@@ -300,6 +312,7 @@
         "exact_rate": 0.2162,
         "constant_turns": 17,
         "varied_turns": 20,
+        "failed_constant": 17,
         "alignment_delta": 0.0861
       },
       "strict_mixed_two": {
@@ -311,6 +324,7 @@
         "exact_rate": 0.2083,
         "constant_turns": 13,
         "varied_turns": 11,
+        "failed_constant": 13,
         "alignment_delta": 0.0833
       },
       "strict_same": {
@@ -322,6 +336,7 @@
         "exact_rate": 0.4694,
         "constant_turns": 29,
         "varied_turns": 20,
+        "failed_constant": 6,
         "alignment_delta": 0.0
       }
     },
@@ -364,6 +379,7 @@
         "exact_rate": 0.2162,
         "constant_turns": 17,
         "varied_turns": 20,
+        "failed_constant": 17,
         "alignment_delta": 0.0733
       },
       "strict_mixed_two": {
@@ -375,6 +391,7 @@
         "exact_rate": 0.2083,
         "constant_turns": 14,
         "varied_turns": 10,
+        "failed_constant": 14,
         "alignment_delta": 0.0729
       },
       "strict_same": {
@@ -386,6 +403,7 @@
         "exact_rate": 0.3878,
         "constant_turns": 26,
         "varied_turns": 23,
+        "failed_constant": 7,
         "alignment_delta": 0.0
       }
     },
@@ -428,6 +446,7 @@
         "exact_rate": 0.2162,
         "constant_turns": 17,
         "varied_turns": 20,
+        "failed_constant": 17,
         "alignment_delta": 0.0678
       },
       "strict_mixed_two": {
@@ -439,6 +458,7 @@
         "exact_rate": 0.2083,
         "constant_turns": 13,
         "varied_turns": 11,
+        "failed_constant": 13,
         "alignment_delta": 0.0833
       },
       "strict_same": {
@@ -450,6 +470,7 @@
         "exact_rate": 0.3469,
         "constant_turns": 24,
         "varied_turns": 25,
+        "failed_constant": 7,
         "alignment_delta": 0.0
       }
     },
@@ -492,6 +513,7 @@
         "exact_rate": 0.5135,
         "constant_turns": 11,
         "varied_turns": 26,
+        "failed_constant": 11,
         "alignment_delta": 0.2665
       },
       "strict_mixed_two": {
@@ -503,6 +525,7 @@
         "exact_rate": 0.5833,
         "constant_turns": 8,
         "varied_turns": 16,
+        "failed_constant": 8,
         "alignment_delta": 0.2813
       },
       "strict_same": {
@@ -514,6 +537,7 @@
         "exact_rate": 0.7143,
         "constant_turns": 36,
         "varied_turns": 13,
+        "failed_constant": 1,
         "alignment_delta": 0.0
       }
     },
@@ -556,6 +580,7 @@
         "exact_rate": 0.4865,
         "constant_turns": 15,
         "varied_turns": 22,
+        "failed_constant": 15,
         "alignment_delta": 0.2582
       },
       "strict_mixed_two": {
@@ -567,6 +592,7 @@
         "exact_rate": 0.5417,
         "constant_turns": 11,
         "varied_turns": 13,
+        "failed_constant": 11,
         "alignment_delta": 0.2708
       },
       "strict_same": {
@@ -578,6 +604,7 @@
         "exact_rate": 0.8367,
         "constant_turns": 42,
         "varied_turns": 7,
+        "failed_constant": 1,
         "alignment_delta": 0.0
       }
     },
@@ -620,6 +647,7 @@
         "exact_rate": 0.1892,
         "constant_turns": 30,
         "varied_turns": 7,
+        "failed_constant": 30,
         "alignment_delta": 0.0842
       },
       "strict_mixed_two": {
@@ -631,6 +659,7 @@
         "exact_rate": 0.2083,
         "constant_turns": 19,
         "varied_turns": 5,
+        "failed_constant": 19,
         "alignment_delta": 0.1042
       },
       "strict_same": {
@@ -642,6 +671,7 @@
         "exact_rate": 0.8367,
         "constant_turns": 44,
         "varied_turns": 5,
+        "failed_constant": 3,
         "alignment_delta": 0.0
       }
     },
@@ -684,6 +714,7 @@
         "exact_rate": 0.3784,
         "constant_turns": 16,
         "varied_turns": 21,
+        "failed_constant": 16,
         "alignment_delta": 0.1877
       },
       "strict_mixed_two": {
@@ -695,6 +726,7 @@
         "exact_rate": 0.4167,
         "constant_turns": 13,
         "varied_turns": 11,
+        "failed_constant": 13,
         "alignment_delta": 0.1875
       },
       "strict_same": {
@@ -706,6 +738,7 @@
         "exact_rate": 0.7959,
         "constant_turns": 41,
         "varied_turns": 8,
+        "failed_constant": 2,
         "alignment_delta": 0.0
       }
     }
@@ -795,6 +828,12 @@
       "lost_turn_keys": [
         "https://www.presidency.ucsb.edu/documents/the-presidents-news-conference-with-president-vladimir-v-putin-russia-strelna-russia\u0001q. have you discussed proliferation of weapons of mass destruction and missile delivery, and what are the results of your talks?\u0001we sure have. we talked about our concerns about developing a nuclear weapon or having the capacity to make a nuclear weapon, and we talked about north korea. and the results of our talks are that we agree that we've got to work together to send a common message to both that there is a better way forward for these leaders.and so we're working with russia and our partners to develop security council resolutions that will send a clear message. one thing is for certain, that if the ians see that the united states and russia are working together on this issue, they'll understand the seriousness of our intent.and so we spent time talking about the issue—sure did. we understand that a grave threat that faces countries like america and russia would be—is the ability of a terrorist organization to end up with a weapon of mass destruction. both nations have had to deal with terrorism; both nations know what it's like to see people blown up. russia suffered through one of the most horrible terrorist incidents in modern mankind, which is beslan, where terrorists are willing to kill young children to achieve political objectives. and the president and i understand that when you make that kind of attitude with a weapon of mass destruction, you could be talking about greater catastrophe. and so we spent a lot of time talking about it.i think relations between the united states and russia are very good. there's a lot of skeptics on both sides of the equation as to whether or not the relationship is good. we've got people in russia questioning u.s. motives, people in america questioning russian motives. but that's what happens when you have—when you're big nations that have got influence, where you've got leaders willing to make tough decisions. and i would characterize, from my perspective, that our relationship is strong and necessary. that's the point i want to make to you, that a strong relationship will make the world a better place, in my judgment, because we'll be better able to confront the current problems that face us all. i have already mentioned that we will not participate in any crusades, in any holy alliances. this is true. i reaffirm our position in this matter. but our common goal is to make the world a more secure place, and certainly we'll be working with all our partners, including the united states, in order to address this problem. it is for this reason that we are joining our efforts with other g-8 countries.and i have to say that this is not some kind of plot against a particular country, where a certain problem emerges, be it missile or nuclear proliferation. we are seeking not only for the possibility of controlling this or that process; we are seeking opportunities for ensuring their legal access to nuclear technology. it is to this end that we have adopted our joint initiative on the creation of international centers for uranium enrichment and reprocessing of spent nuclear fuel. these are not unilateral actions aimed at trying to block somebody's access to something. this is a search for solutions that could ensure development in the world, at the same time would make the development secure in terms of nuclear nonproliferation and missile nonproliferation.we're satisfied with the level of exchanges at the working level, which we have achieved in terms of bilateral cooperation. at the summit's end, in the context of the u.n. security council, we will continue our work tonight and tomorrow in the course of our discussion with our partners who are arriving in st. petersburg."
       ]
+    },
+    "stage2_mixed_two_error_annotators": {
+      "failed_rows": 11,
+      "disagreed": 8,
+      "unanimous": 3,
+      "unknown": 0
     },
     "dcg_audit": {
       "dcg_triggered_rows": 100,

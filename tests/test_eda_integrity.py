@@ -82,6 +82,17 @@ def test_a_only_zero_exact_and_stage2_reconcile() -> None:
     s1_ex = dev_full["dev_models"]["CSE-UOI Stage 1"]["strict_mixed"]["exact_turns"]
     s2_ex = dev_full["dev_models"]["CSE-UOI Stage 2"]["strict_mixed"]["exact_turns"]
     assert s2_ex - s1_ex == mt["net_exact_delta"] == (mt["rescued_exact"] - mt["lost_exact"]), "Turn transition reconciliation failed"
+    assert dev_full["dev_models"]["CSE-UOI Stage 2"]["strict_mixed"]["failed_constant"] == 15, "Expected 15/19 failed_constant on Stage 2"
+    assert dev_full["dev_models"]["CSE-UOI Stage 2"]["strict_mixed_two"]["failed_constant"] == 11, "Expected 11/11 failed_constant on Stage 2 two-Q"
+
+
+def test_weights_and_truncation_checks() -> None:
+    hier = json.loads(Path("outputs/deep_eda/hierarchical_9to3.json").read_text())
+    assert hier["models"]["balanced3_weights_on9"]["macro_f1"] > 0.51, "Expected balanced3_weights_on9 > 0.51"
+    gpu = json.loads(Path("outputs/deep_eda/gpu_embedding_eda.json").read_text())
+    tr = gpu["truncation_evidence_risk"]["train"]
+    assert tr["gt_512_rows"] == 985
+    assert tr["only_second_512_candidate_status_among_gt512"]["fully_truncated"] == 218
 
 
 if __name__ == "__main__":
@@ -89,4 +100,5 @@ if __name__ == "__main__":
     test_index_validation_guards()
     test_permutation_invariance()
     test_a_only_zero_exact_and_stage2_reconcile()
-    print("ALL 4 INTEGRITY TESTS PASSED!")
+    test_weights_and_truncation_checks()
+    print("ALL 5 INTEGRITY TESTS PASSED!")

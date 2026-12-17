@@ -561,6 +561,77 @@ def fig7_dev_benchmark_and_stage2(dev_tbl: pd.DataFrame, dev_full: dict, out_dir
     plt.close(fig)
 
 
+def fig8_cross_encoder_weights_infotype(hier: dict, ce_json: dict, info_tbl: pd.DataFrame, out_dir: Path) -> None:
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.2, 5.5), gridspec_kw={"width_ratios": [1.15, 1.1]})
+
+    # Left: 9->3 Weight Fix + RoBERTa-base Cross-Encoder on Train URL 5-Fold OOF
+    hm = hier["models"]
+    ce_tr = ce_json["train_url_5fold_oof"]
+    models = [
+        ("balanced9\n(1:5:3 隱含權重)", hm["balanced9"]["macro_f1"], hm["balanced9"]["mixed416_exact_rate"] * 100, "#E76F51"),
+        ("balanced9 + prior\n(事後機率調整)", hm["balanced9_parent_prior"]["macro_f1"], hm["balanced9_parent_prior"]["mixed416_exact_rate"] * 100, "#E9A03B"),
+        ("direct3\n(直接三分類)", hm["direct3"]["macro_f1"], hm["direct3"]["mixed416_exact_rate"] * 100, "#457B9D"),
+        ("balanced3_on_9\n(三大類等權 9→3)", hm["balanced3_weights_on9"]["macro_f1"], hm["balanced3_weights_on9"]["mixed416_exact_rate"] * 100, "#2A9D8F"),
+        ("RoBERTa-base CE\n(RTX 3090, 5F OOF)", ce_tr["macro_f1"], ce_tr["strict_mixed"]["exact_rate"] * 100, "#1D3557"),
+    ]
+    names = [m[0] for m in models]
+    f1s = [m[1] for m in models]
+    ex_r = [m[2] for m in models]
+    cols = [m[3] for m in models]
+
+    y = np.arange(len(models))
+    bars = ax1.barh(y, f1s, height=0.55, color=cols, alpha=0.92)
+    for bar, v, ex in zip(bars, f1s, ex_r):
+        ax1.text(v + 0.008, bar.get_y() + bar.get_height() / 2, f"F1={v:.4f} | 416全對={ex:.1f}%", va="center", fontsize=8.3)
+
+    ax1.set_yticks(y)
+    ax1.set_yticklabels(names, fontsize=8.8)
+    ax1.set_xlim(0, 0.80)
+    ax1.set_ylim(-1.15, 4.55)
+    ax1.set_xlabel("Train URL 5-Fold Pooled OOF Macro-F1", fontsize=9.8)
+    ax1.set_title("9→3 權重修正與 RoBERTa-base Cross-Encoder 基準", fontsize=11.2, fontweight="bold")
+    ax1.grid(axis="x", linestyle="--", alpha=0.35)
+    ax1.spines[["top", "right"]].set_visible(False)
+
+    ax1.text(
+        0.02, 0.02,
+        f"RoBERTa-base CE 總分最高 ({ce_tr['macro_f1']:.4f})，但 416 異標回合僅對 {ce_tr['strict_mixed']['exact_turns']}/416，\n"
+        f"失敗回合中高達 {ce_tr['strict_mixed']['failed_constant']}/{416 - ce_tr['strict_mixed']['exact_turns']} "
+        f"({ce_tr['strict_mixed']['failed_constant'] / (416 - ce_tr['strict_mixed']['exact_turns']) * 100:.1f}%) 全判成同一類！",
+        transform=ax1.transAxes, va="bottom", fontsize=7.9,
+        bbox=dict(boxstyle="round,pad=0.35", facecolor="#FDECEC", edgecolor="#D64550", alpha=0.95),
+    )
+
+    # Right: Dev Error Rate by Question Information Type (exclude n=1 Quantity)
+    sub = info_tbl[info_tbl["dev_n"] >= 5].copy()
+    x = np.arange(len(sub))
+    w = 0.26
+    b_rob = ax2.bar(x - w, sub["RoBERTa-base (5F Ens)"], w, label="RoBERTa-base (5F Ens)", color="#457B9D")
+    b_clac = ax2.bar(x, sub["CLaC Prompt"], w, label="CLaC Prompt", color="#E9A03B")
+    b_cse = ax2.bar(x + w, sub["CSE-UOI Stage 2"], w, label="CSE-UOI Stage 2", color="#2A9D8F")
+    for bars in (b_rob, b_clac, b_cse):
+        for bar in bars:
+            h = bar.get_height()
+            ax2.text(bar.get_x() + bar.get_width() / 2, h + 0.8, f"{h:.0f}%", ha="center", va="bottom", fontsize=7.5)
+
+    ax2.set_xticks(x)
+    ax2.set_xticklabels([f"{r['info_type']}\n(n={int(r['dev_n'])})" for _, r in sub.iterrows()], fontsize=8.5)
+    ax2.set_ylim(0, 56)
+    ax2.set_ylabel("Dev 錯誤率 (%)", fontsize=9.8)
+    ax2.set_title("Dev (n=307, 排除 n=1 Quantity) 依問題資訊類型錯誤率", fontsize=11.2, fontweight="bold")
+    ax2.legend(frameon=False, loc="upper right", fontsize=8.3)
+    ax2.grid(axis="y", linestyle="--", alpha=0.35)
+    ax2.spines[["top", "right"]].set_visible(False)
+
+    fig.suptitle(
+        "圖 8｜權重修正、Cross-Encoder 子題同判瓶頸與問題資訊類型錯誤分布",
+        fontsize=12.8, fontweight="bold", y=0.99,
+    )
+    plt.tight_layout(rect=[0, 0.02, 1, 0.94])
+    fig.savefig(out_dir / "fig8_cross_encoder_weights_infotype.png")
+    plt.close(fig)
+
+
 def main() -> None:
     out_dir = Path("outputs/figures")
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -576,6 +647,9 @@ def main() -> None:
     umap_df = pd.read_csv("outputs/deep_eda/umap_coords.csv")
     dev_tbl = pd.read_csv("outputs/deep_eda/dev_benchmark_table.csv")
     dev_full = json.loads(Path("outputs/deep_eda/dev_benchmark_full.json").read_text())
+    hier = json.loads(Path("outputs/deep_eda/hierarchical_9to3.json").read_text())
+    ce_json = json.loads(Path("outputs/deep_eda/cross_encoder_baseline.json").read_text())
+    info_tbl = pd.read_csv("outputs/deep_eda/question_info_type_dev_errors.csv")
 
     fig1_class_imbalance(eda_json, ev_tbl, out_dir)
     fig2_same_answer_diff_question(turn_counts, abl_tbl, gpu_json, out_dir)
@@ -584,7 +658,8 @@ def main() -> None:
     fig5_gpu_embedding_space(umap_df, ev_tbl, gpu_json, out_dir)
     fig6_annotator_disagreement(audit_json, out_dir)
     fig7_dev_benchmark_and_stage2(dev_tbl, dev_full, out_dir)
-    print("Generated all 7 figures in outputs/figures/")
+    fig8_cross_encoder_weights_infotype(hier, ce_json, info_tbl, out_dir)
+    print("Generated all 8 figures in outputs/figures/")
 
 
 if __name__ == "__main__":

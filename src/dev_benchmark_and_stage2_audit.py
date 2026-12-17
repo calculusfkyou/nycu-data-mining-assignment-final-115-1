@@ -236,6 +236,7 @@ def evaluate_dev_system(dev_turns: pd.DataFrame, pred: np.ndarray) -> dict:
         n_t = int(keys.nunique())
         exact = int(corr.groupby(keys).all().sum())
         varied = int(pr.groupby(keys).nunique().gt(1).sum())
+        failed_const = int((~corr.groupby(keys).all() & pr.groupby(keys).nunique().eq(1)).sum())
         expected = sum(
             (yt.eq(lbl) * pr.eq(lbl).groupby(keys).transform("mean")).sum()
             for lbl in LABELS
@@ -249,6 +250,7 @@ def evaluate_dev_system(dev_turns: pd.DataFrame, pred: np.ndarray) -> dict:
             "exact_rate": round(exact / n_t, 4),
             "constant_turns": n_t - varied,
             "varied_turns": varied,
+            "failed_constant": failed_const,
             "alignment_delta": round(float(corr.mean() - expected), 4),
         }
 
@@ -384,10 +386,23 @@ def analyze_stage1_to_stage2(dev_turns: pd.DataFrame, p1: np.ndarray, p2: np.nda
         for item in s2_json
     )
 
+    # Annotator-disagreement breakdown on Stage 2 strict_mixed_two errors
+    ann = dev_turns[["annotator1", "annotator2", "annotator3"]].apply(lambda col: col.str.strip().map(EVASION_TO_CLARITY))
+    known_ann = ann.notna().all(axis=1).to_numpy()
+    disagree_ann = (ann.nunique(axis=1) > 1).to_numpy()
+    two_mask = dev_turns["strict_mixed_two"].to_numpy()
+    failed_two = two_mask & (y != p2)
+
     audit = {
         "row_transitions": row_trans,
         "strict_mixed_turn_transitions": turn_trans("strict_mixed"),
         "strict_same_turn_transitions": turn_trans("strict_same"),
+        "stage2_mixed_two_error_annotators": {
+            "failed_rows": int(failed_two.sum()),
+            "disagreed": int((failed_two & known_ann & disagree_ann).sum()),
+            "unanimous": int((failed_two & known_ann & (~disagree_ann)).sum()),
+            "unknown": int((failed_two & (~known_ann)).sum()),
+        },
         "dcg_audit": {
             "dcg_triggered_rows": int(dcg_triggers),
             "dcg_changed_final_clarity": int(dcg_changed),
@@ -503,8 +518,10 @@ def main() -> None:
             "mixed37_exact_turns": res["strict_mixed"]["exact_turns"],
             "mixed37_exact_rate": res["strict_mixed"]["exact_rate"],
             "mixed37_constant_turns": res["strict_mixed"]["constant_turns"],
+            "mixed37_failed_constant": res["strict_mixed"]["failed_constant"],
             "mixed37_align_delta": res["strict_mixed"]["alignment_delta"],
             "mixed24_exact_turns": res["strict_mixed_two"]["exact_turns"],
+            "mixed24_failed_constant": res["strict_mixed_two"]["failed_constant"],
             "same49_false_div_turns": res["strict_same"]["varied_turns"],
             "same49_false_div_rate": round(res["strict_same"]["varied_turns"] / res["strict_same"]["turns"], 4),
         })

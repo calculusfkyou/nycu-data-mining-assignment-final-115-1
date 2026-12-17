@@ -1,0 +1,3 @@
+eval_split,n,macro_f1,clear_reply_f1,ambivalent_f1,non_reply_f1,mixed_turns,mixed_exact,mixed_failed_constant,same_turns,same_false_div
+Train_URL_5Fold_OOF,3448,0.5346,0.4913,0.5842,0.5282,416,16,370,480,38
+Dev_5Fold_Ensemble,308,0.5641,0.4706,0.7277,0.4938,37,3,33,49,2
