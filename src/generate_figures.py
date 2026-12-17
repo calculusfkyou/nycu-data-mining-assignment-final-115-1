@@ -461,7 +461,7 @@ def fig6_annotator_disagreement(audit_json: dict, out_dir: Path) -> None:
 
     ax2.set_xticks(x2)
     ax2.set_xticklabels(metrics, fontsize=10)
-    ax2.set_ylim(0, 90)
+    ax2.set_ylim(0, 110)
     ax2.set_title("人類標註共識度（Dev n=296；另有 12 筆非標準標籤）", fontsize=11, fontweight="bold")
     ax2.legend(frameon=False, loc="upper right", fontsize=9)
     ax2.grid(axis="y", linestyle="--", alpha=0.35)
