@@ -433,9 +433,10 @@ def fig6_annotator_disagreement(audit_json: dict, out_dir: Path) -> None:
 
     ax1.set_xticks(x)
     ax1.set_xticklabels(a_labels, fontsize=10)
+    ax1.set_ylim(0, 345)
     ax1.set_ylabel("標註筆數（Dev 標準可映射子集 n = 296）", fontsize=9.8)
     ax1.set_title("Dev 三位標註者寬鬆度系統性偏差（A1 Clear Reply 為 A2 的 1.91x）", fontsize=11, fontweight="bold")
-    ax1.legend(frameon=False, loc="upper right", fontsize=8.5)
+    ax1.legend(frameon=False, loc="upper center", ncol=3, fontsize=8.5)
     ax1.spines[["top", "right"]].set_visible(False)
 
     # Right: Agreement & Kappa summary
