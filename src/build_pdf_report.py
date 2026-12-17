@@ -173,6 +173,8 @@ def main() -> None:
     def add_body(txt: str):
         story.append(P(txt, st["body"]))
         plain = re.sub(r"</?(?:b|code)>", lambda m: "**" if "b>" in m.group(0) else "`", txt)
+        # CommonMark/GFM: punctuation before closing ** followed by non-space fails right-flanking.
+        plain = plain.replace("：**", "**：").replace(")**", ")** ")
         md_lines.append(plain + "\n")
 
     # Cover
@@ -185,7 +187,7 @@ def main() -> None:
     story.append(P(title_str, st["title"]))
     story.append(P(sub_str, st["subtitle"]))
     story.append(P(callout_str, st["callout"]))
-    md_lines.extend([f"# {title_str}\n", f"> {sub_str}\n", f"> {re.sub(r'</?b>', '**', callout_str)}\n"])
+    md_lines.extend([f"# {title_str}\n", f"> {sub_str}\n", f"> {re.sub(r'</?b>', '**', callout_str).replace('：**', '**：')}\n"])
 
     # Section 1
     add_h1("一、資料來源、格式修正與切分防漏（P0 核對）")
