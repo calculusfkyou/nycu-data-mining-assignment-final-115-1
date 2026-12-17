@@ -1,0 +1,299 @@
+{
+  "hf_vs_csv": {
+    "train": {
+      "hf_rows": 3448,
+      "csv_rows": 3448,
+      "extra_columns_in_hf": [
+        "gpt3.5_prediction",
+        "gpt3.5_summary"
+      ],
+      "extra_columns_in_csv": [],
+      "multiset_qa_and_label_exact_match": true,
+      "exact_row_order_match": true
+    },
+    "dev": {
+      "hf_rows": 308,
+      "csv_rows": 308,
+      "extra_columns_in_hf": [],
+      "extra_columns_in_csv": [],
+      "multiset_qa_and_label_exact_match": true,
+      "exact_row_order_match": true
+    }
+  },
+  "format_shifts": {
+    "train": {
+      "rows": 3448,
+      "answer_words_median": 213.0,
+      "answer_words_mean": 301.91,
+      "answer_le_50_words_pct": 23.52,
+      "question_words_median": 13.0,
+      "speaker_prefix_count": 0,
+      "speaker_prefix_pct": 0.0,
+      "top_speaker_prefixes": [],
+      "newline_count": 0,
+      "newline_pct": 0.0,
+      "question_verbatim_in_interview_q_pct": 47.13,
+      "actual_multi_question_rows": 2284,
+      "actual_multi_question_pct": 66.24,
+      "multiple_questions_col_true_count": 86,
+      "question_order_min": 1,
+      "question_order_max": 73
+    },
+    "dev": {
+      "rows": 308,
+      "answer_words_median": 297.0,
+      "answer_words_mean": 334.2,
+      "answer_le_50_words_pct": 12.66,
+      "question_words_median": 14.0,
+      "speaker_prefix_count": 0,
+      "speaker_prefix_pct": 0.0,
+      "top_speaker_prefixes": [],
+      "newline_count": 0,
+      "newline_pct": 0.0,
+      "question_verbatim_in_interview_q_pct": 42.21,
+      "actual_multi_question_rows": 203,
+      "actual_multi_question_pct": 65.91,
+      "multiple_questions_col_true_count": 2,
+      "question_order_min": 1,
+      "question_order_max": 44
+    },
+    "eval": {
+      "rows": 237,
+      "answer_words_median": 59.0,
+      "answer_words_mean": 133.64,
+      "answer_le_50_words_pct": 46.41,
+      "question_words_median": 13.0,
+      "speaker_prefix_count": 228,
+      "speaker_prefix_pct": 96.2,
+      "top_speaker_prefixes": [
+        [
+          "THE PRESIDENT.",
+          87
+        ],
+        [
+          "The President.",
+          83
+        ],
+        [
+          "President Trump.",
+          24
+        ],
+        [
+          "President Bush.",
+          22
+        ],
+        [
+          "President Clinton.",
+          5
+        ],
+        [
+          "President Obama.",
+          3
+        ],
+        [
+          "President Castro.",
+          2
+        ],
+        [
+          "President Biden.",
+          1
+        ],
+        [
+          "President Santos.",
+          1
+        ]
+      ],
+      "newline_count": 232,
+      "newline_pct": 97.89,
+      "question_verbatim_in_interview_q_pct": 72.57,
+      "actual_multi_question_rows": 89,
+      "actual_multi_question_pct": 37.55,
+      "multiple_questions_col_true_count": 0,
+      "question_order_min": 0,
+      "question_order_max": 2,
+      "eval_after_cleaning": {
+        "answer_words_median": 57.0,
+        "answer_words_mean": 131.72,
+        "mean_words_removed": 1.92,
+        "raw_overlap_mean": 0.343,
+        "cleaned_overlap_mean": 0.3291
+      }
+    }
+  },
+  "dev_annotators": {
+    "total_dev_rows": 308,
+    "all_308_raw_evasion_agreement": {
+      "unanimous_1_label": 125,
+      "unanimous_pct": 40.58,
+      "two_distinct_labels": 149,
+      "two_distinct_pct": 48.38,
+      "three_distinct_labels": 34,
+      "three_distinct_pct": 11.04
+    },
+    "non_standard_rows_count": 12,
+    "non_standard_label_counts": {
+      "Diffusion": 11,
+      "Contradictory": 1
+    },
+    "non_standard_rows": [
+      {
+        "row_idx": 30,
+        "annotators": [
+          "Explicit",
+          "Diffusion",
+          "Explicit"
+        ],
+        "gold_clarity": "Clear Reply"
+      },
+      {
+        "row_idx": 36,
+        "annotators": [
+          "Explicit",
+          "Diffusion",
+          "Explicit"
+        ],
+        "gold_clarity": "Clear Reply"
+      },
+      {
+        "row_idx": 56,
+        "annotators": [
+          "Claims ignorance",
+          "Claims ignorance",
+          "Diffusion"
+        ],
+        "gold_clarity": "Clear Non-Reply"
+      },
+      {
+        "row_idx": 79,
+        "annotators": [
+          "Explicit",
+          "Diffusion",
+          "General"
+        ],
+        "gold_clarity": "Ambivalent"
+      },
+      {
+        "row_idx": 106,
+        "annotators": [
+          "Dodging",
+          "General",
+          "Diffusion"
+        ],
+        "gold_clarity": "Ambivalent"
+      },
+      {
+        "row_idx": 136,
+        "annotators": [
+          "Implicit",
+          "Contradictory",
+          "Implicit"
+        ],
+        "gold_clarity": "Ambivalent"
+      },
+      {
+        "row_idx": 151,
+        "annotators": [
+          "Implicit",
+          "Diffusion",
+          "Implicit"
+        ],
+        "gold_clarity": "Ambivalent"
+      },
+      {
+        "row_idx": 159,
+        "annotators": [
+          "Explicit",
+          "Diffusion",
+          "General"
+        ],
+        "gold_clarity": "Ambivalent"
+      },
+      {
+        "row_idx": 163,
+        "annotators": [
+          "Explicit",
+          "Diffusion",
+          "Explicit"
+        ],
+        "gold_clarity": "Clear Reply"
+      },
+      {
+        "row_idx": 176,
+        "annotators": [
+          "Deflection",
+          "Diffusion",
+          "Deflection"
+        ],
+        "gold_clarity": "Ambivalent"
+      },
+      {
+        "row_idx": 182,
+        "annotators": [
+          "Deflection",
+          "Diffusion",
+          "Implicit"
+        ],
+        "gold_clarity": "Ambivalent"
+      },
+      {
+        "row_idx": 256,
+        "annotators": [
+          "Implicit",
+          "Diffusion",
+          "Implicit"
+        ],
+        "gold_clarity": "Ambivalent"
+      }
+    ],
+    "standard_mappable_rows": 296,
+    "evasion_9class_std": {
+      "unanimous_count": 125,
+      "unanimous_pct": 42.23,
+      "fleiss_kappa": 0.4882
+    },
+    "clarity_3class_std": {
+      "unanimous_count": 218,
+      "unanimous_pct": 73.65,
+      "disagreement_count": 78,
+      "fleiss_kappa": 0.6362
+    },
+    "per_annotator_3class": {
+      "annotator1": {
+        "Clear Reply": 101,
+        "Ambivalent": 173,
+        "Clear Non-Reply": 22
+      },
+      "annotator2": {
+        "Clear Reply": 53,
+        "Ambivalent": 220,
+        "Clear Non-Reply": 23
+      },
+      "annotator3": {
+        "Clear Reply": 77,
+        "Ambivalent": 194,
+        "Clear Non-Reply": 25
+      }
+    },
+    "a1_to_a2_clear_reply_ratio": 1.906,
+    "pairwise_3class": {
+      "annotator1_vs_annotator2": {
+        "exact_agreement": 228,
+        "agreement_pct": 77.03,
+        "a1_clear_a2_ambiv": 50,
+        "a1_ambiv_a2_clear": 5
+      },
+      "annotator1_vs_annotator3": {
+        "exact_agreement": 247,
+        "agreement_pct": 83.45,
+        "a1_clear_a3_ambiv": 31,
+        "a1_ambiv_a3_clear": 7
+      },
+      "annotator2_vs_annotator3": {
+        "exact_agreement": 255,
+        "agreement_pct": 86.15,
+        "a2_clear_a3_ambiv": 3,
+        "a2_ambiv_a3_clear": 26
+      }
+    }
+  }
+}

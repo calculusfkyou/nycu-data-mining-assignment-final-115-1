@@ -1,0 +1,174 @@
+{
+  "train_779_780_same_answer_diff_q": [
+    {
+      "split": "train",
+      "row_idx": 779,
+      "president": "Donald J. Trump",
+      "date": "July 14, 2020",
+      "question": "Do you plan to speak with him in the near future?",
+      "answer_excerpt": "No, I haven't spoken to him. No, I don't; I have no plan to speak to him.Yes, please.",
+      "answer_words": 19,
+      "clarity_label": "Clear Reply",
+      "evasion_label": "Explicit",
+      "annotators": [
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "split": "train",
+      "row_idx": 780,
+      "president": "Donald J. Trump",
+      "date": "July 14, 2020",
+      "question": "When's the last time you spoke with President Xi of China?",
+      "answer_excerpt": "No, I haven't spoken to him. No, I don't; I have no plan to speak to him.Yes, please.",
+      "answer_words": 19,
+      "clarity_label": "Ambivalent",
+      "evasion_label": "Dodging",
+      "annotators": [
+        "",
+        "",
+        ""
+      ]
+    }
+  ],
+  "train_0_1_same_answer_diff_q": [
+    {
+      "split": "train",
+      "row_idx": 0,
+      "president": "Joseph R. Biden",
+      "date": "September 10, 2023",
+      "question": "How would you respond to the accusation that the United States is containing China while pushing for diplomatic talks?",
+      "answer_excerpt": "Well, look, first of all, theI am sincere about getting the relationship right. And one of the things that is going on now is, China is beginning to change some of the rules of the game, in terms of trade and other issues.And so one of the things we talked about, for example, is that they're now talking about making sure that no Chineseno one in the Chinese ...",
+      "answer_words": 367,
+      "clarity_label": "Clear Reply",
+      "evasion_label": "Explicit",
+      "annotators": [
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "split": "train",
+      "row_idx": 1,
+      "president": "Joseph R. Biden",
+      "date": "September 10, 2023",
+      "question": "Do you think President Xi is being sincere about getting the relationship back on track as he bans Apple in China?",
+      "answer_excerpt": "Well, look, first of all, theI am sincere about getting the relationship right. And one of the things that is going on now is, China is beginning to change some of the rules of the game, in terms of trade and other issues.And so one of the things we talked about, for example, is that they're now talking about making sure that no Chineseno one in the Chinese ...",
+      "answer_words": 367,
+      "clarity_label": "Ambivalent",
+      "evasion_label": "General",
+      "annotators": [
+        "",
+        "",
+        ""
+      ]
+    }
+  ],
+  "train_61_62_near_duplicate_q": [
+    {
+      "split": "train",
+      "row_idx": 61,
+      "president": "Joseph R. Biden",
+      "date": "April 26, 2023",
+      "question": "Would you be running if he wasn't?",
+      "answer_excerpt": "Yes, I think I still would be running if he wasn't. I do know him well. He's not hard to know, as you know. You know him well, too.And the question is whether or not—look, there's just—there's more to finish the job. We have an opportunity to put ourselves in a position where we are economically and politically secure for a long time.Look, there—we continue ...",
+      "answer_words": 148,
+      "clarity_label": "Clear Reply",
+      "evasion_label": "Explicit",
+      "annotators": [
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "split": "train",
+      "row_idx": 62,
+      "president": "Joseph R. Biden",
+      "date": "April 26, 2023",
+      "question": "Did Donald Trump's decision to run affect yours?",
+      "answer_excerpt": "Yes, I think I still would be running if he wasn't. I do know him well. He's not hard to know, as you know. You know him well, too.And the question is whether or not—look, there's just—there's more to finish the job. We have an opportunity to put ourselves in a position where we are economically and politically secure for a long time.Look, there—we continue ...",
+      "answer_words": 148,
+      "clarity_label": "Ambivalent",
+      "evasion_label": "Deflection",
+      "annotators": [
+        "",
+        "",
+        ""
+      ]
+    }
+  ],
+  "dev_147_206_bush_i_already_have": [
+    {
+      "split": "dev",
+      "row_idx": 147,
+      "president": "",
+      "date": "",
+      "question": "Would you campaign for Mike Fitzpatrick?",
+      "answer_excerpt": "I already have.",
+      "answer_words": 3,
+      "clarity_label": "Clear Reply",
+      "evasion_label": "",
+      "annotators": [
+        "Explicit",
+        "Explicit",
+        "Explicit"
+      ]
+    },
+    {
+      "split": "dev",
+      "row_idx": 206,
+      "president": "",
+      "date": "",
+      "question": "Is that a make-or-break issue for you, in terms of domestic politics?",
+      "answer_excerpt": "I already have.",
+      "answer_words": 3,
+      "clarity_label": "Ambivalent",
+      "evasion_label": "",
+      "annotators": [
+        "Dodging",
+        "Dodging",
+        "Dodging"
+      ]
+    }
+  ],
+  "dev_212_sometime_next_year": [
+    {
+      "split": "dev",
+      "row_idx": 212,
+      "president": "",
+      "date": "",
+      "question": "Will it happen in the next months?",
+      "answer_excerpt": "Sometime next year, I would say.",
+      "answer_words": 6,
+      "clarity_label": "Ambivalent",
+      "evasion_label": "",
+      "annotators": [
+        "Implicit",
+        "Implicit",
+        "Implicit"
+      ]
+    }
+  ],
+  "dev_145_three_way_disagreement": [
+    {
+      "split": "dev",
+      "row_idx": 145,
+      "president": "",
+      "date": "",
+      "question": "Assessment of the job performance",
+      "answer_excerpt": "I don't have any plans to reappoint him because I haven't thought about it. I will now think about it, now that you brought it up.The only—I can give you an assessment of how I thought he handled the case in Washington. I haven't been following the cases here. I thought in Washington, he handled the case with professionalism; he was very professional about i...",
+      "answer_words": 147,
+      "clarity_label": "Clear Reply",
+      "evasion_label": "",
+      "annotators": [
+        "Explicit",
+        "Claims ignorance",
+        "Partial/half-answer"
+      ]
+    }
+  ]
+}

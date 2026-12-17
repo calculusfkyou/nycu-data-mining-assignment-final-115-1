@@ -1,0 +1,22 @@
+# Raw downloaded datasets (reproduce via reproduce/eda.py or HF datasets)
+data/*.csv
+data/*.parquet
+data/*.jsonl
+
+# Large per-row outputs & embedding caches
+outputs/lr/oof.csv
+outputs/gpu/embeddings_*.npy
+outputs/**/*.npy
+outputs/**/*.npz
+
+# Python caches & notebooks
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.pytest_cache/
+
+# OS / Editor
+.DS_Store
+*.swp
+*.tmp

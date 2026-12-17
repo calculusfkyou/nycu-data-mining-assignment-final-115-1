@@ -1,0 +1,58 @@
+{
+  "task": "SemEval-2026 Task 6 CLARITY (Subtask 1: 3-class Clarity; Subtask 2: 9-class Evasion)",
+  "primary_metric": "Macro-F1 (pooled OOF across 5 URL-grouped folds + official Dev 308)",
+  "official_baseline_reference": {
+    "model": "Llama 70B (official paper baseline)",
+    "task1_clarity_macro_f1": 0.82,
+    "task2_evasion_macro_f1": 0.57
+  },
+  "allowed_model_inputs": {
+    "primary": [
+      "question",
+      "interview_answer"
+    ],
+    "optional_context": [
+      "interview_question"
+    ],
+    "note": "Never drop 'question' or replace it with 'interview_question', because multi-question turns share identical interview_question & interview_answer."
+  },
+  "forbidden_leakage_or_shift_columns": {
+    "label_leakage": [
+      "clarity_label",
+      "evasion_label",
+      "annotator1",
+      "annotator2",
+      "annotator3",
+      "gpt3.5_prediction",
+      "gpt3.5_summary"
+    ],
+    "metadata_or_split_leakage": [
+      "url",
+      "index",
+      "date",
+      "president",
+      "title"
+    ],
+    "cross_split_semantic_drift": [
+      "question_order (Train/Dev=1..73 interview-level; Eval=0..2 turn-level)",
+      "multiple_questions (Train has only 86 True vs 2,284 actual multi-question turn rows)"
+    ]
+  },
+  "eval_preprocessing_required": {
+    "speaker_prefix_regex": "^\\s*(?:The\\s+President|THE\\s+PRESIDENT|President\\s+[A-Z][a-zA-Z\\-]+|Vice\\s+President(?:\\s+[A-Z][a-zA-Z\\-]+)?|Prime\\s+Minister(?:\\s+[A-Z][a-zA-Z\\-]+)?|Secretary\\s+[A-Z][a-zA-Z\\-]+|Q|A)\\.\\s+",
+    "whitespace_normalization": "Replace \\r\\n with single space; strip leading speaker prefix before tokenization/inference."
+  },
+  "validation_protocol": {
+    "cv_file": "outputs/handoff/folds_url_5fold.csv",
+    "splitter": "StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42) grouped by normalized URL",
+    "diagnostic_slices": [
+      "strict_mixed (416 turns, 1,049 rows): report exact_turn_rate, constant_turns, row_acc, alignment_delta",
+      "strict_mixed_two (266 turns, 532 rows): report exact_turn_rate",
+      "strict_same (480 turns, 1,107 rows): report false_divergence_rate (varied_turns / 480)"
+    ]
+  },
+  "recommended_controlled_experiments": [
+    "Experiment A (Sub-question Sensitivity): Fixed URL 5-fold CV comparing Answer-only vs QA vs QA+Explicit Alignment / Contrastive Hard Negatives on the 416 strict_mixed turns.",
+    "Experiment B (Long-Answer Evidence Retrieval / Chunking): Compare Head-512 truncation vs Head+Tail vs Question-Guided Sentence Selection vs Sliding-Window Max-Pooling on rows >512 RoBERTa tokens."
+  ]
+}

@@ -1,0 +1,11 @@
+# GPU / Deep EDA extensions (tested with Python 3.12 + CUDA)
+torch>=2.5.0
+transformers>=4.46.0
+sentence-transformers>=3.3.0
+datasets>=3.0.0
+sentencepiece>=0.2.0
+protobuf>=4.25.0
+seaborn>=0.13.2
+umap-learn>=0.5.7
+reportlab>=4.2.5
+pypdf>=5.0.0
