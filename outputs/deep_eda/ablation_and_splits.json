@@ -474,6 +474,23 @@
       }
     }
   },
+  "paired_url_bootstrap_5000": {
+    "tfidf_basic_vs_a_only_tfidf": {
+      "delta": 0.00731,
+      "lower95": -0.01306,
+      "upper95": 0.02949
+    },
+    "tfidf_basic_vs_qa_tfidf": {
+      "delta": 0.02237,
+      "lower95": 0.00738,
+      "upper95": 0.03802
+    },
+    "tfidf_adapted_vs_tfidf_basic": {
+      "delta": -0.0068,
+      "lower95": -0.01972,
+      "upper95": 0.00658
+    }
+  },
   "split_leakage_3seeds": {
     "random_stratified": {
       "macro_f1_mean": 0.5381,

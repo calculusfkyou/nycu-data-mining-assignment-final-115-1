@@ -63,8 +63,8 @@
       "answer_words_mean": 133.64,
       "answer_le_50_words_pct": 46.41,
       "question_words_median": 13.0,
-      "speaker_prefix_count": 228,
-      "speaker_prefix_pct": 96.2,
+      "speaker_prefix_count": 237,
+      "speaker_prefix_pct": 100.0,
       "top_speaker_prefixes": [
         [
           "THE PRESIDENT.",
@@ -83,6 +83,10 @@
           22
         ],
         [
+          "PRESIDENT:",
+          6
+        ],
+        [
           "President Clinton.",
           5
         ],
@@ -91,15 +95,15 @@
           3
         ],
         [
+          "President Peña Nieto.",
+          2
+        ],
+        [
           "President Castro.",
           2
         ],
         [
           "President Biden.",
-          1
-        ],
-        [
-          "President Santos.",
           1
         ]
       ],
@@ -113,10 +117,10 @@
       "question_order_max": 2,
       "eval_after_cleaning": {
         "answer_words_median": 57.0,
-        "answer_words_mean": 131.72,
-        "mean_words_removed": 1.92,
+        "answer_words_mean": 131.65,
+        "mean_words_removed": 1.99,
         "raw_overlap_mean": 0.343,
-        "cleaned_overlap_mean": 0.3291
+        "cleaned_overlap_mean": 0.3289
       }
     }
   },

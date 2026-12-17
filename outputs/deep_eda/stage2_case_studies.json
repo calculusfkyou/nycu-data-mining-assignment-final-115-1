@@ -1,0 +1,114 @@
+{
+  "dev_119_299": [
+    {
+      "index": 119,
+      "question": "Have you spoken directly with Prime Ministers Olmert and Siniora?",
+      "answer_excerpt": "Because Condi is handling those conversations, and she's doing a fine job of doing so.Yes.",
+      "gold": "Ambivalent",
+      "annotators": [
+        "Implicit",
+        "Implicit",
+        "Implicit"
+      ],
+      "stage1_pred": "Clear Reply",
+      "stage2_pred": "Ambivalent"
+    },
+    {
+      "index": 299,
+      "question": "And if not, why not?",
+      "answer_excerpt": "Because Condi is handling those conversations, and she's doing a fine job of doing so.Yes.",
+      "gold": "Clear Reply",
+      "annotators": [
+        "Explicit",
+        "Explicit",
+        "Explicit"
+      ],
+      "stage1_pred": "Clear Reply",
+      "stage2_pred": "Clear Reply"
+    }
+  ],
+  "dev_77_171": [
+    {
+      "index": 77,
+      "question": "If it's not time yet, what is the threshold?",
+      "answer_excerpt": "Well, it seems like it's pretty easy to speculate from over here about the conditions on the ground. And so what I do is I talk to people like our Ambassador and General Casey, which I just did this morning. And they and the Iraqi Government just don't agree with the hypothesis it is a civil war. They believe that there's, no question, violence; they believe that Al Qaida is still creating havoc; they know there's pe...",
+      "gold": "Ambivalent",
+      "annotators": [
+        "Dodging",
+        "General",
+        "Explicit"
+      ],
+      "stage1_pred": "Ambivalent",
+      "stage2_pred": "Ambivalent"
+    },
+    {
+      "index": 171,
+      "question": "Time to start talking about Iraq as being in a civil war?",
+      "answer_excerpt": "Well, it seems like it's pretty easy to speculate from over here about the conditions on the ground. And so what I do is I talk to people like our Ambassador and General Casey, which I just did this morning. And they and the Iraqi Government just don't agree with the hypothesis it is a civil war. They believe that there's, no question, violence; they believe that Al Qaida is still creating havoc; they know there's pe...",
+      "gold": "Clear Reply",
+      "annotators": [
+        "Explicit",
+        "General",
+        "Explicit"
+      ],
+      "stage1_pred": "Clear Reply",
+      "stage2_pred": "Ambivalent"
+    }
+  ],
+  "rescued_strict_mixed_example": [
+    {
+      "index": 93,
+      "question": "What other areas do you believe you're building a record of transformation in, apart from Iraq, that you hope will last the ages?",
+      "answer_excerpt": "Well, one is to set priorities. That's what I've just done, setting a priority. My message is: We can work together. And here are some key areas where we've got to work together, reauthorization of No Child Left Behind, minimum wage. I hope we're able to work together on free trade agreements. We can work together on Social Security reform and Medicare reform, entitlement reform. We need to work together on energy, i...",
+      "gold": "Clear Reply",
+      "annotators": [
+        "Explicit",
+        "Explicit",
+        "Explicit"
+      ],
+      "stage1_pred": "Clear Reply",
+      "stage2_pred": "Clear Reply"
+    },
+    {
+      "index": 116,
+      "question": "What is your plan for either changing your role or keeping control of the agenda at a time when Democrats have both Houses on the Hill and when the '08 candidates are doing their thing?",
+      "answer_excerpt": "Well, one is to set priorities. That's what I've just done, setting a priority. My message is: We can work together. And here are some key areas where we've got to work together, reauthorization of No Child Left Behind, minimum wage. I hope we're able to work together on free trade agreements. We can work together on Social Security reform and Medicare reform, entitlement reform. We need to work together on energy, i...",
+      "gold": "Ambivalent",
+      "annotators": [
+        "General",
+        "General",
+        "General"
+      ],
+      "stage1_pred": "Clear Reply",
+      "stage2_pred": "Ambivalent"
+    }
+  ],
+  "lost_strict_mixed_example": [
+    {
+      "index": 77,
+      "question": "If it's not time yet, what is the threshold?",
+      "answer_excerpt": "Well, it seems like it's pretty easy to speculate from over here about the conditions on the ground. And so what I do is I talk to people like our Ambassador and General Casey, which I just did this morning. And they and the Iraqi Government just don't agree with the hypothesis it is a civil war. They believe that there's, no question, violence; they believe that Al Qaida is still creating havoc; they know there's pe...",
+      "gold": "Ambivalent",
+      "annotators": [
+        "Dodging",
+        "General",
+        "Explicit"
+      ],
+      "stage1_pred": "Ambivalent",
+      "stage2_pred": "Ambivalent"
+    },
+    {
+      "index": 171,
+      "question": "Time to start talking about Iraq as being in a civil war?",
+      "answer_excerpt": "Well, it seems like it's pretty easy to speculate from over here about the conditions on the ground. And so what I do is I talk to people like our Ambassador and General Casey, which I just did this morning. And they and the Iraqi Government just don't agree with the hypothesis it is a civil war. They believe that there's, no question, violence; they believe that Al Qaida is still creating havoc; they know there's pe...",
+      "gold": "Clear Reply",
+      "annotators": [
+        "Explicit",
+        "General",
+        "Explicit"
+      ],
+      "stage1_pred": "Clear Reply",
+      "stage2_pred": "Ambivalent"
+    }
+  ]
+}

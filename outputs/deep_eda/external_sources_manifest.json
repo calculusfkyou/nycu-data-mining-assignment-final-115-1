@@ -1,0 +1,89 @@
+{
+  "cse_uoi": {
+    "files/stage1_test_set_detailed.json": {
+      "url": "https://raw.githubusercontent.com/tzouvarasc/CSE-UOI-at-SemEval-2026-Task-6/5d62a9b5cc865027588fed1ecddf484b4bf05190/files/stage1_test_set_detailed.json",
+      "commit": "5d62a9b5cc865027588fed1ecddf484b4bf05190",
+      "git_blob_sha1": "40a55620e5f7e869afc5db0f73c6398b49da02bc",
+      "sha256": "41dfcf2fc9d4312a8e58bfe8e2903e2450797e68037ba0262271e4afd803ef8f",
+      "rows": 308,
+      "alignment": "308/308 exact index, Q, A, interview_question, gold & txt match"
+    },
+    "files/stage2_test_set_detailed.json": {
+      "url": "https://raw.githubusercontent.com/tzouvarasc/CSE-UOI-at-SemEval-2026-Task-6/5d62a9b5cc865027588fed1ecddf484b4bf05190/files/stage2_test_set_detailed.json",
+      "commit": "5d62a9b5cc865027588fed1ecddf484b4bf05190",
+      "git_blob_sha1": "10593d142c7d4bc7b8bcab93e9742fb93970a062",
+      "sha256": "9a8295af124427cfe8af05d7ca5c12d246f11853bd5886949afd2ab99d2c061e",
+      "rows": 308,
+      "alignment": "308/308 exact index, Q, A, interview_question, gold & txt match"
+    },
+    "files/stage1_test_set_predictions.txt": {
+      "url": "https://raw.githubusercontent.com/tzouvarasc/CSE-UOI-at-SemEval-2026-Task-6/5d62a9b5cc865027588fed1ecddf484b4bf05190/files/stage1_test_set_predictions.txt",
+      "commit": "5d62a9b5cc865027588fed1ecddf484b4bf05190",
+      "git_blob_sha1": "344567cfa634cea1bb3d8e4fd69519d762fbaf25",
+      "sha256": "c4dd2f3e1141886624259f6fc346262a1eb05c839f0f3777b9f652412f94d2eb"
+    },
+    "files/stage2_test_set_predictions.txt": {
+      "url": "https://raw.githubusercontent.com/tzouvarasc/CSE-UOI-at-SemEval-2026-Task-6/5d62a9b5cc865027588fed1ecddf484b4bf05190/files/stage2_test_set_predictions.txt",
+      "commit": "5d62a9b5cc865027588fed1ecddf484b4bf05190",
+      "git_blob_sha1": "4b08a3e7d96e61117394f5b74358d1a767d885a0",
+      "sha256": "8001c053a055c355812c39e074323e81bff5c00156488316925198df62a59ab5"
+    },
+    "code/dcg_stage2.py": {
+      "url": "https://raw.githubusercontent.com/tzouvarasc/CSE-UOI-at-SemEval-2026-Task-6/5d62a9b5cc865027588fed1ecddf484b4bf05190/code/dcg_stage2.py",
+      "commit": "5d62a9b5cc865027588fed1ecddf484b4bf05190",
+      "git_blob_sha1": "dbfda8528e32c1e5ff04b1a9416d3863d455d820",
+      "sha256": "ccfc31f449274a14c2a99d617a9493a657bd3232d5989f9da678bde14c51783a"
+    }
+  },
+  "clac_lab": {
+    "datasets/test_dataset.csv": {
+      "url": "https://raw.githubusercontent.com/CLaC-Lab/SemEval-2026-task6-CLARITY/ba1349ba4d711da36c158fe6875aa7c8360b3ef6/datasets/test_dataset.csv",
+      "commit": "ba1349ba4d711da36c158fe6875aa7c8360b3ef6",
+      "git_blob_sha1": "f030d19e6d1c4da208702ace5bdd4b329f7c8041",
+      "sha256": "07a58fef92fc03491b38663d8438e0fd52fbcff418190cbca20a0819d599dd63",
+      "rows": 308,
+      "alignment": "308/308 exact index, Q, A, gold match"
+    },
+    "results/predictions/encoder/encoder_ensemble/t1_encoder-ensemble_en+multi_base+large_encoder-ensemble_fixed_encoder-ensemble_encoder-ensemble_WCE_encoder-ensemble_encoder-ensemble_predictions.csv": {
+      "url": "https://raw.githubusercontent.com/CLaC-Lab/SemEval-2026-task6-CLARITY/ba1349ba4d711da36c158fe6875aa7c8360b3ef6/results/predictions/encoder/encoder_ensemble/t1_encoder-ensemble_en+multi_base+large_encoder-ensemble_fixed_encoder-ensemble_encoder-ensemble_WCE_encoder-ensemble_encoder-ensemble_predictions.csv",
+      "commit": "ba1349ba4d711da36c158fe6875aa7c8360b3ef6",
+      "git_blob_sha1": "6a9934dfe4b7302ec541f407ca338d83fe632abf",
+      "sha256": "3cc2dbea30a2b2c8ad96d5cb7b45414bf21f7ddc50a6439bc9103ad8d5abece1",
+      "columns": [
+        "index",
+        "clarity_label",
+        "t1_deberta_en_base_unfreezing25_fixed_multiLayerHead_head-tail_WCE_augmentedData_enriched_predictions__predicted_label",
+        "t1_roberta_en_large_unfreezing25_fixed_avgPoolHead_head_WCE_originalData_atomic_predictions__predicted_label",
+        "t1_bert_en_base_lora16_fixed_default_head-tail_WCE_originalData_atomic_predictions__predicted_label",
+        "t1_mbert_multi_base_unfreezing25_fixed_defaultHead_head_WCE_augmentedData_enriched_predictions__predicted_label",
+        "t1_roberta_en_base_unfreezing75_fixed_avgPoolHead_head-tail_WCE_originalData_atomic_predictions__predicted_label",
+        "t1_xlmr_multi_base_unfreezing25_fixed_defaultHead_head_WCE_augmentedData_atomic_predictions__predicted_label",
+        "t1_xlmr_multi_large_unfreezing25_fixed_defaultHead_head-tail_WCE_originalData_atomic_predictions__predicted_label",
+        "t1_mdeberta_multi_base_unfreezing25_fixed_avgPoolHead_head_WCE_originalData_atomic_predictions__predicted_label",
+        "predicted_label",
+        "idx_int"
+      ],
+      "prediction_column": "predicted_label",
+      "rows": 308,
+      "alignment": "308/308 exact index match to verified test_dataset.csv"
+    },
+    "results/predictions/prompt/prompt_stage2/gpt-5-gemini-3-flash-preview-qwen3-235b-instruct_promptEnsembleMajorityVote_promptEnsembleMajorityVote_promptEnsembleMajorityVote_promptEnsembleMajorityVote_promptEnsembleMajorityVote_promptEnsembleMajorityVote_VALIDATED.csv": {
+      "url": "https://raw.githubusercontent.com/CLaC-Lab/SemEval-2026-task6-CLARITY/ba1349ba4d711da36c158fe6875aa7c8360b3ef6/results/predictions/prompt/prompt_stage2/gpt-5-gemini-3-flash-preview-qwen3-235b-instruct_promptEnsembleMajorityVote_promptEnsembleMajorityVote_promptEnsembleMajorityVote_promptEnsembleMajorityVote_promptEnsembleMajorityVote_promptEnsembleMajorityVote_VALIDATED.csv",
+      "commit": "ba1349ba4d711da36c158fe6875aa7c8360b3ef6",
+      "git_blob_sha1": "3391d676b3a0037521cfe86a5c6149b2af1167af",
+      "sha256": "016b4057efd63f9310279fea9a0dd93ffe4fbb88f5f3772778469118ab4081e5",
+      "columns": [
+        "index",
+        "clarity_label",
+        "gpt-5_04_t1_fs_base-27-shot_IQ-label-details_openai_VALIDATED__predicted_label",
+        "gemini-3-flash-preview_04_t1_fs_base-27-shot_IQ-label-details-president_gemini_VALIDATED__predicted_label",
+        "qwen3-235b-instruct_04_t1_fs_base-27-shot_IQ-label-details-president_together_VALIDATED__predicted_label",
+        "model_prediction",
+        "idx_int"
+      ],
+      "prediction_column": "model_prediction",
+      "rows": 308,
+      "alignment": "308/308 exact index match to verified test_dataset.csv"
+    }
+  }
+}

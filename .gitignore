@@ -1,7 +1,8 @@
-# Raw downloaded datasets (reproduce via reproduce/eda.py or HF datasets)
+# Raw downloaded datasets & external caches (reproduce via reproduce/eda.py or external_sources_manifest.json)
 data/*.csv
 data/*.parquet
 data/*.jsonl
+data/external_cache/
 
 # Large per-row outputs & embedding caches
 outputs/lr/oof.csv

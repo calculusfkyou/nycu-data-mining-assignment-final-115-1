@@ -1,0 +1,891 @@
+{
+  "cross_split_overlap": {
+    "shared_urls": 39,
+    "shared_turns": 0,
+    "shared_qa_pairs": 0
+  },
+  "dev_models": {
+    "Local Majority": {
+      "macro_f1": 0.2672,
+      "accuracy": 0.6688,
+      "per_class_f1": {
+        "Clear Reply": 0.0,
+        "Ambivalent": 0.8016,
+        "Clear Non-Reply": 0.0
+      },
+      "support": {
+        "Clear Reply": 79,
+        "Ambivalent": 206,
+        "Clear Non-Reply": 23
+      },
+      "confusion_matrix": [
+        [
+          0,
+          79,
+          0
+        ],
+        [
+          0,
+          206,
+          0
+        ],
+        [
+          0,
+          23,
+          0
+        ]
+      ],
+      "strict_mixed": {
+        "turns": 37,
+        "rows": 91,
+        "row_correct": 49,
+        "row_acc": 0.5385,
+        "exact_turns": 0,
+        "exact_rate": 0.0,
+        "constant_turns": 37,
+        "varied_turns": 0,
+        "alignment_delta": 0.0
+      },
+      "strict_mixed_two": {
+        "turns": 24,
+        "rows": 48,
+        "row_correct": 24,
+        "row_acc": 0.5,
+        "exact_turns": 0,
+        "exact_rate": 0.0,
+        "constant_turns": 24,
+        "varied_turns": 0,
+        "alignment_delta": 0.0
+      },
+      "strict_same": {
+        "turns": 49,
+        "rows": 112,
+        "row_correct": 96,
+        "row_acc": 0.8571,
+        "exact_turns": 41,
+        "exact_rate": 0.8367,
+        "constant_turns": 49,
+        "varied_turns": 0,
+        "alignment_delta": 0.0
+      }
+    },
+    "Local Q-only TF-IDF": {
+      "macro_f1": 0.3636,
+      "accuracy": 0.4708,
+      "per_class_f1": {
+        "Clear Reply": 0.3277,
+        "Ambivalent": 0.6111,
+        "Clear Non-Reply": 0.1519
+      },
+      "support": {
+        "Clear Reply": 79,
+        "Ambivalent": 206,
+        "Clear Non-Reply": 23
+      },
+      "confusion_matrix": [
+        [
+          29,
+          36,
+          14
+        ],
+        [
+          60,
+          110,
+          36
+        ],
+        [
+          9,
+          8,
+          6
+        ]
+      ],
+      "strict_mixed": {
+        "turns": 37,
+        "rows": 91,
+        "row_correct": 36,
+        "row_acc": 0.3956,
+        "exact_turns": 4,
+        "exact_rate": 0.1081,
+        "constant_turns": 14,
+        "varied_turns": 23,
+        "alignment_delta": 0.0209
+      },
+      "strict_mixed_two": {
+        "turns": 24,
+        "rows": 48,
+        "row_correct": 16,
+        "row_acc": 0.3333,
+        "exact_turns": 2,
+        "exact_rate": 0.0833,
+        "constant_turns": 13,
+        "varied_turns": 11,
+        "alignment_delta": 0.0
+      },
+      "strict_same": {
+        "turns": 49,
+        "rows": 112,
+        "row_correct": 58,
+        "row_acc": 0.5179,
+        "exact_turns": 14,
+        "exact_rate": 0.2857,
+        "constant_turns": 23,
+        "varied_turns": 26,
+        "alignment_delta": 0.0
+      }
+    },
+    "Local A-only TF-IDF": {
+      "macro_f1": 0.4405,
+      "accuracy": 0.4935,
+      "per_class_f1": {
+        "Clear Reply": 0.2646,
+        "Ambivalent": 0.6126,
+        "Clear Non-Reply": 0.4444
+      },
+      "support": {
+        "Clear Reply": 79,
+        "Ambivalent": 206,
+        "Clear Non-Reply": 23
+      },
+      "confusion_matrix": [
+        [
+          25,
+          50,
+          4
+        ],
+        [
+          81,
+          117,
+          8
+        ],
+        [
+          4,
+          9,
+          10
+        ]
+      ],
+      "strict_mixed": {
+        "turns": 37,
+        "rows": 91,
+        "row_correct": 43,
+        "row_acc": 0.4725,
+        "exact_turns": 0,
+        "exact_rate": 0.0,
+        "constant_turns": 37,
+        "varied_turns": 0,
+        "alignment_delta": 0.0
+      },
+      "strict_mixed_two": {
+        "turns": 24,
+        "rows": 48,
+        "row_correct": 22,
+        "row_acc": 0.4583,
+        "exact_turns": 0,
+        "exact_rate": 0.0,
+        "constant_turns": 24,
+        "varied_turns": 0,
+        "alignment_delta": 0.0
+      },
+      "strict_same": {
+        "turns": 49,
+        "rows": 112,
+        "row_correct": 57,
+        "row_acc": 0.5089,
+        "exact_turns": 24,
+        "exact_rate": 0.4898,
+        "constant_turns": 49,
+        "varied_turns": 0,
+        "alignment_delta": 0.0
+      }
+    },
+    "Local QA TF-IDF": {
+      "macro_f1": 0.4329,
+      "accuracy": 0.5357,
+      "per_class_f1": {
+        "Clear Reply": 0.2955,
+        "Ambivalent": 0.6617,
+        "Clear Non-Reply": 0.3415
+      },
+      "support": {
+        "Clear Reply": 79,
+        "Ambivalent": 206,
+        "Clear Non-Reply": 23
+      },
+      "confusion_matrix": [
+        [
+          26,
+          50,
+          3
+        ],
+        [
+          66,
+          132,
+          8
+        ],
+        [
+          5,
+          11,
+          7
+        ]
+      ],
+      "strict_mixed": {
+        "turns": 37,
+        "rows": 91,
+        "row_correct": 46,
+        "row_acc": 0.5055,
+        "exact_turns": 5,
+        "exact_rate": 0.1351,
+        "constant_turns": 23,
+        "varied_turns": 14,
+        "alignment_delta": 0.0238
+      },
+      "strict_mixed_two": {
+        "turns": 24,
+        "rows": 48,
+        "row_correct": 23,
+        "row_acc": 0.4792,
+        "exact_turns": 4,
+        "exact_rate": 0.1667,
+        "constant_turns": 16,
+        "varied_turns": 8,
+        "alignment_delta": 0.0208
+      },
+      "strict_same": {
+        "turns": 49,
+        "rows": 112,
+        "row_correct": 65,
+        "row_acc": 0.5804,
+        "exact_turns": 21,
+        "exact_rate": 0.4286,
+        "constant_turns": 32,
+        "varied_turns": 17,
+        "alignment_delta": 0.0
+      }
+    },
+    "Local TF-IDF+basic": {
+      "macro_f1": 0.4849,
+      "accuracy": 0.5812,
+      "per_class_f1": {
+        "Clear Reply": 0.3729,
+        "Ambivalent": 0.699,
+        "Clear Non-Reply": 0.383
+      },
+      "support": {
+        "Clear Reply": 79,
+        "Ambivalent": 206,
+        "Clear Non-Reply": 23
+      },
+      "confusion_matrix": [
+        [
+          33,
+          42,
+          4
+        ],
+        [
+          58,
+          137,
+          11
+        ],
+        [
+          7,
+          7,
+          9
+        ]
+      ],
+      "strict_mixed": {
+        "turns": 37,
+        "rows": 91,
+        "row_correct": 52,
+        "row_acc": 0.5714,
+        "exact_turns": 8,
+        "exact_rate": 0.2162,
+        "constant_turns": 17,
+        "varied_turns": 20,
+        "alignment_delta": 0.0861
+      },
+      "strict_mixed_two": {
+        "turns": 24,
+        "rows": 48,
+        "row_correct": 26,
+        "row_acc": 0.5417,
+        "exact_turns": 5,
+        "exact_rate": 0.2083,
+        "constant_turns": 13,
+        "varied_turns": 11,
+        "alignment_delta": 0.0833
+      },
+      "strict_same": {
+        "turns": 49,
+        "rows": 112,
+        "row_correct": 73,
+        "row_acc": 0.6518,
+        "exact_turns": 23,
+        "exact_rate": 0.4694,
+        "constant_turns": 29,
+        "varied_turns": 20,
+        "alignment_delta": 0.0
+      }
+    },
+    "Local TF-IDF+financial": {
+      "macro_f1": 0.4907,
+      "accuracy": 0.5682,
+      "per_class_f1": {
+        "Clear Reply": 0.385,
+        "Ambivalent": 0.6789,
+        "Clear Non-Reply": 0.4082
+      },
+      "support": {
+        "Clear Reply": 79,
+        "Ambivalent": 206,
+        "Clear Non-Reply": 23
+      },
+      "confusion_matrix": [
+        [
+          36,
+          39,
+          4
+        ],
+        [
+          65,
+          129,
+          12
+        ],
+        [
+          7,
+          6,
+          10
+        ]
+      ],
+      "strict_mixed": {
+        "turns": 37,
+        "rows": 91,
+        "row_correct": 52,
+        "row_acc": 0.5714,
+        "exact_turns": 8,
+        "exact_rate": 0.2162,
+        "constant_turns": 17,
+        "varied_turns": 20,
+        "alignment_delta": 0.0733
+      },
+      "strict_mixed_two": {
+        "turns": 24,
+        "rows": 48,
+        "row_correct": 26,
+        "row_acc": 0.5417,
+        "exact_turns": 5,
+        "exact_rate": 0.2083,
+        "constant_turns": 14,
+        "varied_turns": 10,
+        "alignment_delta": 0.0729
+      },
+      "strict_same": {
+        "turns": 49,
+        "rows": 112,
+        "row_correct": 69,
+        "row_acc": 0.6161,
+        "exact_turns": 19,
+        "exact_rate": 0.3878,
+        "constant_turns": 26,
+        "varied_turns": 23,
+        "alignment_delta": 0.0
+      }
+    },
+    "Local TF-IDF+adapted": {
+      "macro_f1": 0.4952,
+      "accuracy": 0.5552,
+      "per_class_f1": {
+        "Clear Reply": 0.3743,
+        "Ambivalent": 0.6631,
+        "Clear Non-Reply": 0.4483
+      },
+      "support": {
+        "Clear Reply": 79,
+        "Ambivalent": 206,
+        "Clear Non-Reply": 23
+      },
+      "confusion_matrix": [
+        [
+          35,
+          38,
+          6
+        ],
+        [
+          67,
+          123,
+          16
+        ],
+        [
+          6,
+          4,
+          13
+        ]
+      ],
+      "strict_mixed": {
+        "turns": 37,
+        "rows": 91,
+        "row_correct": 50,
+        "row_acc": 0.5495,
+        "exact_turns": 8,
+        "exact_rate": 0.2162,
+        "constant_turns": 17,
+        "varied_turns": 20,
+        "alignment_delta": 0.0678
+      },
+      "strict_mixed_two": {
+        "turns": 24,
+        "rows": 48,
+        "row_correct": 26,
+        "row_acc": 0.5417,
+        "exact_turns": 5,
+        "exact_rate": 0.2083,
+        "constant_turns": 13,
+        "varied_turns": 11,
+        "alignment_delta": 0.0833
+      },
+      "strict_same": {
+        "turns": 49,
+        "rows": 112,
+        "row_correct": 66,
+        "row_acc": 0.5893,
+        "exact_turns": 17,
+        "exact_rate": 0.3469,
+        "constant_turns": 24,
+        "varied_turns": 25,
+        "alignment_delta": 0.0
+      }
+    },
+    "CSE-UOI Stage 1": {
+      "macro_f1": 0.7941,
+      "accuracy": 0.8052,
+      "per_class_f1": {
+        "Clear Reply": 0.7253,
+        "Ambivalent": 0.8421,
+        "Clear Non-Reply": 0.8148
+      },
+      "support": {
+        "Clear Reply": 79,
+        "Ambivalent": 206,
+        "Clear Non-Reply": 23
+      },
+      "confusion_matrix": [
+        [
+          66,
+          13,
+          0
+        ],
+        [
+          37,
+          160,
+          9
+        ],
+        [
+          0,
+          1,
+          22
+        ]
+      ],
+      "strict_mixed": {
+        "turns": 37,
+        "rows": 91,
+        "row_correct": 69,
+        "row_acc": 0.7582,
+        "exact_turns": 19,
+        "exact_rate": 0.5135,
+        "constant_turns": 11,
+        "varied_turns": 26,
+        "alignment_delta": 0.2665
+      },
+      "strict_mixed_two": {
+        "turns": 24,
+        "rows": 48,
+        "row_correct": 37,
+        "row_acc": 0.7708,
+        "exact_turns": 14,
+        "exact_rate": 0.5833,
+        "constant_turns": 8,
+        "varied_turns": 16,
+        "alignment_delta": 0.2813
+      },
+      "strict_same": {
+        "turns": 49,
+        "rows": 112,
+        "row_correct": 96,
+        "row_acc": 0.8571,
+        "exact_turns": 35,
+        "exact_rate": 0.7143,
+        "constant_turns": 36,
+        "varied_turns": 13,
+        "alignment_delta": 0.0
+      }
+    },
+    "CSE-UOI Stage 2": {
+      "macro_f1": 0.81,
+      "accuracy": 0.8279,
+      "per_class_f1": {
+        "Clear Reply": 0.7013,
+        "Ambivalent": 0.8717,
+        "Clear Non-Reply": 0.8571
+      },
+      "support": {
+        "Clear Reply": 79,
+        "Ambivalent": 206,
+        "Clear Non-Reply": 23
+      },
+      "confusion_matrix": [
+        [
+          54,
+          25,
+          0
+        ],
+        [
+          21,
+          180,
+          5
+        ],
+        [
+          0,
+          2,
+          21
+        ]
+      ],
+      "strict_mixed": {
+        "turns": 37,
+        "rows": 91,
+        "row_correct": 70,
+        "row_acc": 0.7692,
+        "exact_turns": 18,
+        "exact_rate": 0.4865,
+        "constant_turns": 15,
+        "varied_turns": 22,
+        "alignment_delta": 0.2582
+      },
+      "strict_mixed_two": {
+        "turns": 24,
+        "rows": 48,
+        "row_correct": 37,
+        "row_acc": 0.7708,
+        "exact_turns": 13,
+        "exact_rate": 0.5417,
+        "constant_turns": 11,
+        "varied_turns": 13,
+        "alignment_delta": 0.2708
+      },
+      "strict_same": {
+        "turns": 49,
+        "rows": 112,
+        "row_correct": 103,
+        "row_acc": 0.9196,
+        "exact_turns": 41,
+        "exact_rate": 0.8367,
+        "constant_turns": 42,
+        "varied_turns": 7,
+        "alignment_delta": 0.0
+      }
+    },
+    "CLaC Encoder": {
+      "macro_f1": 0.7051,
+      "accuracy": 0.7597,
+      "per_class_f1": {
+        "Clear Reply": 0.6104,
+        "Ambivalent": 0.8241,
+        "Clear Non-Reply": 0.6809
+      },
+      "support": {
+        "Clear Reply": 79,
+        "Ambivalent": 206,
+        "Clear Non-Reply": 23
+      },
+      "confusion_matrix": [
+        [
+          47,
+          31,
+          1
+        ],
+        [
+          28,
+          171,
+          7
+        ],
+        [
+          0,
+          7,
+          16
+        ]
+      ],
+      "strict_mixed": {
+        "turns": 37,
+        "rows": 91,
+        "row_correct": 56,
+        "row_acc": 0.6154,
+        "exact_turns": 7,
+        "exact_rate": 0.1892,
+        "constant_turns": 30,
+        "varied_turns": 7,
+        "alignment_delta": 0.0842
+      },
+      "strict_mixed_two": {
+        "turns": 24,
+        "rows": 48,
+        "row_correct": 29,
+        "row_acc": 0.6042,
+        "exact_turns": 5,
+        "exact_rate": 0.2083,
+        "constant_turns": 19,
+        "varied_turns": 5,
+        "alignment_delta": 0.1042
+      },
+      "strict_same": {
+        "turns": 49,
+        "rows": 112,
+        "row_correct": 99,
+        "row_acc": 0.8839,
+        "exact_turns": 41,
+        "exact_rate": 0.8367,
+        "constant_turns": 44,
+        "varied_turns": 5,
+        "alignment_delta": 0.0
+      }
+    },
+    "CLaC Prompt": {
+      "macro_f1": 0.7815,
+      "accuracy": 0.8084,
+      "per_class_f1": {
+        "Clear Reply": 0.7073,
+        "Ambivalent": 0.8529,
+        "Clear Non-Reply": 0.7843
+      },
+      "support": {
+        "Clear Reply": 79,
+        "Ambivalent": 206,
+        "Clear Non-Reply": 23
+      },
+      "confusion_matrix": [
+        [
+          58,
+          21,
+          0
+        ],
+        [
+          27,
+          171,
+          8
+        ],
+        [
+          0,
+          3,
+          20
+        ]
+      ],
+      "strict_mixed": {
+        "turns": 37,
+        "rows": 91,
+        "row_correct": 64,
+        "row_acc": 0.7033,
+        "exact_turns": 14,
+        "exact_rate": 0.3784,
+        "constant_turns": 16,
+        "varied_turns": 21,
+        "alignment_delta": 0.1877
+      },
+      "strict_mixed_two": {
+        "turns": 24,
+        "rows": 48,
+        "row_correct": 33,
+        "row_acc": 0.6875,
+        "exact_turns": 10,
+        "exact_rate": 0.4167,
+        "constant_turns": 13,
+        "varied_turns": 11,
+        "alignment_delta": 0.1875
+      },
+      "strict_same": {
+        "turns": 49,
+        "rows": 112,
+        "row_correct": 99,
+        "row_acc": 0.8839,
+        "exact_turns": 39,
+        "exact_rate": 0.7959,
+        "constant_turns": 41,
+        "varied_turns": 8,
+        "alignment_delta": 0.0
+      }
+    }
+  },
+  "cse_uoi_stage1_to_stage2": {
+    "row_transitions": {
+      "single_question": {
+        "rows": 105,
+        "changed": 7,
+        "changed_to_ambivalent": 7,
+        "fixed": 3,
+        "broken": 4,
+        "wrong_to_wrong": 0,
+        "unchanged": 98,
+        "net_correct_delta": -1
+      },
+      "strict_same": {
+        "rows": 112,
+        "changed": 11,
+        "changed_to_ambivalent": 11,
+        "fixed": 9,
+        "broken": 2,
+        "wrong_to_wrong": 0,
+        "unchanged": 101,
+        "net_correct_delta": 7
+      },
+      "strict_mixed": {
+        "rows": 91,
+        "changed": 15,
+        "changed_to_ambivalent": 15,
+        "fixed": 8,
+        "broken": 7,
+        "wrong_to_wrong": 0,
+        "unchanged": 76,
+        "net_correct_delta": 1
+      },
+      "all_308": {
+        "rows": 308,
+        "changed": 33,
+        "changed_to_ambivalent": 33,
+        "fixed": 20,
+        "broken": 13,
+        "wrong_to_wrong": 0,
+        "unchanged": 275,
+        "net_correct_delta": 7
+      }
+    },
+    "strict_mixed_turn_transitions": {
+      "turns": 37,
+      "rescued_exact": 5,
+      "lost_exact": 6,
+      "net_exact_delta": -1,
+      "div_reduced": 6,
+      "div_added": 2,
+      "rescued_turn_keys": [
+        "https://www.presidency.ucsb.edu/documents/the-presidents-news-conference-0\u0001q. i've just two questions related to the amazing fact that a quarter of your presidency lies ahead. first, i keep reading that you'll be remembered only for iraq, and i wonder what other areas you believe you're building, a record of transformation you hope will last the ages. and second, a followup on julie's question, what is your plan for either changing your role or keeping control of the agenda at a time when democrats have both houses on the hill, and when the '08 candidates are doing their thing?\u0001well, one is to set priorities. that's what i've just done, setting a priority. my message is: we can work together. and here are some key areas where we've got to work together, reauthorization of no child left behind, minimum wage. i hope we're able to work together on free trade agreements. we can work together on social security reform and medicare reform, entitlement reform. we need to work together on energy, immigration, earmarks.the leadership has expressed their disdain for earmarks; i support their disdain for earmarks. i don't like a process where it's not transparent, where people are able to slip this into a bill without any hearing or without any recognition of who put it in there and why they put it in there. it's just not good for the system, and it's not good for building confidence of the american people in our process or in the congress.the first part of the—oh, last 2 years. i'm going to work hard, michael. i'm going to sprint to the finish, and we can get a lot done. and you're talking about legacy. here—i know—look, everybody is trying to write the history of this administration even before it's over. i'm reading about george washington still. my attitude is, if they're still analyzing number 1, 43 ought not to worry about it and just do what he thinks is right and make the tough choices necessary.we're in the beginning stages of an ideological struggle, michael. it's going to last a while. and i want to make sure this country is engaged in a positive and constructive way to secure the future for our children. and it's going to be a tough battle.i also believe the medicare reform—the first meaningful, significant health care reform that's been passed in a while—is making a huge difference for our seniors. no child left behind has been a significant education accomplishment, and we've got to reauthorize it. we have proven that you can keep taxes low, achieve other objectives, and cut the deficit. the entrepreneurial spirit is high in this country, and one way to keep it high is to keep—let people keep more of their own money.so there's been a lot of accomplishment. but the true history of any administration is not going to be written until long after the person is gone. it's just impossible for short-term history to accurately reflect what has taken place. most historians, you know, probably had a political preference, and so their view isn't exactly objective—most short-term historians. and it's going to take a while for people to analyze mine or any other of my predecessors until down the road when they're able to take—watch the long march of history and determine whether or not the decisions made during the 8 years i was president have affected history in a positive way.i wish you all a happy holiday. thank you for your attendance. have fun. enjoy yourself. for those lucky enough to go to crawford, perhaps i'll see you down there.thank you.",
+        "https://www.presidency.ucsb.edu/documents/the-presidents-news-conference-1135\u0001q. mr. president, back to the economy for a moment. the fed took its half-point rate cut the other day. do you think that was enough to stave off recession? and if not, are there other steps you're prepared to do financially?\u0001roger, i do not comment on the decisions made by the fed. i will comment on ben bernanke; i think he's doing a fine job. the white house and the congress are responsible for fiscal policy. the worst decision the congress could make would be to raise taxes during this period. we don't need to raise taxes in order to fund budget priorities. we have submitted a budget that shows we can get to balance by 2012 without raising taxes, and its one of the reasons i feel so strongly about—that's why i'm not going to let the taxes be raised.fletch [michael fletcher, washington post].",
+        "https://www.presidency.ucsb.edu/documents/the-presidents-news-conference-with-president-vladimir-v-putin-russia-sochi\u0001q. my question is—first to both presidents—you mentioned that yesterday and today you summed up the 8 years of your cooperation. i would like to ask you, if you assess your work, have there been more pluses or minuses? and please tell me, what have you achieved, and what concrete things will be bequeathed to your successors? do you think the world has become a safer and more secure place? and how has the u.s.-russian relationship influenced world politics?and my question to the united states now—to the president of the united states now—you have met president-elect today— dmitry medvedev. you talked about the impression you have of him. i would like to ask you, did you discuss the schedule of your further exchanges with him in the course of this year—for the remaining part of this year?\u0001okay, i will start answering. has it become better, or has it become worse? we always want to have more of a good thing, and we shouldn't forget that the—as we say, the better is the worst enemy of the good.let us remember the world on the brink of a nuclear disaster during the caribbean crisis, and now let us look at the u.s.russia relationship today. a crisis like the cuban crisis would not be possible now; it would be unthinkable. i agree with george when he said that russia and the united states no longer consider each other as enemies. at a minimum, they look at each other as partners, and i believe this is very important.of course, a lot of outstanding issues remain. it is true that we do have disagreements on some sensitive areas of our cooperation, but at the same time, we do have enough strength to search for solutions. and as our meeting today has shown, we are capable of achieving positive re-sults—that is, on the whole—in counterterrorism, in fighting proliferation of weapons of mass destruction and missile technology, of fighting the drug threat. all of these create a reliable platform for cooperation, not only between russia and the united states but a platform that contributes to ensuring international security.if we mention on top of that our economic cooperation, we can state that in the past 8 years, we have been able to improve the relations between our two countries and in the world as a whole. yes, i agree with that answer. and secondly, i spent—i told president-elect that i would see him in japan at the g-8, and that's the only scheduling matters that we discussed. and i'm going to finish out my term—my time with vladimir, and then i'll turn my attention to the president when he gets to be the president. but the first time i suspect we'll meet will be in the scheduled meeting in japan.thank you.",
+        "https://www.presidency.ucsb.edu/documents/the-presidents-news-conference-with-president-vladimir-v-putin-russia-strelna-russia\u0001q. mr. president, we know that you talked about iran and north korea. let me ask you if you moved forward at all on these issues? did you ask russia to take specific steps, for example with iran, to agree to u.n. sanctions? did you discuss what you could move on—in north korea to move it forward?and, president putin, is russia now willing, if necessary, to vote for sanctions in the united nations to stop iran's nuclear preparations?\u0001we strategized on both issues. but this isn't the first time that we've talked together to—on how to solve problems. you might remember that russia proposed a very interesting way forward for . it was the putin government that said to the ians, if you want a civilian nuclear power program, we will support you in that; however, we will provide the fuel, and we'll collect the spent fuel. i thought it was a very innovative approach to solving the problem. i strongly supported the initiatives.so, bill [bill plante, cbs news], to answer your question, this isn't the first time that we have strategized on how to solve this problem. and, yes, we talked about the u.n. security council resolution. and, no, i'm not going to tell you the particulars about the conversation. i will tell you, however, that there is common agreement that we need to get something done at the u.n., and i'm confident we will be able to do that. and there's agreement that we need to get something done on north korea at the united nations.here's the thing, though, just so that everybody understands: diplomacy is not two countries just saying, this is the way it is. diplomacy is two countries agreeing to work together with other countries, in this case, to come up with common language that we can live with that sends the same message, and that is, no nuclear weapons programs.our goal and objective is to have a nuclear-free—nuclear weapons-free korean peninsula. russia shares that objective, china shares the objective, japan shares the objective, and south korea shares the objective. so we've got common ground to move forward, and now we're working on language. and it was a very constructive meeting. you know, i have spoken on this count for many times. i can repeat, it is not in russia's national interest to see a proliferation of weapons of mass destruction, including nuclear weapons, especially in such an explosive region as the middle east.this is something that we tell our ian partners directly. we have always told them about it. there is nothing novel or new about our position in this respect. but we work on the assumption that we have to find efficient ways of ensuring security around the world. we need to take efficient diplomatic steps that would not disrupt the gentle fabric of the negotiations in the search for mutually acceptable decisions. and we're satisfied with the status of the u.s.-russia relationship in this area.",
+        "https://www.presidency.ucsb.edu/documents/the-presidents-news-conference-with-secretary-state-condoleezza-rice-crawford-texas\u0001q. mr. president, you've spoken with prime minister blair and chancellor merkel about this. have you spoken directly with prime ministers olmert and siniora? and if not, why not?\u0001because condi is handling those conversations, and she's doing a fine job of doing so.yes."
+      ],
+      "lost_turn_keys": [
+        "https://www.presidency.ucsb.edu/documents/the-presidents-news-conference-4\u0001q. morning, sir. i'd like to ask you another question about iraq. it's been another bloody day there. the last several weeks have been 40, 50, 60 bodies a day. we've been talking for the last several months about iraq being on the brink of a civil war. i'd like to ask you if it's not time to start talking about iraq as being in a civil war, and if it's not, what's the threshold?\u0001well, it seems like it's pretty easy to speculate from over here about the conditions on the ground. and so what i do is i talk to people like our ambassador and general casey, which i just did this morning. and they and the iraqi government just don't agree with the hypothesis it is a civil war. they believe that there's, no question, violence; they believe that al qaida is still creating havoc; they know there's people taking reprisal; they're confident there are still saddamists who are threatening people and carrying out attacks.but they also believe that the baghdad security plan is making progress. there was a lot of discussion about al anbar province recently, and i spent some time talking with our commanders. no question, it's a dangerous place. it's a place where al qaida is really trying to root themselves; it's a place from which they'd like to operate. you know, this business about al qaida, al anbar's loss is just not the case; it's not what our commanders think.so to answer your question, there's no question, it's tough. what i look for is whether or not the unity government is moving forward, whether or not they have a political plan to resolve issues such as oil and federalism, whether or not they're willing to reconcile, and whether or not iraqi troops and iraqi police are doing their jobs.",
+        "https://www.presidency.ucsb.edu/documents/the-presidents-news-conference-with-president-hamid-karzai-afghanistan\u0001q. thank you, sir. even after hearing that one of the major conclusions of the national intelligence estimate in april was that the iraq war has fueled terror growth around the world, why have you continued to say that the iraq war has made this country safer?and to president karzai, if i might, what do you think of president musharraf's comments that you need to get to know your own country better when you're talking about where terror threats and the taliban threat is coming from?\u0001do you want to start? go ahead, please. [] i, of course, read the key judgments on the nie. i agree with their conclusion that because of our successes against the leadership of al qaida, the enemy is becoming more diffuse and independent. i'm not surprised the enemy is exploiting the situation in iraq and using it as a propaganda tool to try to recruit more people to their murderous ways.some people have guessed what's in the report and have concluded that going into iraq was a mistake. i strongly disagree. i think it's naive. i think it's a mistake for people to believe that going on the offense against people that want to do harm to the american people makes us less safe. the terrorists fight us in iraq for a reason: they want to try to stop a young democracy from developing, just like they're trying to fight this young democracy in afghanistan. and they use it as a recruitment tool, because they understand the stakes. they understand what will happen to them when we defeat them in iraq.you know, to suggest that if we weren't in iraq, we would see a rosier scenario with fewer extremists joining the radical movement requires us to ignore 20 years of experience. we weren't in iraq when we got attacked on september the 11th. we weren't in iraq, and thousands of fighters were trained in terror camps inside your country, mr. president. we weren't in iraq when they first attacked the world trade center in 1993. we weren't in iraq when they bombed the . we weren't in iraq when they blew up our embassies in kenya and tanzania. my judgment is, if we weren't in iraq, they'd find some other excuse, because they have ambitions. they kill in order to achieve their objectives.you know, in the past, usama bin laden used somalia as an excuse for people to join his jihadist movement. in the past, they used the israeli-palestinian conflict. it was a convenient way to try to recruit people to their jihadist movement. they've used all kinds of excuses.this government is going to do whatever it takes to protect this homeland. we're not going to let their excuses stop us from staying on the offense. the best way to protect america is defeat these killers overseas so we do not have to face them here at home. we're not going to let lies and propaganda by the enemy dictate how we win this war.now, you know what's interesting about the nie? it was a intelligence report done last april. as i understand, the conclusions—the evidence on the conclusions reached was stopped being gathered on february—at the end of february. and here we are, coming down the stretch in an election campaign, and it's on the front page of your newspapers. isn't that interesting? somebody has taken it upon themselves to leak classified information for political purposes.i talked to john negroponte today, the dni. you know, i think it's a bad habit for our government to declassify every time there's a leak, because it means that it's going to be hard to get good product out of our analysts. those of you who have been around here long enough know what i'm talking about. but once again, there's a leak out of our government, coming right down the stretch in this campaign, to create confusion in the minds of the american people, in my judgment, is why they leaked it.and so we're going to—i told the dni to declassify this document. you can read it for yourself. we'll stop all the speculation, all the politics about somebody saying something about iraq, somebody trying to confuse the american people about the nature of this enemy. and so john negroponte, the dni, is going to declassify the document as quickly as possible. he'll declassify the key judgments for you to read yourself. and he'll do so in such a way that we'll be able to protect sources and methods that our intelligence community uses. and then everybody can draw their own conclusions about what the report says.thank you.",
+        "https://www.presidency.ucsb.edu/documents/the-presidents-news-conference-with-president-vladimir-v-putin-russia-sochi\u0001q. thank you. mr. president, your joint statement on missile defense is still far short of a deal for russian support or even acquiescence on this project. isn't this just a matter of kicking the can down the road, in the twilight of both of your terms, to a new u.s. administration that may or may not even support it?and, president putin, what would it take for you to be convinced that such a system would not be a threat to russian security? and how would russia respond if the u.s. went ahead with this anyway, as well as bringing ukraine and georgia into nato?\u0001i think i just explained how far we have come on this issue. this is a concept that i talked to vladimir about a while ago, and we have come a long way. read the document, and read what it says. it clearly talks about a strategic relationship. it talks about the need for transparency and confidence-building measures. it is a really good opportunity to put a framework in place for our nations to work together.now, you can cynically say, it's kicking the can down the road. i don't appreciate that, because this is an important part of my belief that it's necessary to protect ourselves. and i have worked—reached out to vladimir putin. i knew this was of concern to him, and i have used my relationship with him to try to get something in place that causes russia to be comfortable with it.is it going to happen immediately? no, it's not going to happen immediately. but is this a good opportunity to work together? you bet it is—for the common good. and so i feel comfortable with it, and i think it is—you know, i happen to believe it is a significant breakthrough, simply because i've been very much involved with this issue and know how far it's come. what could convince russia that this system is not aimed against our nation? i would like to point out several elements here. first, the first—the best thing to do is to work jointly on a global missile defense, with an equal, democratic-style access to managing such a system. this is what george was just talking about when he said that, at the technological level, certain exchanges made it possible— information exchange may be possible. we can work jointly if we launch such joint work with equal democratic access to managing the system. this will be the best guarantee of the security of all.if we fail to do it at this point, then we will insist that the system, the transparency that we talk about, verification matters, could be objective and could work on—could function on an ongoing basis, on a permanent basis, with the help of experts that should be present at those sites on a permanent basis. this is the answer to the first part of your question.as far as nato enlargement is concerned, we talked about it at length earlier today. i reaffirmed russia's position on this count. i believe that in order to improve relations with russia, it is necessary not to pull the former soviet republics into political/military blocs, but to develop relations with russia itself. and then the actions of the bloc, of this or that issue, in a few years will not be perceived so acutely in this country, as is the case today.as far as enlargement is concerned, technical enlargement of nato, i believe that this is a policy which is in conformity with a former, old logic, when russia was perceived as an adversary, which is no longer the case today. as churchill said, if you can't change the subject, it is a sign of radicalism.",
+        "https://www.presidency.ucsb.edu/documents/the-presidents-news-conference-with-prime-minister-junichiro-koizumi-japan\u0001q. thank you, mr. president. you've said that you wanted to close the prison at guantanamo bay, but you were waiting for the supreme court decision that came out today. do you intend now to close the guantanamo bay quickly? and how do you deal with the suspects that you've said were too dangerous to be released or sent home?\u0001thank you for the question on a court ruling that literally came out in the midst of my meeting with the prime minister—and so i haven't had a chance to fully review the findings of the supreme court. i, one, assure you that we take them very seriously; two, that to the extent that there is latitude to work with the congress to determine whether or not the military tribunals will be an avenue in which to give people their day in court, we will do so.the american people need to know that this ruling, as i understand it, won't cause killers to be put out on the street. in other words, there's not a—it was a drive-by briefing on the way here; i was told that this was not going to be the case. at any rate, we will seriously look at the findings, obviously. and one thing i'm not going to do, though, is i'm not going to jeopardize the safety of the american people. people have got to understand that. i understand we're in a war on terror, that these people were picked up off of a battlefield. and i will protect the people and, at the same time, conform with the findings of the supreme court.",
+        "https://www.presidency.ucsb.edu/documents/the-presidents-news-conference-with-prime-minister-nuri-al-maliki-iraq\u0001q. mr. president and mr. prime minister, why should one expect this new security crackdown in baghdad to succeed when all previous ones have failed?and, mr. president, you've said before that withdrawal of u.s. troops would depend on conditions on the ground. what do conditions on the ground now in baghdad suggest in terms of whether there can be a significant withdrawal of american forces by the end of the year?\u0001i'll start—do you want to start? go ahead. actually, the circumstances that the baghdad security plans, or other plans related to basra and other places, are different in terms of circumstances from the previous plans. today, iraq has a national unity government that—it is basically composed of—all elements of the iraqi people are represented in this government. iraq has a parliament; it has a constitution to face all these challenges. so what the baghdad security plan gains, in terms of support, is support from all over the segments of the iraqi population.secondly, by monitoring the reality on the ground, we will be able to ensure the success, especially what happens against the innocent people. the baghdad security forces was able to eliminate many hotspots of crimes and troubles in baghdad. one of the things that's important is for—and one of the reasons why you trust the commanders on the ground is because there needs to be flexibility. and i explained to the prime minister that i'll be making my decisions based upon the recommendations of general casey. and obviously, the violence in baghdad is still terrible, and therefore, there needs to be more troops. in other words, the commanders said, what more can we do; how best to address the conditions on the ground? and they have recommended, as a result of working with the prime minister, based upon his recommendation, that we increase the number of u.s. troops in baghdad alongside of iraqi troops. and we're going to do that.the second request that the prime minister made was that he needs more equipment for his troops. and general dempsey, along with general casey, have reviewed his requests and his ideas. and i told the prime minister if this is what these generals recommend, it's what i support.conditions change inside a country, tom. and the question is, are we going to be facile enough to change with—will we be nimble enough; will we be able to deal with the circumstances on the ground? and the answer is, yes, we will.mr. prime minister, would you like to call on somebody? there you go.",
+        "https://www.presidency.ucsb.edu/documents/the-presidents-news-conference-with-prime-minister-stephen-harper-canada-and-president\u0001q. good afternoon. this question is to the three leaders. the stock exchange mar-kets—the stock markets have gone through a severe crisis in recent weeks. how close are we to a stock exchange crash, and what measures have you taken so that it does not affect the real economy?so when you will be presenting your first report, there's an opposition party that wants to prevent this—what is the outlook in your view? what's the outlook? and do you trust—do you believe that the opposition will accept your invitation for a dialog?\u0001well, to answer the first question, there's the financial problem, which is quite delicate in several markets. what i can tell you in relation to the case of mexico, fortunately, our financial system has been solid enough to resist these critical times. i know that many central banks in several parts of the world, the european union, the federal reserve in the u.s., and other central banks, have applied considerable resources in order to bring liquidity to their financial and banking systems.now, fortunately, in the case of mexico, this has not been necessary. the financial system and the banking system is very solid. it took us a lot of work, a lot of money to have such a solid system that would resist situations like this, but fortunately, it has not required the support of liquidity from the central bank of mexico.currently, the mexican stock exchange has adjusted fixed income values. this is the case throughout the world. however, the mexican stock exchange was one of the five that actually had an increase in its value throughout the world last year, over 50 percent. and obviously, the reduction that we're seeing is somehow or another a form of a correction, which will actually improve the health of the financial markets in mexico.could it have an impact in the real economy? well, that depends on the scope of the situation, how it affects the markets, particularly the north american markets, which affects us most. my belief is that the situation is beginning to stabilize. and it will depend on the impact that it might have on the growth of the u.s., which, as you know, mexico depends on this growth, on the u.s. growth.now, in relation to the second subject, the second issue, i have invited legislators. i'm a democrat that believes in the basic ideas and that believes in constructing dialog, and this is what i'm seeking in congress, constructive dialog. unfortunately, i still haven't received a positive answer from this—in relation to this invitation, but i believe, i trust that in the future, there will be greater willingness to talk about issues of concern for all mexicans.i know it's another system, canada is, but prime minister harper has to talk to his parliament just about every day, every week. and i think—i would say that we would—i would very much like to have an institutional way in mexico so that we're able to work and to talk about what we agree with and what we don't agree with in our country. i'll be willing to talk to anybody that wants to talk to me, particularly within congress.now, in relation to the attitude of the prd or other members of that party, i respect them, and of course, i appeal to the sense of responsibility towards the country. and i hope that maturity will prevail and common sense too. so the only thing that will be lost with this is that anybody that breaks the basic laws of our institutional life—let's say that citizens know very well and recognize the maturity and the responsibility of political parties, and the people of our country are able to punish these attitudes too. our monetary and financial systems that monitor it are following it closely. but naturally, there are certain differences in their assets and liabilities, and some of the major corporations will have drops in their stocks. that is the normal course. but i can assure you that the capital situation of our major corporations, our financial institutions, of our individual persons are very strong.[.]our economic and financial institutions that are responsible for watching these markets are monitoring them closely. at the same time, just to remind people, it's normal for the price of assets of various securities or companies or whatever to go up and down in the marketplace. it's not unusual. i can assure you that the position of canadian financial sector, in particular our banks, canadian companies in general, and the household sector, our capital positions are very strong. the fundamentals of the u.s. economy are strong. inflation is down; interest rates are low; the employment picture is strong; exports are up. we grew at over 3 percent in the second quarter. the fundamental question is, is there enough liquidity in our system as people readjust risk? and the answer is, yes, there is."
+      ]
+    },
+    "strict_same_turn_transitions": {
+      "turns": 49,
+      "rescued_exact": 7,
+      "lost_exact": 1,
+      "net_exact_delta": 6,
+      "div_reduced": 8,
+      "div_added": 2,
+      "rescued_turn_keys": [
+        "https://www.presidency.ucsb.edu/documents/the-presidents-news-conference-1132\u0001q. mr. president, a new intelligence report says that iran halted its nuclear weapons program 4 years ago and that it remains frozen. are you still convinced that iran is trying to build a nuclear bomb? and do the new findings take the military option that you've talked about off the table?\u0001here's what we know. we know that they're still trying to learn how to enrich uranium. we know that enriching uranium is an important step in a country whose desire it was to develop a weapon. we know they had a program. we know the program was halted.i think it is very important for the international community to recognize the fact that if were to develop the knowledge that they could transfer to a clandestine program, it would create a danger for the world. and so i view this report as a warning signal that they had the program; they halted the program. and the reason why it's a warning signal is that they could restart it. and the thing that would make a restarted program effective and dangerous is the ability to enrich uranium, the knowledge of which could be passed on to a hidden program.and so it's a—to me, the nie provides an opportunity for us to rally the international community—continue to rally the community to pressure the ian regime to suspend its program.you know, the nie also said that such pressure was effective, and that's what our government has been explaining to our other partners in keeping the international pressure on . the best diplomacy, effective diplomacy, is one in which all options are on the table.intelligence reform/",
+        "https://www.presidency.ucsb.edu/documents/the-presidents-news-conference-4\u0001q. mr. president, you have said throughout the war in iraq and building up to the war in iraq that there was a relationship between saddam hussein and zarqawi and al qaida. a senate intelligence committee report a few weeks ago said there was no link, no relationship, and that the cia knew this and issued a report last fall. and yet a month ago, you were still saying there was a relationship. why did you keep saying that? why do you continue to say that? and do you still believe that?\u0001the point i was making to ken herman's [austin american-statesman] question was that was a state sponsor of terror and that mr. zarqawi was in iraq. he had been wounded in afghanistan, had come to iraq for treatment. he had ordered the killing of a u.s. citizen in jordan. i never said there was an operational relationship. i was making the point that had been declared a state sponsor of terror for a reason, and therefore, he was dangerous.the broader point i was saying, i was reminding people was why we removed from power. he was dangerous. i would hope people aren't trying to rewrite the history of ; all of a sudden, he becomes kind of a benevolent fellow. he's a dangerous man. and one of the reasons he was declared a state sponsor of terror was because that's what he was. he harbored terrorists; he paid for families of suicide bombers. never have i said that gave orders to attack 9/11. what i did say was, after 9/11, when you see a threat, you've got to take it seriously. and i saw a threat in , as did congress, as did the . i firmly believe the world is better off without saddam in power, martha.dave [david gregory, nbc news]. he's back.military commissions act of 2006",
+        "https://www.presidency.ucsb.edu/documents/the-presidents-news-conference-4\u0001q. thank you, mr. president. on another of your top priorities, immigration, leaders of both parties have indicated that any chance of comprehensive immigration reform is dead before the election. is this an issue you would like to revisit in a lame-duck session after the election? or would it be put off until the new congress?\u0001bob, i strongly believe that in order to protect this border, congress has got to pass a comprehensive plan that on the one hand provides additional money to secure the border and on the other hand recognizes that people are sneaking in here to do jobs americans aren't doing. it would be better that they not sneak in, that they would come on a temporary basis, in an orderly way, to do work americans aren't doing and then go home. and i will continue to urge congress to think comprehensively about this vital piece of legislation.i went up to the hill yesterday, and of course this topic came up. it's exactly what i told the members of congress. they wanted to know whether or not we were implementing border security measures that they had funded last january, and the answer is, we are. one of the key things i told them was we had ended what's called catch-and-release. that was a—you know, a border patrol agent would find somebody, particularly from—not from mexico, and would say, well, we don't have enough detention space, so why don't you come back and check in with the local person you're supposed to check in with, and then they'd never show back up. and that, of course, frustrated the border patrol agents; it frustrates american citizens; it frustrates me. and we ended it because congress appropriated money that increased the number of beds available to detain people when we get them sneaking into our country illegally.the border has become modernized. and secretary chertoff here, later on this month, will be announcing further modernizations, as he has led a contract that will use all kinds of different technologies to make the border more secure. but in the long run, to secure this border, we've got to have a rational work plan.and finally, we're going to have to treat people with dignity in this country. ours is a nation of immigrants, and when congress gets down to a comprehensive bill, i would just remind them, it's virtually impossible to try to find 11 million folks— who have been here, working hard and, in some cases, raising families—and kick them out. it's just not going to work. but granting automatic citizenship won't work either. to me, that would just provide an additional incentive for people to try to sneak in, and so therefore, there is a rational way forward. i'll continue working—i don't know the timetable. my answer is, as soon as possible; that's what i'd like to see done.thank you. let's see, wendell. coming your way. everybody is going to get one.",
+        "https://www.presidency.ucsb.edu/documents/the-presidents-news-conference-with-president-thomas-yayi-boni-benin-cotonou\u0001q. hi, i'm from the beninese national radio. mr. president, since you have been in power, you have done trips to the united states and benin. last time, you discussed with president bush of the issue of cotton, american subsidies to their farmers in that country. and we saw with which enthusiasm you tackled this issue because, indeed, cotton is one of the pillars of the beninese economy. so based on this visit, and up until today, have these things evolved? but is the issue of cotton still a sensitive issue?\u0001i must confess that when we started these discussions, we on purpose did not talk about this, because the president asked us, what is your country ailing of? and i didn't bring up cotton. it's he himself who asked: what about this cotton business? what's going on with cotton? and i thanked him profusely for that.so, of course, he shared his vision with us, and he is encouraging us to diversify the sources of solutions to the problem that we have today, namely the cotton industry. he is aware that in our subregion—when we, for example, look at west africa, and you add central africa to that, and a— one citizen out of two lives out of that industry. so i do believe of the workers in burkina faso and mali, niger and togo, elsewhere, senegal—and quite naturally, i think of my compatriots who commit themselves everyday that gives them into this line of business.so, mr. president, i was expecting that the press would indeed bring up this issue because anybody who decides to fight on behalf of africa against poverty cannot be— allow the cotton industry to deteriorate or to disappear. i do believe that there's a strong correlation between the health of the cotton industry and the prosperity of our countries.so you indeed gave us some advice. i could repeat some of this advice. he said, do everything you can to bring added value. that's his first piece of advice. and he asked us to translate this into a vision, and this vision must also be part of a political vision and of a strategy. and i answered him, you are perfectly right. we ourselves—this was the direction that we have chosen for ourselves. but we are limited by various constraints, such as the shortcomings of some of our infrastructure, which are indispensable.for example, electricity: i even told him that electricity for the textile industry is basically what blood is for the human body. that we do have basic issues, basic shortcomings, in terms of energy, electricity, water, and so on, truly, and if you could help us in that regard. and he told me to—recommend to talk to opic, in terms of the united states, and to create a partnership between the private and public sectors to allow us to move ahead.and i reassured him, and i told him that this issue is being discussed within the communities that we have—ecowas—so that we can indeed come up with a subregional strategy, because our countries, taken alone, cannot do anything by themself, especially when you look at the difference in the asian countries, in terms of their textile agencies. and practically no country in the world can compete against them.so of course, the president did not fail to follow up this question that i asked him when i was at the white house, namely the issue of subsidies. i think you are, indeed, right. of course, he believed that this was an american issue, and that it's not even at his level that the core issue is being discussed—it's at the senate; it's in congress—and that in reality, his concern is to ensure that these efforts towards other countries—in order to resume the doha cycle. it's through that doha cycle that we'll come up with a solution. and he said, if europe moves, if china moves, and if everyone else moves this, america moves. and i said, you're absolutely right. but there's one other issue, because when we talked about—with european leaders, they told me, well, if america moves, we europeans, we will move ourselves. so—and he says, now, if europe moves, well, we will move.so since the america is the great america, i do hope that great america will move, because i wrote to him when this issue was being debated in congress. and i told him, truly, please intervene personally to ensure that the united states will indeed be the first to make the move.so today i applaud the fact that he did remember my request, but he did say you can count on him personally, on great america, to ensure that the doha round will resume. and of course, we will come up with a solution to this—of world governance—to ensure that international trade can truly help the development of the poorest countries, of which we are.so that's where we are. that's in the update. i would like to thank him very much, because he was the first one, personally, to ask this question. yes, i brought it up because it was on his mind. and look, the way to solve this issue is for the doha round to succeed. and the united states has made moves on agricultural subsidies at the—during the negotiations. as a matter of fact, the talks were stalled earlier in my presidency, and i gave a speech that said, we're going to move on subsidies, and we expect others to, but we'll take the first step—and have.and so we'll see what happens. these are serious negotiations, but our attitude is, is that we're willing to reduce agricultural subsidies. we just want to have access to people's markets, just like they've got to our markets. and i told the president i was fairly optimistic that we can succeed with the doha round, and we'll keep working it.i also said that commodities—whether the united states has subsidies or not, commodities—cotton can be overproduced. there's a lot of cotton producers. and so the best way to deal with commodity swings is to be a value-added processor; take the cotton and convert it into a product people want. and that's why we got into the discussion about electricity needs and, you know, is there investment capital available. and now it's in washington, dc, that opic has got some expanded programs that he ought to look into. so it was a good discussion.ann [ann compton, abc news].",
+        "https://www.presidency.ucsb.edu/documents/the-presidents-news-conference-with-prime-minister-ehud-olmert-israel-jerusalem\u0001q. mr. president, are you disappointed that the israelis and the palestinians haven't made more specific progress since annapolis? and is it maybe time for you to apply some of that direct pressure you referred to earlier?and for the prime minister, did you offer any new assurances to the president—or do you plan to—that israel will stop disputed settlement and construction activity?\u0001step one of any complicated process that is going to require a lot of hard work and serious dialogue is whether the mindset is right. it's one thing for somebody to say to the president, sure, we're for a two state, just to make the president feel okay. that's not the case here. the fundamental questions that i was seeking at annapolis and on my return trip is the understanding about the power of what a vision will do for peace.you know, one of the concerns i had was that, whether it be the unprovoked rocket attacks or the issues of settlement, that the leaders would be so bogged down in the moment that they would lose sight of the potential for a historic agreement. and i've come away with the belief that while those issues are important and certainly create consternation amongst the respective constituencies, that both leaders are determined to make the hard choices necessary.now, implicit in your question is whether or not the president should butt in and actually dictate the end result of the agreement. in my judgment, that would cause there to be a nonlasting agreement. in my judgment, the only way for there to be a vision that means something is for the parties to seriously negotiate that vision. if you're asking me, am i nudging them forward, well, my trip was a pretty significant nudge, because yesterday they had a meeting.and by the way, the atmosphere in america was, nothing is going to happen, see; that these issues are too big on the ground. therefore, you two can't get together and come up with any agreements. you just heard the man talk about their desire to deal with core issues, which, i guess for the uneducated on the issue, that means dealing with the issues like territory and right of return and jerusalem. those are tough issues—the issue of israeli security. and they're going to sit down at the table and discuss those issues in seriousness.and i've been briefed today from the israeli perspective of those discussions. tomorrow i'll be briefed by the palestinians about their interpretation.now, there's three tracks going on, by the way, during this process. one is the vision track. let me just make sure everybody understands—in our delegation—the goal. the goal is for there to be a clear vision of what a state would look like so that, for example, reasonable palestinian leadership can say, here's your choice: you can have the vision of hamas, which is dangerous and will lead to war and violence, or you can have the vision of a state, which should be hopeful.the second track is to help both parties deal with roadmap issues. settlements is a roadmap issue; security is a roadmap issue, in a certain limited sense. third issue is to help the palestinians, one, organize their security forces so that they can better assure their own people and, equally importantly, better assure israel that they can deal with the extremists in their midst. that's what general dayton is doing here, for example. or an economic track—listen, the best way to make sure that the palestinians realize there's a hopeful future in which it's in their interests to live at peace with israel is for them to realize that they've got an economy in which they can make a living. and tony blair is helpful on that, and so is america.and so you're watching three tracks parallel each other. and the one, of course, you're asking about is whether or not the leadership has got the willingness and the desire and the drive to design a state, compatible to both sides. and my answer is, yes, i think they will. i hope that i don't disappoint anyone—certainly not the president, because we talked at length— if i will say that the president didn't ask for me to make any commitments other than the ones that israel made already with regard to the peace process and as i have spelled it out on many different occasions, including in annapolis, which was a very, as i said, a very important event. the commitment of israel is absolutely to carry on in this process in order to realize the vision of two states living side by side, as i said before.now, there are many issues. settlement is one of the issues. we made clear our position. and i know that sometimes not everyone is happy with this position, but we are very sincere. and we were never trying to conceal any of these facts from anyone, starting with president bush and secretary rice and, of course, our palestinian partners.they know that there is a moratorium on new settlements and the new expropriation of land in the territories. but they also know, and we have made it clear, that jerusalem, as far as we are concerned, is not in the same status. and they know that the population centers are not in the same status. and there might be things that will happen in the population centers or in jerusalem which they may not be in love with, but we will discuss them, and we will not hide them. we are not going to build any new settlements or expropriate land in the territories. we made it clear, and we will stand by our commitments. and we will fulfill all our commitments as part of the roadmap because this is an essential part for any progress that will have to take place in the future.but there are some aspects only just realized which one can't ignore, and everyone knows that certain things in jerusalem are not in the same tactical level as they are in other parts of the territories which are outside the city of jerusalem. and so it's true about some population centers. so there was nothing that happened that was not known in advance to all our partners in this process. we made clear our positions. we made clear exactly what we can do, what we can't do, what we want to do, and what we will not be able to do. and i think that they all know it, and they—at least even when sometimes they disagree with us, they at least respect our sincerity and openness about these issues.",
+        "https://www.presidency.ucsb.edu/documents/the-presidents-news-conference-with-prime-minister-junichiro-koizumi-japan\u0001q. on north korea, i'd like to ask a question of both of you, prime minister and president. on north korea, i understand you spent a lot of time to exchange views. it is said that the north koreans are preparing to launch taepodong-2. to resolve this missile issue, what kind of cooperation do you think is possible between japan and the united states? and also, did you discuss possibly referring the matter to the u.n. security council?on the abduction issue and human rights issue, i understand, mr. president, you've shown deep concern for the resolution of the abduction issue. what sort of cooperation do you think is possible between the u.s. and japan?\u0001do you want to go? yes, please. the ns—i believe, in the first place, we need to try and approach the ns not to launch taepodong-2, through various efforts, and should they ever launch the missile, that will cause various pressures—we would apply various pressures. and we discussed that. i believe it is best that i do not discuss what specific pressures we were talking about.as we approach the ns, we shall maintain close cooperation and coordination with the united states, including the abduction issue. ——all kinds of opportunities, and the u.n. is an opportunity to express our common concern. you know, another interesting opportunity is, over time, to work on missile defenses. the japanese cannot be—afford to be held hostage to rockets. and neither can the united states or any other body who loves freedom. and so one really interesting opportunity is for—to share and cooperate on missile defenses.you know, the leader of is just going to have to make a decision: does he want to be isolated from the world, or is he interested in being an active participant in, kind of, the nations of the world who care about their people and desire peace? it's his choice to make. we've made our choice. we believe it's important for nations such as japan and the united states to be active participants in the world in a positive way. and that's what we're doing.you know, a lot of the focus of our relationship is based upon, obviously, iraq and afghanistan, but the truth of the matter is, japan and the united states make mighty contributions to end suffering because of disease and hunger. and that's why i appreciate the prime minister's leadership. he understands that with economic might comes serious responsibilities in the world. and the united states takes those responsibilities seriously, and so does japan. matt [matt spetalnick, reuters].",
+        "https://www.presidency.ucsb.edu/documents/the-presidents-news-conference-with-prime-minister-stephen-harper-canada\u0001q. thank you, mr. president. do you want the united nations to impose sanctions on north korea? and how will you go about persuading the russians and the chinese to back those moves if you make them? and in addition to that, sir, what kind of threat do you think north korea poses to world peace right now?\u0001nontransparent societies run by governments that aren't selected by the people are—very difficult to tell what's going on. that's part of the problem. we're dealing with a person who was asked not to fire a rocket by the chinese, the south koreans, the united states, the japanese, and the russians. and he fired seven of them, which then caused the secretary of state and myself to get on the phone with our partners and reminded them that—of the importance of speaking with one voice.it's to—saying to kim jong il, there is a better way forward for you than isolating yourself from the rest of the world; that there is a opportunity for you to stick to some of your agreements, and that is to verifiably disarm; and that there will be a better life than being isolated and, most importantly, a better life for your people than isolation will bring.and so i was on the phone this morning with hu jintao and president putin, and last night i talked to prime minister koizumi and president roh. and my message was that we want to solve this problem diplomatically, and the best way to solve the problem diplomatically is for all of us to be working in concert and to send one message, and that is—to kim jong il—that we expect you to adhere to international norms, and we expect you to keep your word.one way to send a message is through the united nations. and the japanese laid down a resolution which we support. but we're working with our partners to make sure we speak with one voice. diplomacy takes a while, particularly when you're dealing with a variety of partners. and so we're spending time diplomatically making sure that voice is unified.i was pleased from the responses i got from the leaders. they, like me, were— are concerned, concerned about a person who doesn't seem to really care about what others say. and so we're working it, working it hard. and it's—and by the way, an effective policy is one which is not just the united states trying to solve problems. so i spent time talking to the canadian prime minister about it. i mean, canada is a, should be, and must be an active participant in helping deal with problems.he brought up haiti, for example, in the oval office. canada has made a significant contribution to stability in haiti in the past. and it's an important—my only point is, is that we will continue to work with others to deal with problems that crop up."
+      ],
+      "lost_turn_keys": [
+        "https://www.presidency.ucsb.edu/documents/the-presidents-news-conference-with-president-vladimir-v-putin-russia-strelna-russia\u0001q. have you discussed proliferation of weapons of mass destruction and missile delivery, and what are the results of your talks?\u0001we sure have. we talked about our concerns about developing a nuclear weapon or having the capacity to make a nuclear weapon, and we talked about north korea. and the results of our talks are that we agree that we've got to work together to send a common message to both that there is a better way forward for these leaders.and so we're working with russia and our partners to develop security council resolutions that will send a clear message. one thing is for certain, that if the ians see that the united states and russia are working together on this issue, they'll understand the seriousness of our intent.and so we spent time talking about the issue—sure did. we understand that a grave threat that faces countries like america and russia would be—is the ability of a terrorist organization to end up with a weapon of mass destruction. both nations have had to deal with terrorism; both nations know what it's like to see people blown up. russia suffered through one of the most horrible terrorist incidents in modern mankind, which is beslan, where terrorists are willing to kill young children to achieve political objectives. and the president and i understand that when you make that kind of attitude with a weapon of mass destruction, you could be talking about greater catastrophe. and so we spent a lot of time talking about it.i think relations between the united states and russia are very good. there's a lot of skeptics on both sides of the equation as to whether or not the relationship is good. we've got people in russia questioning u.s. motives, people in america questioning russian motives. but that's what happens when you have—when you're big nations that have got influence, where you've got leaders willing to make tough decisions. and i would characterize, from my perspective, that our relationship is strong and necessary. that's the point i want to make to you, that a strong relationship will make the world a better place, in my judgment, because we'll be better able to confront the current problems that face us all. i have already mentioned that we will not participate in any crusades, in any holy alliances. this is true. i reaffirm our position in this matter. but our common goal is to make the world a more secure place, and certainly we'll be working with all our partners, including the united states, in order to address this problem. it is for this reason that we are joining our efforts with other g-8 countries.and i have to say that this is not some kind of plot against a particular country, where a certain problem emerges, be it missile or nuclear proliferation. we are seeking not only for the possibility of controlling this or that process; we are seeking opportunities for ensuring their legal access to nuclear technology. it is to this end that we have adopted our joint initiative on the creation of international centers for uranium enrichment and reprocessing of spent nuclear fuel. these are not unilateral actions aimed at trying to block somebody's access to something. this is a search for solutions that could ensure development in the world, at the same time would make the development secure in terms of nuclear nonproliferation and missile nonproliferation.we're satisfied with the level of exchanges at the working level, which we have achieved in terms of bilateral cooperation. at the summit's end, in the context of the u.n. security council, we will continue our work tonight and tomorrow in the course of our discussion with our partners who are arriving in st. petersburg."
+      ]
+    },
+    "dcg_audit": {
+      "dcg_triggered_rows": 100,
+      "dcg_changed_final_clarity": 33,
+      "mechanism_note": "In code/dcg_stage2.py (apply_dcg_sample), DCG adjusts Gemini's vote using Gemini's generated response word-count + Grok vote consensus before weighted ensemble voting—not the president's answer length."
+    }
+  },
+  "cse_uoi_stage2_minus_stage1_bootstrap": {
+    "n_boot": 5000,
+    "seed": 42,
+    "macro_f1_diff": {
+      "urls": 56,
+      "delta": 0.016,
+      "lower95": -0.0088,
+      "upper95": 0.045
+    },
+    "strict_mixed_exact_rate_diff": {
+      "urls": 26,
+      "turns": 37,
+      "delta": -0.027,
+      "lower95": -0.2051,
+      "upper95": 0.122
+    },
+    "strict_same_false_div_rate_diff": {
+      "urls": 26,
+      "turns": 49,
+      "delta": -0.1224,
+      "lower95": -0.2419,
+      "upper95": 0.0
+    }
+  },
+  "error_stratification": {
+    "annotator_unanimous_218": {
+      "n": 218,
+      "error_rates_pct": {
+        "Local TF-IDF+basic": 36.7,
+        "CLaC Encoder": 16.51,
+        "CLaC Prompt": 11.93,
+        "CSE-UOI Stage 1": 14.68,
+        "CSE-UOI Stage 2": 11.01
+      }
+    },
+    "annotator_disagreed_78": {
+      "n": 78,
+      "error_rates_pct": {
+        "Local TF-IDF+basic": 56.41,
+        "CLaC Encoder": 43.59,
+        "CLaC Prompt": 38.46,
+        "CSE-UOI Stage 1": 30.77,
+        "CSE-UOI Stage 2": 33.33
+      }
+    },
+    "len_le_512": {
+      "n": 208,
+      "error_rates_pct": {
+        "Local TF-IDF+basic": 47.12,
+        "CLaC Encoder": 26.92,
+        "CLaC Prompt": 17.79,
+        "CSE-UOI Stage 1": 18.75,
+        "CSE-UOI Stage 2": 17.31
+      }
+    },
+    "len_gt_512": {
+      "n": 100,
+      "error_rates_pct": {
+        "Local TF-IDF+basic": 31.0,
+        "CLaC Encoder": 18.0,
+        "CLaC Prompt": 22.0,
+        "CSE-UOI Stage 1": 21.0,
+        "CSE-UOI Stage 2": 17.0
+      }
+    },
+    "seen_train_url": {
+      "n": 118,
+      "error_rates_pct": {
+        "Local TF-IDF+basic": 44.07,
+        "CLaC Encoder": 28.81,
+        "CLaC Prompt": 21.19,
+        "CSE-UOI Stage 1": 17.8,
+        "CSE-UOI Stage 2": 13.56
+      }
+    },
+    "unseen_url": {
+      "n": 190,
+      "error_rates_pct": {
+        "Local TF-IDF+basic": 40.53,
+        "CLaC Encoder": 21.05,
+        "CLaC Prompt": 17.89,
+        "CSE-UOI Stage 1": 20.53,
+        "CSE-UOI Stage 2": 19.47
+      }
+    }
+  }
+}

@@ -39,8 +39,8 @@
     ]
   },
   "eval_preprocessing_required": {
-    "speaker_prefix_regex": "^\\s*(?:The\\s+President|THE\\s+PRESIDENT|President\\s+[A-Z][a-zA-Z\\-]+|Vice\\s+President(?:\\s+[A-Z][a-zA-Z\\-]+)?|Prime\\s+Minister(?:\\s+[A-Z][a-zA-Z\\-]+)?|Secretary\\s+[A-Z][a-zA-Z\\-]+|Q|A)\\.\\s+",
-    "whitespace_normalization": "Replace \\r\\n with single space; strip leading speaker prefix before tokenization/inference."
+    "speaker_prefix_regex": "^\\s*(?:THE\\s+PRESIDENT\\.|The\\s+President\\.|PRESIDENT:|President\\s+[^\\W\\d_]+(?:\\s+[^\\W\\d_]+)?\\.|Vice\\s+President(?:\\s+[^\\W\\d_]+)?\\.|Prime\\s+Minister(?:\\s+[^\\W\\d_]+)?\\.|Secretary\\s+[^\\W\\d_]+\\.|Q\\.|A\\.)\\s*",
+    "whitespace_normalization": "Replace \\r\\n with single space; strip leading speaker prefix once before tokenization/inference (237/237 Eval rows matched)."
   },
   "validation_protocol": {
     "cv_file": "outputs/handoff/folds_url_5fold.csv",

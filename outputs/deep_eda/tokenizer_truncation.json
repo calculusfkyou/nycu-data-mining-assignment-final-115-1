@@ -564,7 +564,7 @@
     "eval_clean": {
       "per_row_pair_tokens": {
         "n": 237,
-        "mean": 179.08,
+        "mean": 178.93,
         "p25": 42.0,
         "median": 86.0,
         "p75": 209.0,
@@ -582,7 +582,7 @@
       },
       "per_row_answer_tokens": {
         "n": 237,
-        "mean": 157.87,
+        "mean": 157.73,
         "p25": 24.0,
         "median": 69.0,
         "p75": 191.0,
@@ -600,7 +600,7 @@
       },
       "per_turn_pair_tokens": {
         "n": 191,
-        "mean": 151.52,
+        "mean": 151.37,
         "p25": 41.0,
         "median": 77.0,
         "p75": 177.0,
@@ -619,7 +619,7 @@
       "by_multi_question": {
         "single_question_rows": {
           "n": 148,
-          "mean": 111.51,
+          "mean": 111.34,
           "p25": 36.5,
           "median": 64.0,
           "p75": 114.8,
@@ -637,7 +637,7 @@
         },
         "multi_question_rows": {
           "n": 89,
-          "mean": 291.44,
+          "mean": 291.33,
           "p25": 101.0,
           "median": 182.0,
           "p75": 413.0,
@@ -1223,8 +1223,8 @@
     "eval_clean": {
       "per_row_pair_tokens": {
         "n": 237,
-        "mean": 180.87,
-        "p25": 43.0,
+        "mean": 180.76,
+        "p25": 42.0,
         "median": 88.0,
         "p75": 210.0,
         "p90": 453.4,
@@ -1241,7 +1241,7 @@
       },
       "per_row_answer_tokens": {
         "n": 237,
-        "mean": 160.7,
+        "mean": 160.59,
         "p25": 25.0,
         "median": 68.0,
         "p75": 194.0,
@@ -1259,7 +1259,7 @@
       },
       "per_turn_pair_tokens": {
         "n": 191,
-        "mean": 152.71,
+        "mean": 152.59,
         "p25": 41.0,
         "median": 77.0,
         "p75": 180.0,
@@ -1278,7 +1278,7 @@
       "by_multi_question": {
         "single_question_rows": {
           "n": 148,
-          "mean": 111.99,
+          "mean": 111.86,
           "p25": 37.8,
           "median": 63.5,
           "p75": 115.5,
@@ -1296,7 +1296,7 @@
         },
         "multi_question_rows": {
           "n": 89,
-          "mean": 295.42,
+          "mean": 295.33,
           "p25": 104.0,
           "median": 182.0,
           "p75": 421.0,

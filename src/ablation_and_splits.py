@@ -22,6 +22,29 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "reproduce"))
 from clarity_baseline import BASE, FIN, MARKERS, features as baseline_features  # noqa: E402
 from eda import LABELS, load, norm  # noqa: E402
 from turn_diagnostics import annotate as annotate_turns, evaluate as evaluate_turn  # noqa: E402
+from verify_hf_and_format_audit import SPEAKER_PREFIX_RE  # noqa: E402
+
+
+def paired_url_bootstrap(
+    y: np.ndarray, groups: np.ndarray, pred_a: np.ndarray, pred_b: np.ndarray
+) -> dict:
+    """Resample whole interviews with replacement (5,000x, seed=42) on fixed OOF predictions."""
+    codes, urls = pd.factorize(groups, sort=True)
+    n = len(urls)
+    counts = np.random.default_rng(42).multinomial(n, np.full(n, 1 / n), size=5000)
+    weights = np.vstack([np.ones(n), counts])
+    scores = {}
+    for key, guess in [("a", pred_a), ("b", pred_b)]:
+        per_label = []
+        for label in LABELS:
+            truth, pred = (y == label), (guess == label)
+            tp = weights @ np.bincount(codes, weights=truth & pred, minlength=n)
+            denom = weights @ np.bincount(codes, weights=truth.astype(int) + pred, minlength=n)
+            per_label.append(2 * tp / np.maximum(denom, 1))
+        scores[key] = np.mean(per_label, axis=0)
+    diff = scores["a"] - scores["b"]
+    lo, hi = np.quantile(diff[1:], [0.025, 0.975])
+    return {"delta": round(float(diff[0]), 5), "lower95": round(float(lo), 5), "upper95": round(float(hi), 5)}
 
 
 def eval_predictions(y: np.ndarray, pred: np.ndarray) -> dict:
@@ -135,7 +158,7 @@ def run_priority_a_ablation(train_df: pd.DataFrame, turn_df: pd.DataFrame) -> tu
             "same480_false_div_rate": round(false_div_rate, 4),
         })
 
-    return results, pd.DataFrame(rows_table), folds
+    return results, pd.DataFrame(rows_table), folds, oof_df
 
 
 def run_split_leakage_experiment(train_df: pd.DataFrame, turn_df: pd.DataFrame) -> dict:
@@ -287,8 +310,8 @@ def save_modeling_handoff(train_df: pd.DataFrame, folds: np.ndarray) -> None:
             ],
         },
         "eval_preprocessing_required": {
-            "speaker_prefix_regex": r"^\s*(?:The\s+President|THE\s+PRESIDENT|President\s+[A-Z][a-zA-Z\-]+|Vice\s+President(?:\s+[A-Z][a-zA-Z\-]+)?|Prime\s+Minister(?:\s+[A-Z][a-zA-Z\-]+)?|Secretary\s+[A-Z][a-zA-Z\-]+|Q|A)\.\s+",
-            "whitespace_normalization": "Replace \\r\\n with single space; strip leading speaker prefix before tokenization/inference.",
+            "speaker_prefix_regex": SPEAKER_PREFIX_RE.pattern,
+            "whitespace_normalization": "Replace \\r\\n with single space; strip leading speaker prefix once before tokenization/inference (237/237 Eval rows matched).",
         },
         "validation_protocol": {
             "cv_file": "outputs/handoff/folds_url_5fold.csv",
@@ -316,13 +339,21 @@ def main() -> None:
     train_df = load("train", data_dir)
     turn_df = annotate_turns(train_df, labeled=True)
 
-    ablation_res, ablation_tbl, folds = run_priority_a_ablation(train_df, turn_df)
+    ablation_res, ablation_tbl, folds, oof_df = run_priority_a_ablation(train_df, turn_df)
+    groups = train_df["url"].map(norm).to_numpy()
+    y = train_df["clarity_label"].to_numpy()
+    boot_contrasts = {
+        "tfidf_basic_vs_a_only_tfidf": paired_url_bootstrap(y, groups, oof_df["tfidf+basic"].to_numpy(), oof_df["a_only_tfidf"].to_numpy()),
+        "tfidf_basic_vs_qa_tfidf": paired_url_bootstrap(y, groups, oof_df["tfidf+basic"].to_numpy(), oof_df["qa_tfidf"].to_numpy()),
+        "tfidf_adapted_vs_tfidf_basic": paired_url_bootstrap(y, groups, oof_df["tfidf+adapted"].to_numpy(), oof_df["tfidf+basic"].to_numpy()),
+    }
     split_res = run_split_leakage_experiment(train_df, turn_df)
     sens_res = run_sensitivity_analysis(train_df, turn_df)
     save_modeling_handoff(train_df, folds)
 
     full = {
         "priority_a_ablation": ablation_res,
+        "paired_url_bootstrap_5000": boot_contrasts,
         "split_leakage_3seeds": split_res,
         "sensitivity_analysis": sens_res,
     }

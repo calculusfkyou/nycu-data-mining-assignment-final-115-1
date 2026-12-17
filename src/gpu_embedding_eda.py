@@ -99,6 +99,14 @@ def compute_sentence_evidence_stats(
         truncation=False,
         return_offsets_mapping=True,
     )
+    trunc_encs = rob_tok(
+        df["question"].tolist(),
+        df["interview_answer"].tolist(),
+        add_special_tokens=True,
+        truncation="only_second",
+        max_length=512,
+        return_offsets_mapping=True,
+    )
 
     rows_stats = []
     examples_after_512 = []
@@ -114,7 +122,6 @@ def compute_sentence_evidence_stats(
         best_sent, char_start, char_end = spans[best_j]
 
         # Map character offset to RoBERTa pair token index ([CLS] Q [SEP] [SEP] A [SEP])
-        # RoBERTa pair adds 4 special tokens: <s> Q </s> </s> A </s>
         a_offsets = a_encs["offset_mapping"][i]
         a_tok_len = len(a_offsets)
         pair_tok_len = q_tok_lens[i] + a_tok_len + 4
@@ -127,10 +134,21 @@ def compute_sentence_evidence_stats(
                     best_a_tok_start = t_idx
                 best_a_tok_end = t_idx + 1
 
-        # Token position in full pair input (1 + q_tok_len + 2 + a_tok_idx)
         pair_prefix = q_tok_lens[i] + 3
         best_pair_tok_start = pair_prefix + best_a_tok_start
         best_pair_tok_end = pair_prefix + best_a_tok_end
+
+        # Exact truncation="only_second", max_length=512 retention status using sequence_ids
+        seq_ids = trunc_encs.sequence_ids(i)
+        t_offsets = trunc_encs["offset_mapping"][i]
+        kept_a_offsets = [off for sid, off in zip(seq_ids, t_offsets) if sid == 1 and off != (0, 0)]
+        max_kept_char = max((ce for _, ce in kept_a_offsets), default=0)
+        if char_end <= max_kept_char:
+            trunc_status = "fully_retained"
+        elif char_start < max_kept_char:
+            trunc_status = "partially_truncated"
+        else:
+            trunc_status = "fully_truncated"
 
         cos_qa = float(q_emb[i] @ a_emb[i])
         max_sim = float(sims[best_j])
@@ -156,6 +174,7 @@ def compute_sentence_evidence_stats(
             "best_pair_tok_end": best_pair_tok_end,
             "exceeds_512": exceeds_512,
             "best_starts_after_512": best_starts_after_512,
+            "trunc_status_512": trunc_status,
         })
 
         if exceeds_512 and best_starts_after_512 and len(examples_after_512) < 8:
@@ -239,12 +258,18 @@ def main() -> None:
     for sname, st_df in sent_stats.items():
         gt512 = st_df["exceeds_512"]
         after512 = st_df["best_starts_after_512"]
+        ts_gt = st_df.loc[gt512, "trunc_status_512"].value_counts().to_dict()
         entry = {
             "total_rows": int(len(st_df)),
             "gt_512_rows": int(gt512.sum()),
             "gt_512_pct": round(float(gt512.mean() * 100), 2),
             "best_sent_after_512_among_all_pct": round(float((gt512 & after512).mean() * 100), 2),
             "best_sent_after_512_among_gt512_pct": round(float(after512[gt512].mean() * 100), 2) if gt512.any() else 0.0,
+            "only_second_512_candidate_status_among_gt512": {
+                "fully_retained": int(ts_gt.get("fully_retained", 0)),
+                "partially_truncated": int(ts_gt.get("partially_truncated", 0)),
+                "fully_truncated": int(ts_gt.get("fully_truncated", 0)),
+            },
             "best_sent_rel_pos_median": round(float(st_df["best_sent_rel_pos"].median()), 4),
             "best_sent_rel_pos_mean": round(float(st_df["best_sent_rel_pos"].mean()), 4),
         }
@@ -348,7 +373,10 @@ def main() -> None:
         X_b4p = hstack([X_b3, csr_matrix(X_bge)], format="csr")
 
         for name, X, oof_arr in [("b3", X_b3, oof_b3), ("b4", X_bge, oof_b4), ("b4p", X_b4p, oof_b4p)]:
-            clf = LogisticRegression(C=0.25 if "b4" in name else 1.0, solver="lbfgs", max_iter=400, tol=1e-3, class_weight="balanced")
+            if name == "b3":
+                clf = LogisticRegression(C=1.0, solver="lbfgs", max_iter=800, class_weight="balanced")
+            else:
+                clf = LogisticRegression(C=0.25, solver="lbfgs", max_iter=500, tol=1e-3, class_weight="balanced")
             clf.fit(X[tr], y_cl[tr])
             oof_arr[va] = clf.predict(X[va])
 

@@ -31,14 +31,21 @@ EVASION_TO_CLARITY = {
 }
 
 SPEAKER_PREFIX_RE = re.compile(
-    r"^\s*(?:The\s+President|THE\s+PRESIDENT|President\s+[A-Z][a-zA-Z\-]+|"
-    r"Vice\s+President(?:\s+[A-Z][a-zA-Z\-]+)?|Prime\s+Minister(?:\s+[A-Z][a-zA-Z\-]+)?|"
-    r"Secretary\s+[A-Z][a-zA-Z\-]+|Q|A)\.\s+"
+    r"^\s*(?:"
+    r"THE\s+PRESIDENT\.|"
+    r"The\s+President\.|"
+    r"PRESIDENT:|"
+    r"President\s+[^\W\d_]+(?:\s+[^\W\d_]+)?\.|"
+    r"Vice\s+President(?:\s+[^\W\d_]+)?\.|"
+    r"Prime\s+Minister(?:\s+[^\W\d_]+)?\.|"
+    r"Secretary\s+[^\W\d_]+\.|"
+    r"Q\.|A\."
+    r")\s*"
 )
 
 
 def strip_speaker_prefix(text: str) -> str:
-    """Remove leading transcript speaker tag (e.g. 'The President. ') and normalize whitespace."""
+    """Remove leading transcript speaker tag once (e.g. 'The President. ', 'PRESIDENT: ') and normalize whitespace."""
     cleaned = SPEAKER_PREFIX_RE.sub("", str(text), count=1)
     return " ".join(cleaned.split())
 

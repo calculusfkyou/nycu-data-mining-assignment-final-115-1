@@ -268,10 +268,12 @@ def fig3_length_truncation_evidence(gpu_json: dict, out_dir: Path) -> None:
 
     ax2.text(
         0.03, 0.94,
-        "Train 超長樣本（985 列）中：\n"
-        "• 21.9%（216 列）最佳匹配句在 Token 512 之後！\n"
-        "• 若直接從頭截斷，Ambivalent 樣本漏證據風險最高 (23.8%)。",
-        transform=ax2.transAxes, va="top", fontsize=8.3,
+        f"Train 超長樣本（985 列）依 truncation='only_second'：\n"
+        f"• 完整保留：{tr_b['only_second_512_candidate_status_among_gt512']['fully_retained']} 列；"
+        f"部分截斷：{tr_b['only_second_512_candidate_status_among_gt512']['partially_truncated']} 列；"
+        f"完全截斷：{tr_b['only_second_512_candidate_status_among_gt512']['fully_truncated']} 列\n"
+        "• Ambivalent 候選句在 512 Token 後比例最高 (23.8%)。",
+        transform=ax2.transAxes, va="top", fontsize=8.1,
         bbox=dict(boxstyle="round,pad=0.4", facecolor="#FFF3CD", edgecolor="#E9A03B", alpha=0.95),
     )
 
@@ -482,6 +484,83 @@ def fig6_annotator_disagreement(audit_json: dict, out_dir: Path) -> None:
     plt.close(fig)
 
 
+def fig7_dev_benchmark_and_stage2(dev_tbl: pd.DataFrame, dev_full: dict, out_dir: Path) -> None:
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.2, 5.6), gridspec_kw={"width_ratios": [1.25, 1.05]})
+
+    # Left: Dev 308 Benchmark (Macro-F1 vs Exact Turn Rate)
+    keep = [
+        "Local Majority",
+        "Local A-only TF-IDF",
+        "Local QA TF-IDF",
+        "Local TF-IDF+basic",
+        "Local TF-IDF+adapted",
+        "CLaC Encoder",
+        "CLaC Prompt",
+        "CSE-UOI Stage 1",
+        "CSE-UOI Stage 2",
+    ]
+    sub = dev_tbl.set_index("model").loc[keep].reset_index()
+    y = np.arange(len(sub))
+    h = 0.36
+    b1 = ax1.barh(y + h / 2, sub["macro_f1"] * 100, h, label="Dev 308 Macro-F1 (×100)", color="#264653")
+    b2 = ax1.barh(y - h / 2, sub["mixed37_exact_rate"] * 100, h, label="37 組異標回合全對率 (%)", color="#E9A03B")
+    for bar, v in zip(b1, sub["macro_f1"] * 100):
+        ax1.text(v + 0.9, bar.get_y() + bar.get_height() / 2, f"{v:.1f}", va="center", fontsize=8)
+    for bar, v, ex in zip(b2, sub["mixed37_exact_rate"] * 100, sub["mixed37_exact_turns"]):
+        ax1.text(v + 0.9, bar.get_y() + bar.get_height() / 2, f"{v:.1f}% ({int(ex)}/37)", va="center", fontsize=7.8)
+
+    ax1.set_yticks(y)
+    ax1.set_yticklabels(sub["model"], fontsize=8.8)
+    ax1.set_xlim(0, 96)
+    ax1.set_xlabel("分數 / 百分比", fontsize=10)
+    ax1.set_title("Dev (n=308) 統一重評：總分與同答異標全對率", fontsize=11.5, fontweight="bold")
+    ax1.legend(frameon=False, loc="lower right", fontsize=8.5)
+    ax1.grid(axis="x", linestyle="--", alpha=0.35)
+    ax1.spines[["top", "right"]].set_visible(False)
+
+    # Right: CSE-UOI Stage 1 -> Stage 2 Edit Breakdown (all 33 changed to Ambivalent)
+    rt = dev_full["cse_uoi_stage1_to_stage2"]["row_transitions"]
+    cats = ["單題回合\n(105 列)", "同答同標\n(112 列)", "同答異標\n(91 列)", "Dev 全部\n(308 列)"]
+    keys = ["single_question", "strict_same", "strict_mixed", "all_308"]
+    fixed = [rt[k]["fixed"] for k in keys]
+    broken = [-rt[k]["broken"] for k in keys]
+    nets = [rt[k]["net_correct_delta"] for k in keys]
+
+    x = np.arange(len(cats))
+    ax2.bar(x, fixed, width=0.5, label="改對 (Fixed → Ambivalent)", color="#2A9D8F")
+    ax2.bar(x, broken, width=0.5, label="改錯 (Broken → Ambivalent)", color="#D64550")
+    ax2.axhline(0, color="#333333", linewidth=1.0)
+    for xi, f_v, b_v, n_v in zip(x, fixed, broken, nets):
+        ax2.text(xi, f_v + 0.5, f"+{f_v}", ha="center", va="bottom", fontsize=9, fontweight="bold", color="#2A9D8F")
+        ax2.text(xi, b_v - 0.6, f"{b_v}", ha="center", va="top", fontsize=9, fontweight="bold", color="#D64550")
+        ax2.text(xi, max(f_v, 1) + 2.8, f"淨 {n_v:+d}", ha="center", va="bottom", fontsize=9, fontweight="bold", color="#1D3557")
+
+    ax2.set_xticks(x)
+    ax2.set_xticklabels(cats, fontsize=9)
+    ax2.set_ylim(-17, 27)
+    ax2.set_ylabel("預測改判列數（共 33 列，全改為 Ambivalent）", fontsize=9.8)
+    ax2.set_title("CSE-UOI Stage 1 → Stage 2 DCG 改判得失拆解", fontsize=11.5, fontweight="bold")
+    ax2.legend(frameon=False, loc="upper left", fontsize=8.5)
+    ax2.grid(axis="y", linestyle="--", alpha=0.35)
+    ax2.spines[["top", "right"]].set_visible(False)
+
+    ax2.text(
+        0.03, 0.04,
+        "同答異標回合淨 +1 列，但整回合全對 19/37 → 18/37（救回 5 組、失去 6 組）\n"
+        "同標回合誤分歧大幅下降 13/49 → 7/49（Bootstrap 95% CI: [-24.2%, 0.0%]）",
+        transform=ax2.transAxes, va="bottom", fontsize=8.1,
+        bbox=dict(boxstyle="round,pad=0.38", facecolor="#F4F7FA", edgecolor="#94A3B8", alpha=0.95),
+    )
+
+    fig.suptitle(
+        "圖 7｜Dev 跨隊基準與 Stage 2 機制：DCG 降噪提升總分，但未解決跨子題區分",
+        fontsize=12.8, fontweight="bold", y=0.99,
+    )
+    plt.tight_layout(rect=[0, 0.02, 1, 0.94])
+    fig.savefig(out_dir / "fig7_dev_benchmark_and_stage2.png")
+    plt.close(fig)
+
+
 def main() -> None:
     out_dir = Path("outputs/figures")
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -495,6 +574,8 @@ def main() -> None:
     abl_tbl = pd.read_csv("outputs/deep_eda/ablation_table.csv")
     ev_tbl = pd.read_csv("outputs/deep_eda/evasion_9class_stats.csv")
     umap_df = pd.read_csv("outputs/deep_eda/umap_coords.csv")
+    dev_tbl = pd.read_csv("outputs/deep_eda/dev_benchmark_table.csv")
+    dev_full = json.loads(Path("outputs/deep_eda/dev_benchmark_full.json").read_text())
 
     fig1_class_imbalance(eda_json, ev_tbl, out_dir)
     fig2_same_answer_diff_question(turn_counts, abl_tbl, gpu_json, out_dir)
@@ -502,7 +583,8 @@ def main() -> None:
     fig4_ablation_and_split_leakage(abl_json, abl_tbl, gpu_json, out_dir)
     fig5_gpu_embedding_space(umap_df, ev_tbl, gpu_json, out_dir)
     fig6_annotator_disagreement(audit_json, out_dir)
-    print("Generated all 6 figures in outputs/figures/")
+    fig7_dev_benchmark_and_stage2(dev_tbl, dev_full, out_dir)
+    print("Generated all 7 figures in outputs/figures/")
 
 
 if __name__ == "__main__":
