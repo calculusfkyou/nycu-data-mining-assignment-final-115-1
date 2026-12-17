@@ -406,7 +406,7 @@ def analyze_stage1_to_stage2(dev_turns: pd.DataFrame, p1: np.ndarray, p2: np.nda
         "dcg_audit": {
             "dcg_triggered_rows": int(dcg_triggers),
             "dcg_changed_final_clarity": int(dcg_changed),
-            "mechanism_note": "In code/dcg_stage2.py (apply_dcg_sample), DCG adjusts Gemini's vote using Gemini's generated response word-count + Grok vote consensus before weighted ensemble voting—not the president's answer length.",
+            "mechanism_note": "In code/dcg_stage2.py (apply_dcg_sample), DCG overrides Gemini's vote label (e.g. to Ambivalent/Dodging) using Gemini's generated response word-count + Grok vote consensus before weighted ensemble voting—not the president's answer length.",
         },
     }
 

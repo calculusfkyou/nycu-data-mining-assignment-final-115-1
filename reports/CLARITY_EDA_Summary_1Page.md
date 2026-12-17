@@ -34,7 +34,7 @@
 |---|---|---|---|---|
 | **A** | Yes | — | — | **已完成基準**（`RoBERTa-base` 5F OOF `0.5346` / Dev `0.5641`） |
 | **B** | Yes | Yes | — | **★★★★★ 最優先核心**（搭配同標控制組，直接攻克 92.5% 失敗同判） |
-| **C** | Yes | — | Yes | **★★★★☆ 獨立消融**（驗證時間/數量/理由/方法資訊類型貢獻） |
+| **C** | Yes | — | Yes | **★★★★☆ 獨立消融**（檢驗加入時間/數量/理由/方法資訊類型能否改善高錯誤率題型，仍待實驗） |
 | **D** | Yes | Yes | Yes | **★★★★☆ 完整整合**（長回答選句/滑窗視 A/B 結果再決定） |
 
 - **固定 5-Fold**：`outputs/handoff/folds_url_5fold.csv`｜**白名單與規範**：`outputs/handoff/column_whitelist.json`｜**完整報告**：`reports/CLARITY_EDA_Report.pdf` & `.md`

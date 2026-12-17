@@ -253,7 +253,7 @@ def main() -> None:
 
     add_body(
         f"<b>追查 CSE-UOI Stage 1 → Stage 2（DCG 機制）：</b>核對 <code>code/dcg_stage2.py</code> 與 <code>ensemble.decision_reason</code>，共有 <b>{dev_full['cse_uoi_stage1_to_stage2']['dcg_audit']['dcg_triggered_rows']} 筆</b>觸發 <code>_DCG</code>，"
-        f"規則是依據 <b>Gemini 生成解釋的字數</b> 與 <b>Grok 投票共識</b> 調整 Gemini 權重（非總統原回答字數）。最終共有 <b>{rt['all_308']['changed']} 筆</b>改判，<b>全數改為 Ambivalent</b>（改對 {rt['all_308']['fixed']}、改錯 {rt['all_308']['broken']}，淨 +{rt['all_308']['net_correct_delta']}）："
+        f"規則是依據 <b>Gemini 生成解釋的字數</b> 與 <b>Grok 投票共識</b> 先修改 Gemini 的投票類別，再進行加權集成判斷（非總統原回答字數）。最終共有 <b>{rt['all_308']['changed']} 筆</b>改判，<b>全數改為 Ambivalent</b>（改對 {rt['all_308']['fixed']}、改錯 {rt['all_308']['broken']}，淨 +{rt['all_308']['net_correct_delta']}）："
         f"單題回合 {rt['single_question']['fixed']}/{rt['single_question']['broken']} (淨 {rt['single_question']['net_correct_delta']:+d})、同答同標 {rt['strict_same']['fixed']}/{rt['strict_same']['broken']} (淨 {rt['strict_same']['net_correct_delta']:+d}，誤分歧 {st_t['div_reduced']} 組消除、{st_t['div_added']} 組新增，13/49 → 7/49)、"
         f"同答異標 {rt['strict_mixed']['fixed']}/{rt['strict_mixed']['broken']} (淨 +{rt['strict_mixed']['net_correct_delta']} 列，但整回合全對救回 {mt['rescued_exact']} 組、失去 {mt['lost_exact']} 組，19/37 → 18/37)。"
     )
@@ -362,7 +362,7 @@ def main() -> None:
         ["實驗組別", "Cross-Encoder", "同答異標配對損失", "資訊類型特徵/提示", "研究目的與優先順序"],
         ["A (已完成基準)", "Yes", "—", "—", "建立深層基準（已實證 RoBERTa-base 存在 92.5% 失敗同判）"],
         ["B (最優先核心)", "Yes", "Yes", "—", "加入 L = L_CE + λ L_pair（含同標控制組），直接攻克子題同判"],
-        ["C (獨立消融)", "Yes", "—", "Yes", "獨立驗證時間/數量/理由/方法等資訊類型對降低 ~20% 錯誤率之貢獻"],
+        ["C (獨立消融)", "Yes", "—", "Yes", "獨立驗證加入時間/數量/理由/方法等資訊類型能否改善目前約 19%–24% 錯誤率之題型（仍待實驗驗證）"],
         ["D (完整整合)", "Yes", "Yes", "Yes", "驗證配對訓練與資訊類型之互補性；長回答選句/滑窗視 A/B 結果再測"],
     ]
     story.append(styled_table(road_tbl, st, col_widths=[2.6*cm, 2.1*cm, 2.6*cm, 2.6*cm, 7.3*cm], align_right_from=None))

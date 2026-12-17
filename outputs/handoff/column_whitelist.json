@@ -52,7 +52,9 @@
     ]
   },
   "recommended_controlled_experiments": [
-    "Experiment A (Sub-question Sensitivity): Fixed URL 5-fold CV comparing Answer-only vs QA vs QA+Explicit Alignment / Contrastive Hard Negatives on the 416 strict_mixed turns.",
-    "Experiment B (Long-Answer Evidence Retrieval / Chunking): Compare Head-512 truncation vs Head+Tail vs Question-Guided Sentence Selection vs Sliding-Window Max-Pooling on rows >512 RoBERTa tokens."
+    "Experiment A (Cross-Encoder Baseline): Fine-tuned Cross-Encoder on fixed URL 5-fold CV (roberta-base completed: 0.5346 OOF / 0.5641 Dev, 92.5% failed-constant on mixed turns).",
+    "Experiment B (Highest Priority — Same-Answer Different-Question Pairwise Training): Cross-Encoder + pairwise loss L = L_CE + lambda * L_pair with strict_same turns as control.",
+    "Experiment C (Question Information-Type Ablation): Cross-Encoder + question info-type features/prompting (Time, Quantity, Reason, Method, Yes/No, Entity) to test whether it reduces errors on ~19%-24% error buckets.",
+    "Experiment D (Full Integration): Cross-Encoder + pairwise training + info-type; long-answer sentence selection / sliding-window pooling deferred until after A/B results."
   ]
 }
