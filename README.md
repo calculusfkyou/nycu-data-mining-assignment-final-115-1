@@ -20,7 +20,7 @@
    - It halved `strict_same` false divergence (`13/49 → 7/49`, 5,000-URL bootstrap `-12.2 pp`, 95% CI `[-24.2%, 0.0%]`), but `strict_mixed` exact turns slipped (`19/37 → 18/37`; rescued `5`, lost `6`, 95% CI `[-20.5%, +12.2%]`).
    - Crucially, **15/19 (78.9%)** of Stage 2's failed `strict_mixed` turns and **11/11 (100%)** of its failed two-question `strict_mixed_two` turns (`8/11` with human annotator disagreement) predicted the **same class for every sub-question**.
 4. **RTX 3090 GPU `RoBERTa-base` Cross-Encoder & Question Info-Type Analysis**:
-   - Fine-tuned `roberta-base` (`truncation="only_second", max_length=512`, balanced CE) achieves **0.5346** Train URL 5-Fold OOF (`+0.0273` vs `direct3`, 95% CI `[-0.0002, +0.0539]`) and **0.5641** on Dev (`5-fold ensemble`), with low `strict_same` false divergence (`38/480 = 7.9%` Train, `2/49 = 4.1%` Dev) — yet **370/400 (92.5%)** of failed Train mixed turns and **33/34 (97.1%)** of failed Dev mixed turns collapse to constant predictions!
+   - Fine-tuned `roberta-base` (`truncation="only_second", max_length=512`, balanced CE) achieves **0.5346** Train URL 5-Fold OOF (`+0.0273` vs `direct3`, 95% CI `[-0.0002, +0.0539]`, crossing zero so not statistically significant) and **0.5641** on Dev (`5-fold ensemble`), with low `strict_same` false divergence (`38/480 = 7.9%` Train, `2/49 = 4.1%` Dev) — yet **370/400 (92.5%)** of failed Train mixed turns and **33/34 (97.1%)** of failed Dev mixed turns collapse to constant predictions, showing limited sensitivity to the target sub-question!
    - By question info-type on Dev, `CSE-UOI Stage 2` errors are lowest on `Yes/No` (`12.0%`) and ~1.6–2× higher on `Method/How` (`23.5%`), `Reason/Why` (`22.2%`), `Entity/Fact` (`19.6%`), and `Time/When` (`19.1%`).
 5. **Truncation (`only_second`, 512) & 9→3 Parent-Class Weight Fix**:
    - **28.57%** of Train (`985/3,448`) and **32.47%** of Dev (`100/308`) exceed 512 RoBERTa tokens; **218/985 (22.13%)** Train candidate evidence sentences are `fully_truncated` under `truncation="only_second"`.
@@ -49,6 +49,8 @@ python src/tokenizer_and_truncation.py
 python src/gpu_embedding_eda.py
 python src/dev_benchmark_and_stage2_audit.py
 python src/hierarchical_9to3_experiment.py
+python src/cross_encoder_baseline.py
+python src/question_info_type_analysis.py
 
 # 3. Integrity tests, figures, and PDF/MD reports
 python tests/test_eda_integrity.py

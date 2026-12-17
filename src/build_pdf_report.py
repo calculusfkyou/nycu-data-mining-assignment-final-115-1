@@ -291,7 +291,7 @@ def main() -> None:
         "<b>同答異標個案（忠於原始逐字稿意譯）：</b>"
         "(1) <b>救回案例 Dev 119 vs 299</b>：記者問「是否已與歐麥特及辛尼奧拉總理直接通話？若無，為何沒有？」。小布希原始回答為 <code>\"Because Condi is handling those conversations, and she's doing a fine job of doing so.Yes.\"</code>"
         "（「因為康迪（萊斯）正負責處理那些對話，而且她做得很好。Yes.」，末尾 Yes. 屬原始逐字稿拼接雜訊）。該回答僅說明交由國務卿處理的原因（故 299 為 <code>Clear Reply</code>），未正面確認總統本人是否直接通話（故 119 為 <code>Ambivalent / Implicit</code>）。Stage 1 兩題皆猜 Clear Reply；Stage 2 將 119 修正為 Ambivalent，成功救回。"
-        "(2) <b>失去案例 Dev 77 vs 171</b>：記者問「現在是否該稱伊拉克處於內戰？若還不是，門檻是什麼？」。布希回答「我們並未處於內戰」，並稱這是宗派衝突而非內戰，但未定義具體門檻。"
+        "(2) <b>失去案例 Dev 77 vs 171</b>：記者問「現在是否該稱伊拉克處於內戰？若還不是，門檻是什麼？」。布希轉述駐伊大使、凱西將軍及伊拉克政府皆不同意「已處於內戰」的假設，並提及暴力、蓋達組織與報復行動等情勢，對門檻僅列舉團結政府與安全部隊等觀察指標，未給出明確界線。"
         "Gold：171 為 <code>Clear Reply</code>、77 為 <code>Ambivalent</code>。Stage 1 兩題皆答對；Stage 2 將 171 誤改為 Ambivalent，導致該回合從全對變成失分。"
     )
 
@@ -348,9 +348,9 @@ def main() -> None:
         f"較 <code>direct3</code> +{hb['balanced3_weights_on9_vs_direct3']['delta']:.4f}, 95% CI [{hb['balanced3_weights_on9_vs_direct3']['lower95']:+.4f}, {hb['balanced3_weights_on9_vs_direct3']['upper95']:+.4f}]），推翻「九轉三必須依賴 Transformer」之推論。"
     )
     add_body(
-        f"<b>RTX 3090 GPU Cross-Encoder 基準（RoBERTa-base, 5-Fold）：</b>在 Train 5-Fold OOF 達 <b>{ce_tr['macro_f1']:.4f}</b>（較 <code>direct3</code> +{ce_b['delta']:.4f}, 95% CI [{ce_b['lower95']:+.4f}, {ce_b['upper95']:+.4f}]），且 480 同標誤分歧大幅降至 <b>{ce_tr['strict_same']['varied_turns']}/480 ({ce_tr['strict_same']['varied_turns']/480*100:.1f}%)</b>；"
+        f"<b>RTX 3090 GPU Cross-Encoder 基準（RoBERTa-base, 5-Fold）：</b>在 Train 5-Fold OOF 達 <b>{ce_tr['macro_f1']:.4f}</b>（較 <code>direct3</code> +{ce_b['delta']:.4f}, 95% CI [{ce_b['lower95']:+.4f}, {ce_b['upper95']:+.4f}]，信賴區間跨零，未達統計顯著提升），且 480 同標誤分歧大幅降至 <b>{ce_tr['strict_same']['varied_turns']}/480 ({ce_tr['strict_same']['varied_turns']/480*100:.1f}%)</b>；"
         f"於 Dev (n=308) 5-Fold 整合達 <b>{ce_dv['macro_f1']:.4f}</b>（同標誤分歧僅 {ce_dv['strict_same']['varied_turns']}/49）。然而，在 416 組異標回合僅對 <b>{ce_tr['strict_mixed']['exact_turns']}/416 (3.8%)</b>、Dev 37 組僅對 <b>{ce_dv['strict_mixed']['exact_turns']}/37 (8.1%)</b>，"
-        f"失敗回合中高達 <b>{ce_tr['strict_mixed']['failed_constant']}/{416 - ce_tr['strict_mixed']['exact_turns']} (92.5%)</b>（Dev {ce_dv['strict_mixed']['failed_constant']}/{37 - ce_dv['strict_mixed']['exact_turns']} = 97.1%）全判成同一類——實證標準 CE 仍嚴重依賴回答而忽略指定子問題！"
+        f"失敗回合中高達 <b>{ce_tr['strict_mixed']['failed_constant']}/{416 - ce_tr['strict_mixed']['exact_turns']} (92.5%)</b>（Dev {ce_dv['strict_mixed']['failed_constant']}/{37 - ce_dv['strict_mixed']['exact_turns']} = 97.1%）全判成同一類——顯示標準 CE 模型對指定子問題的預測敏感度仍有限。"
     )
     add_figure(story, Path("outputs/figures/fig8_cross_encoder_weights_infotype.png"), "圖 8：九轉三權重消融、RoBERTa-base Cross-Encoder 子題同判瓶頸，以及 Dev 依問題資訊類型的錯誤分布。", st, width_cm=14.6)
     md_lines.append("\n![圖 8](../outputs/figures/fig8_cross_encoder_weights_infotype.png)\n")
