@@ -1,0 +1,83 @@
+{
+ "scores": {
+  "A": 0.638,
+  "B": 0.6628,
+  "C": 0.6585,
+  "D0_argmax": 0.6738,
+  "B-A": [
+   0.0248,
+   0.0073,
+   0.0408
+  ],
+  "C-A": [
+   0.0204,
+   -0.0007,
+   0.0399
+  ],
+  "gate_run_D1": false
+ },
+ "importance": [
+  {
+   "group": "G1_regex",
+   "f1_drop": 0.0176,
+   "f1_drop_sd": 0.0046,
+   "flip_rate": 0.0956
+  },
+  {
+   "group": "G2_regex",
+   "f1_drop": 0.0096,
+   "f1_drop_sd": 0.0036,
+   "flip_rate": 0.0842
+  },
+  {
+   "group": "LLM_R",
+   "f1_drop": 0.0406,
+   "f1_drop_sd": 0.0046,
+   "flip_rate": 0.1615
+  },
+  {
+   "group": "LLM_C",
+   "f1_drop": 0.0035,
+   "f1_drop_sd": 0.0037,
+   "flip_rate": 0.053
+  },
+  {
+   "group": "LLM_N",
+   "f1_drop": 0.0409,
+   "f1_drop_sd": 0.0056,
+   "flip_rate": 0.0891
+  }
+ ],
+ "picks": [
+  {
+   "fold": 1,
+   "A": "{'p': {'C': 0.1, 'class_weight': 'balanced'}}",
+   "B": "{'p': {'C': 1.0, 'class_weight': None}, 'k': 5}",
+   "C": "{'p': {'C': 0.01, 'class_weight': 'balanced'}}"
+  },
+  {
+   "fold": 2,
+   "A": "{'p': {'C': 0.01, 'class_weight': 'balanced'}}",
+   "B": "{'p': {'C': 1.0, 'class_weight': None}, 'k': 5}",
+   "C": "{'p': {'C': 0.1, 'class_weight': None}}"
+  },
+  {
+   "fold": 3,
+   "A": "{'p': {'C': 0.1, 'class_weight': None}}",
+   "B": "{'p': {'C': 0.1, 'class_weight': None}, 'k': 5}",
+   "C": "{'p': {'C': 0.01, 'class_weight': 'balanced'}}"
+  },
+  {
+   "fold": 4,
+   "A": "{'p': {'C': 0.01, 'class_weight': 'balanced'}}",
+   "B": "{'p': {'C': 0.1, 'class_weight': None}, 'k': 5}",
+   "C": "{'p': {'C': 0.01, 'class_weight': None}}"
+  },
+  {
+   "fold": 5,
+   "A": "{'p': {'C': 1.0, 'class_weight': None}}",
+   "B": "{'p': {'C': 0.1, 'class_weight': None}, 'k': 10}",
+   "C": "{'p': {'C': 0.01, 'class_weight': None}}"
+  }
+ ]
+}

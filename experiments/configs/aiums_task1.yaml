@@ -1,0 +1,17 @@
+# AI@UMS (SemEval-2026 Task 6) Appendix A, Table 2
+task: task1
+model: roberta-base
+question_field: question   # A1
+val_fold: 0                # A2
+window: 510                # + <s></s> = 512 (A5)
+stride: 255
+max_len: 512
+batch_size: 4
+grad_accum: 4
+lr: 3.0e-5
+weight_decay: 0.01
+warmup_ratio: 0.1
+dropout: 0.3
+focal_gamma: 1.0
+label_smoothing: 0.05
+epochs: 12

@@ -1,0 +1,50 @@
+# P5 concept questionnaire. Frozen before any OOF classification result is seen (see docs/plans/P5_construct_tool.md).
+# target: pre-registered direction used by the pilot discriminability check ("CR+" = higher score -> Clear Reply, "CR-" = lower,
+# "CNR+" = higher -> Clear Non-Reply). restate: the evasion class this concept is closest to, or none.
+system: "You are a careful annotator of political interviews. Read the material and answer the final question with only Yes or No."
+groups:
+  R:  # responsiveness to THIS sub-question (question-conditioned)
+    R1: {q: "Does the answer contain the specific piece of information this question asks for (for example a yes/no, a number, a name, a date, or a reason)?", target: CR+, restate: none}
+    R2: {q: "After reading only the answer, could a listener write a one-sentence answer to this question?", target: CR+, restate: none}
+    R3: {q: "Is the main subject of the answer the same as the subject of this question?", target: CR+, restate: none}
+    R4: {q: "Does most of the answer discuss an issue different from the one this question asks about?", target: CR-, restate: none}
+    R5: {q: "Does the answer respond to another part of the reporter's turn rather than to this specific question?", target: CR-, restate: none}
+    R6: {q: "Does the first sentence of the answer respond to this question?", target: CR+, restate: none}
+  C:  # commitment / specificity (question-independent)
+    C1: {q: "Does the speaker commit to a specific position, decision, or factual claim?", target: CR+, restate: none}
+    C2: {q: "Does the speaker use hedging or conditional language (for example 'maybe', 'we'll see', 'it depends')?", target: CR-, restate: none}
+    C3: {q: "Does the answer include concrete details such as numbers, names, dates, or specific policies?", target: CR+, restate: none}
+    C4: {q: "Does the answer consist mostly of general statements about values, principles, or goals?", target: CR-, restate: none}
+    C5: {q: "Does the speaker describe a process or a future review (for example 'we are looking at it') instead of stating a present fact or position?", target: CR-, restate: none}
+    C6: {q: "Does the speaker spend much of the answer praising themselves or their side, or criticizing opponents?", target: CR-, restate: none}
+  N:  # explicit non-engagement speech acts
+    N1: {q: "Does the speaker say they will not comment or cannot discuss the matter?", target: CNR+, restate: none}
+    N2: {q: "Does the speaker say they do not know, have not seen it, or need to check?", target: CNR+, restate: none}
+    N3: {q: "Does the speaker ask the reporter a question back or ask what the reporter means?", target: CNR+, restate: none}
+    N4: {q: "Does the speaker say someone else should answer or is handling the matter?", target: CNR+, restate: none}
+  X:  # irrelevant controls (topic only)
+    X1: {q: "Does the answer mention a country other than the United States?", target: none, restate: none}
+    X2: {q: "Does the answer mention the economy, trade, or jobs?", target: none, restate: none}
+    X3: {q: "Does the answer mention the military, war, or national security?", target: none, restate: none}
+    X4: {q: "Does the answer mention health care?", target: none, restate: none}
+    X5: {q: "Does the answer mention immigration or the border?", target: none, restate: none}
+    X6: {q: "Does the answer mention energy, climate, or the environment?", target: none, restate: none}
+    X7: {q: "Does the answer mention Congress or legislators?", target: none, restate: none}
+    X8: {q: "Does the speaker make a joke or a humorous remark?", target: none, restate: none}
+  T:  # taxonomy probes = label restatement baseline, NOT part of our method
+    T1: {q: "Is the requested information explicitly stated in the answer?", target: CR+, restate: Explicit}
+    T2: {q: "Is the requested information given only implicitly, without being explicitly stated?", target: CR-, restate: Implicit}
+    T3: {q: "Does the answer ignore the question altogether?", target: CR-, restate: Dodging}
+    T4: {q: "Does the answer start on topic but shift the focus to make a different point?", target: CR-, restate: Deflection}
+    T5: {q: "Does the answer offer only one component of the requested information?", target: CR-, restate: Partial}
+    T6: {q: "Is the information given too general, lacking the requested specificity?", target: CR-, restate: General}
+    T7: {q: "Does the speaker acknowledge the question but refuse to answer it?", target: CNR+, restate: Declining}
+    T8: {q: "Does the speaker claim or admit not to know the answer?", target: CNR+, restate: Claims ignorance}
+    T9: {q: "Does the speaker not reply and instead ask for clarification?", target: CNR+, restate: Clarification}
+direct3:
+  q: "How clearly does the answer reply to this question? A) Clear reply: the requested information is given. B) Ambivalent: some information is given but it is incomplete, implicit, general, or deflected. C) Clear non-reply: the speaker declines, claims not to know, or asks for clarification. Answer with only the letter."
+  letters: [A, B, C]
+direct9:
+  q: "Which best describes how the answer treats this question? A) Explicit answer B) Implicit answer C) Dodging D) Deflection E) Partial answer F) General answer G) Declining to answer H) Claims ignorance I) Asks for clarification. Answer with only the letter."
+  letters: [A, B, C, D, E, F, G, H, I]
+  to_clarity: [CR, Amb, Amb, Amb, Amb, Amb, CNR, CNR, CNR]

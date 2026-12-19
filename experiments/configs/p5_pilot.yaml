@@ -1,0 +1,13 @@
+# P5 pilot run (train only). See docs/plans/P5_construct_tool.md section 1.3 step 2.
+concepts: configs/p5_concepts.yaml
+folds: repo/outputs/handoff/folds_url_5fold.csv
+models:
+  qwen25_7b: /mnt/NAS2/public/hub/models--Qwen--Qwen2.5-7B-Instruct/snapshots/a09a35458c702b33eeacc393d103063234e8bc28
+  llama31_8b: /mnt/NAS2/public/hub/models--meta-llama--Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659
+n_per_fold: 60
+n_swap: 100        # rows re-scored with an answer from another URL
+n_contam: 100      # single-sub-question train rows for the memorization probe
+max_answer_tokens: 1536
+max_iq_tokens: 384
+seed: 0
+out_root: runs

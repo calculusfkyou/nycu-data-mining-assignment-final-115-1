@@ -1,0 +1,10 @@
+{
+ "model": "qwen25_7b",
+ "path": "/mnt/NAS2/public/hub/models--Qwen--Qwen2.5-7B-Instruct/snapshots/a09a35458c702b33eeacc393d103063234e8bc28",
+ "concepts_sha256": "9d6e451a6689d4b5a8ad9662339c2f33ae6f4385362f50afd0b61af20b09df43",
+ "n_rows": 300,
+ "sec_per_row": 0.6975564885139466,
+ "est_full_hours": 0.7737064051767191,
+ "gpu": "NVIDIA RTX A6000",
+ "cuda_visible": "0"
+}

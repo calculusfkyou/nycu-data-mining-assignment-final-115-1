@@ -1,0 +1,34 @@
+# 結果總表
+
+Macro-F1。Task 2 照比賽規則：預測命中任一位標註者就算對。CI 為 1000 次 bootstrap 的 95% 信賴區間。
+產生方式：`.venv/bin/python -m src.aiums.evaluate --runs 'runs/20261215_aiums_task?_s42' 'runs/20261215_aiums_task?_s1337' 'runs/20261215_aiums_task?_s2024'`，原始數字在 `results/p2_results.json`。
+
+## P2：AI@UMS 重現（訓練 fold 1–4，驗證 fold 0，最後一個 epoch，3 seeds）
+
+| 系統 | Task | Split | 單模型 mean ± std | 3-seed ensemble [95% CI] | 論文 |
+|------|------|-------|------------------|-------------------------|------|
+| AI@UMS（重現） | 1 | val (697) | 0.547 ± 0.012 | 0.570 [0.527, 0.612] | — |
+| AI@UMS（重現） | 1 | eval (237) | 0.652 ± 0.053 | **0.685** [0.617, 0.746] | 0.62 |
+| AI@UMS（重現） | 1 | test (308) | 0.555 ± 0.029 | 0.582 [0.510, 0.649] | — |
+| AI@UMS（重現） | 2 | val (697) | 0.271 ± 0.002 | 0.280 [0.241, 0.314] | — |
+| AI@UMS（重現） | 2 | eval (237) | 0.399 ± 0.012 | **0.428** [0.371, 0.474] | 0.48 |
+| AI@UMS（重現） | 2 | test (308) | 0.417 ± 0.009 | 0.449 [0.382, 0.498] | — |
+| CSE-UOI（repo 預測檔） | 1 | eval | — | 0.851 [0.799, 0.895] | 0.85 (leaderboard) |
+| CSE-UOI（repo 預測檔） | 1 | test | — | 0.810 [0.757, 0.856] | — |
+| CSE-UOI（repo 預測檔） | 2 | eval | — | 0.539 [0.481, 0.586] | 0.58 (leaderboard) |
+| CSE-UOI（repo 預測檔） | 2 | test | — | 0.663 [0.583, 0.717] | — |
+
+Runs：`runs/20261215_aiums_task{1,2}_s{42,1337,2024}/`；checkpoints：`model/checkpoints/` 同名資料夾。
+
+## P2b：SG-UniBuc 重現（官方 notebook 移植，RoBERTa-large，7-fold ensemble，seed 42，單次）
+
+產生方式：`GPU=0 bash scripts/run_p2b.sh`，再執行 `python -m src.aiums.evaluate --runs 'runs/20261216_sgunibuc_task?_kfold'`。原始數字在 `results/p2b_results.json`（json 裡的系統名稱寫成 aiums、paper 欄寫的是 AI@UMS 的數字，這是 evaluate.py 的預設值，**請以本表為準**）。
+
+| Split | Task 1 | Task 2 | SG-UniBuc 論文 |
+|-------|--------|--------|---------------|
+| 7-fold CV（各 fold mean ± std） | 0.675 ± 0.020 | 0.407 ± 0.042 | 0.70 ± 0.02 / 0.45 ± 0.02 |
+| OOF 合併（3448 筆） | 0.675 [0.656, 0.693] | 0.412 [0.391, 0.429] | — |
+| eval（237） | 0.725 [0.652, 0.787] | 0.446 [0.370, 0.502] | 0.80 / 0.51（官方） |
+| HF test（308） | 0.662 [0.593, 0.731] | 0.510 [0.443, 0.559] | — |
+
+注意：照官方做法，CV 的 fold 沒有依「同一段回答」分組，所以 CV/OOF 的分數可能偏高；eval 和 test 不受影響。

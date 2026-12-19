@@ -1,0 +1,19 @@
+{
+ "model": "llama31_8b",
+ "path": "/mnt/NAS2/public/hub/models--meta-llama--Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659",
+ "concepts_sha256": "9d6e451a6689d4b5a8ad9662339c2f33ae6f4385362f50afd0b61af20b09df43",
+ "cuda_visible": "0",
+ "train_rows": 3448,
+ "train_sec": 2175.7745728492737,
+ "dev_rows": 308,
+ "dev_sec": 202.0142216682434,
+ "eval_rows": 237,
+ "eval_sec": 143.13713121414185
+}{
+ "model": "llama31_8b",
+ "path": "/mnt/NAS2/public/hub/models--meta-llama--Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659",
+ "concepts_sha256": "9d6e451a6689d4b5a8ad9662339c2f33ae6f4385362f50afd0b61af20b09df43",
+ "cuda_visible": "0",
+ "eval_rows": 237,
+ "eval_sec": 129.62340545654297
+}

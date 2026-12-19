@@ -1,0 +1,12 @@
+{
+ "fold": 3,
+ "epochs_run": 8,
+ "train_hours": 1.0128547430038453,
+ "val_f1_clarity": 0.6464204847687632,
+ "val_f1_combined": 0.4826422479590234,
+ "pred_share": [
+  195,
+  421,
+  68
+ ]
+}
