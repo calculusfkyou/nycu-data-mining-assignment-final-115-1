@@ -1,0 +1,2797 @@
+{
+  "H1_uno_reverse_qmark": {
+    "train_any_qmark_nonreply": {
+      "n_match": 1374,
+      "pct_match": 39.85,
+      "base_rate": 10.32,
+      "cond_rate": 12.95,
+      "non_rate": 8.58,
+      "lift": 1.25,
+      "odds_ratio": 1.59,
+      "p_value": 4.623635352063509e-05
+    },
+    "dev_any_qmark_nonreply": {
+      "n_match": 110,
+      "pct_match": 35.71,
+      "base_rate": 7.47,
+      "cond_rate": 3.64,
+      "non_rate": 9.6,
+      "lift": 0.49,
+      "odds_ratio": 0.36,
+      "p_value": 0.07007046180084593
+    },
+    "train_any_qmark_clarification": {
+      "n_match": 1374,
+      "pct_match": 39.85,
+      "base_rate": 2.67,
+      "cond_rate": 5.82,
+      "non_rate": 0.58,
+      "lift": 2.18,
+      "odds_ratio": 10.62,
+      "p_value": 2.3161133780123355e-20
+    },
+    "train_first_sent_q_nonreply": {
+      "n_match": 165,
+      "pct_match": 4.79,
+      "base_rate": 10.32,
+      "cond_rate": 33.94,
+      "non_rate": 9.14,
+      "lift": 3.29,
+      "odds_ratio": 5.11,
+      "p_value": 6.424820462428302e-24
+    },
+    "dev_first_sent_q_nonreply": {
+      "n_match": 17,
+      "pct_match": 5.52,
+      "base_rate": 7.47,
+      "cond_rate": 23.53,
+      "non_rate": 6.53,
+      "lift": 3.15,
+      "odds_ratio": 4.4,
+      "p_value": 0.02937859349324641
+    },
+    "train_dist_with_qmark": {
+      "Clear Reply": 27.0,
+      "Ambivalent": 60.0,
+      "Clear Non-Reply": 13.0
+    },
+    "eval_pct_with_qmark": 21.52,
+    "examples": [
+      {
+        "index": 25,
+        "clarity_label": "Clear Non-Reply",
+        "evasion_label": "Claims ignorance",
+        "question": " Does the firing of the general and the rebellion by Prigozhin indicate any potential future actions by Putin?",
+        "answer_head": "Well, first of all, they already interfered in American elections. So that would not be anything new. They did that last time—they tried to.But with regard to—I don't think there's",
+        "answer_tail": " don't think any of us know for sure what the future of Prigozhin is in Russia. And so I don't know how to answer that question beyond that."
+      },
+      {
+        "index": 31,
+        "clarity_label": "Clear Non-Reply",
+        "evasion_label": "Clarification",
+        "question": "What is the message to those who say the administration is overlooking the targeting of religious minorities and crackdown on dissent in Pri",
+        "answer_head": "The answer to your first question is: No. You know, what—when we're talking to our allies and partners around the world, including India, we let the idea of my choosing and avoidin",
+        "answer_tail": "th President Xi sometime in the future, in the near term. And I don't think it's had any real consequence.And what was your second question?"
+      }
+    ]
+  },
+  "H2_stutter_dash_panic": {
+    "train_2plus_dash_ambivalent": {
+      "n_match": 1967,
+      "pct_match": 57.05,
+      "base_rate": 59.16,
+      "cond_rate": 63.6,
+      "non_rate": 53.27,
+      "lift": 1.07,
+      "odds_ratio": 1.53,
+      "p_value": 1.2753328539357566e-09
+    },
+    "dev_2plus_dash_ambivalent": {
+      "n_match": 204,
+      "pct_match": 66.23,
+      "base_rate": 66.88,
+      "cond_rate": 70.59,
+      "non_rate": 59.62,
+      "lift": 1.06,
+      "odds_ratio": 1.63,
+      "p_value": 0.07075495118453566
+    },
+    "train_dash_density_kruskal": {
+      "kruskal_H": 53.72,
+      "p_value": 2.1669588906049073e-12,
+      "means": {
+        "Clear Reply": 1.4556,
+        "Ambivalent": 1.3776,
+        "Clear Non-Reply": 1.1418
+      },
+      "medians": {
+        "Clear Reply": 0.9603,
+        "Ambivalent": 0.9476,
+        "Clear Non-Reply": 0.0
+      }
+    },
+    "train_hesit_density_kruskal": {
+      "kruskal_H": 10.37,
+      "p_value": 0.005606609063281569,
+      "means": {
+        "Clear Reply": 0.3813,
+        "Ambivalent": 0.3267,
+        "Clear Non-Reply": 0.515
+      },
+      "medians": {
+        "Clear Reply": 0.0,
+        "Ambivalent": 0.0,
+        "Clear Non-Reply": 0.0
+      }
+    },
+    "eval_pct_2plus_dash": 27.43
+  },
+  "H3_sitcom_stage_directions": {
+    "train_any_bracket_ambiv": {
+      "n_match": 765,
+      "pct_match": 22.19,
+      "base_rate": 59.16,
+      "cond_rate": 63.01,
+      "non_rate": 58.07,
+      "lift": 1.06,
+      "odds_ratio": 1.23,
+      "p_value": 0.01599604915367218
+    },
+    "dev_any_bracket_ambiv": {
+      "n_match": 100,
+      "pct_match": 32.47,
+      "base_rate": 66.88,
+      "cond_rate": 75.0,
+      "non_rate": 62.98,
+      "lift": 1.12,
+      "odds_ratio": 1.76,
+      "p_value": 0.04890505862995483
+    },
+    "train_laughter_clear": {
+      "n_match": 6,
+      "pct_match": 0.17,
+      "base_rate": 30.51,
+      "cond_rate": 33.33,
+      "non_rate": 30.51,
+      "lift": 1.09,
+      "odds_ratio": 1.14,
+      "p_value": 1.0
+    },
+    "train_inaudible_nonreply": {
+      "n_match": 45,
+      "pct_match": 1.31,
+      "base_rate": 10.32,
+      "cond_rate": 4.44,
+      "non_rate": 10.4,
+      "lift": 0.43,
+      "odds_ratio": 0.4,
+      "p_value": 0.3180256851760582
+    },
+    "train_dist_laughter": {
+      "Clear Reply": 33.3,
+      "Ambivalent": 66.7,
+      "Clear Non-Reply": 0.0
+    },
+    "train_dist_inaudible": {
+      "Clear Reply": 35.6,
+      "Ambivalent": 60.0,
+      "Clear Non-Reply": 4.4
+    },
+    "eval_pct_brackets": 34.6
+  },
+  "H4_ghost_prompt_shift": {
+    "leading_ws_pct": {
+      "train": 21.4,
+      "dev": 11.36,
+      "eval": 0.0
+    },
+    "starts_inquiring_pct": {
+      "train": 0.35,
+      "dev": 0.65,
+      "eval": 0.0
+    },
+    "ends_qmark_pct": {
+      "train": 77.12,
+      "dev": 76.95,
+      "eval": 92.41
+    },
+    "exact_in_iq_pct": {
+      "train": 47.13,
+      "dev": 42.21,
+      "eval": 72.57
+    },
+    "train_ws_ambiv": {
+      "n_match": 738,
+      "pct_match": 21.4,
+      "base_rate": 59.16,
+      "cond_rate": 66.67,
+      "non_rate": 57.12,
+      "lift": 1.13,
+      "odds_ratio": 1.5,
+      "p_value": 3.576469708361192e-06
+    },
+    "dev_ws_ambiv": {
+      "n_match": 35,
+      "pct_match": 11.36,
+      "base_rate": 66.88,
+      "cond_rate": 51.43,
+      "non_rate": 68.86,
+      "lift": 0.77,
+      "odds_ratio": 0.48,
+      "p_value": 0.06110392698918162
+    },
+    "train_inq_ambiv": {
+      "n_match": 12,
+      "pct_match": 0.35,
+      "base_rate": 59.16,
+      "cond_rate": 58.33,
+      "non_rate": 59.17,
+      "lift": 0.99,
+      "odds_ratio": 0.97,
+      "p_value": 1.0
+    },
+    "dev_inq_ambiv": {
+      "n_match": 2,
+      "pct_match": 0.65,
+      "base_rate": 66.88,
+      "cond_rate": 50.0,
+      "non_rate": 66.99,
+      "lift": 0.75,
+      "odds_ratio": 0.49,
+      "p_value": 0.5533863530606202
+    }
+  },
+  "H5_first_n_words_oracle": {
+    "starts_yesno_clear": {
+      "train": {
+        "n_match": 555,
+        "pct_match": 16.1,
+        "base_rate": 30.51,
+        "cond_rate": 55.14,
+        "non_rate": 25.79,
+        "lift": 1.81,
+        "odds_ratio": 3.54,
+        "p_value": 9.593209498108109e-43
+      },
+      "dev": {
+        "n_match": 42,
+        "pct_match": 13.64,
+        "base_rate": 25.65,
+        "cond_rate": 47.62,
+        "non_rate": 22.18,
+        "lift": 1.86,
+        "odds_ratio": 3.19,
+        "p_value": 0.0009058641974768347
+      },
+      "eval_pct": 21.1
+    },
+    "starts_well_look_ambiv": {
+      "train": {
+        "n_match": 1173,
+        "pct_match": 34.02,
+        "base_rate": 59.16,
+        "cond_rate": 69.05,
+        "non_rate": 54.07,
+        "lift": 1.17,
+        "odds_ratio": 1.9,
+        "p_value": 3.006040739659045e-17
+      },
+      "dev": {
+        "n_match": 79,
+        "pct_match": 25.65,
+        "base_rate": 66.88,
+        "cond_rate": 70.89,
+        "non_rate": 65.5,
+        "lift": 1.06,
+        "odds_ratio": 1.28,
+        "p_value": 0.460444366333182
+      },
+      "eval_pct": 25.32
+    },
+    "starts_idont_what_nonreply": {
+      "train": {
+        "n_match": 145,
+        "pct_match": 4.21,
+        "base_rate": 10.32,
+        "cond_rate": 33.79,
+        "non_rate": 9.29,
+        "lift": 3.27,
+        "odds_ratio": 4.98,
+        "p_value": 8.806122288024321e-21
+      },
+      "dev": {
+        "n_match": 9,
+        "pct_match": 2.92,
+        "base_rate": 7.47,
+        "cond_rate": 33.33,
+        "non_rate": 6.69,
+        "lift": 4.46,
+        "odds_ratio": 6.97,
+        "p_value": 0.022811318044151627
+      },
+      "eval_pct": 8.02
+    }
+  },
+  "H6_nuke_words_monroe": {
+    "answer_3class_top15": {
+      "Clear Reply": [
+        {
+          "token": "yes",
+          "z": 8.838665732505627,
+          "log_odds": 0.6216212059671431,
+          "pos_docs": 353,
+          "neg_docs": 473,
+          "pos_rate": 0.3355513307984791,
+          "neg_rate": 0.19741235392320533,
+          "dev_pos_rate": 0.2532,
+          "dev_neg_rate": 0.2707,
+          "dev_replicated": false
+        },
+        {
+          "token": "no_i",
+          "z": 6.071139936448676,
+          "log_odds": 1.0680344775733577,
+          "pos_docs": 70,
+          "neg_docs": 60,
+          "pos_rate": 0.06653992395437262,
+          "neg_rate": 0.025041736227045076,
+          "dev_pos_rate": 0.1266,
+          "dev_neg_rate": 0.0568,
+          "dev_replicated": true
+        },
+        {
+          "token": "yes_i",
+          "z": 5.542549371898424,
+          "log_odds": 1.0857106054251808,
+          "pos_docs": 57,
+          "neg_docs": 48,
+          "pos_rate": 0.05418250950570342,
+          "neg_rate": 0.02003338898163606,
+          "dev_pos_rate": 0.1139,
+          "dev_neg_rate": 0.0524,
+          "dev_replicated": true
+        },
+        {
+          "token": "think_so",
+          "z": 4.412976493515549,
+          "log_odds": 2.066303592227259,
+          "pos_docs": 19,
+          "neg_docs": 6,
+          "pos_rate": 0.01806083650190114,
+          "neg_rate": 0.0025041736227045075,
+          "dev_pos_rate": 0.0127,
+          "dev_neg_rate": 0.0044,
+          "dev_replicated": true
+        },
+        {
+          "token": "no",
+          "z": 4.3624637907068635,
+          "log_odds": 0.2762830450086007,
+          "pos_docs": 381,
+          "neg_docs": 721,
+          "pos_rate": 0.36216730038022815,
+          "neg_rate": 0.30091819699499167,
+          "dev_pos_rate": 0.3671,
+          "dev_neg_rate": 0.2795,
+          "dev_replicated": true
+        },
+        {
+          "token": "no_not",
+          "z": 4.229465909624149,
+          "log_odds": 2.648030973437754,
+          "pos_docs": 17,
+          "neg_docs": 3,
+          "pos_rate": 0.016159695817490494,
+          "neg_rate": 0.0012520868113522537,
+          "dev_pos_rate": 0.0,
+          "dev_neg_rate": 0.0,
+          "dev_replicated": false
+        },
+        {
+          "token": "no_we",
+          "z": 4.019096005135281,
+          "log_odds": 1.2422900434919928,
+          "pos_docs": 25,
+          "neg_docs": 18,
+          "pos_rate": 0.02376425855513308,
+          "neg_rate": 0.007512520868113523,
+          "dev_pos_rate": 0.0127,
+          "dev_neg_rate": 0.0,
+          "dev_replicated": true
+        },
+        {
+          "token": "him_to",
+          "z": 3.9617814780906375,
+          "log_odds": 0.7937281805372915,
+          "pos_docs": 47,
+          "neg_docs": 53,
+          "pos_rate": 0.04467680608365019,
+          "neg_rate": 0.022120200333889815,
+          "dev_pos_rate": 0.038,
+          "dev_neg_rate": 0.0349,
+          "dev_replicated": true
+        },
+        {
+          "token": "am",
+          "z": 3.935742165755793,
+          "log_odds": 0.41426061337317766,
+          "pos_docs": 145,
+          "neg_docs": 239,
+          "pos_rate": 0.13783269961977188,
+          "neg_rate": 0.09974958263772955,
+          "dev_pos_rate": 0.1139,
+          "dev_neg_rate": 0.1266,
+          "dev_replicated": false
+        },
+        {
+          "token": "no_no",
+          "z": 3.922007762673947,
+          "log_odds": 1.2766831094363376,
+          "pos_docs": 23,
+          "neg_docs": 16,
+          "pos_rate": 0.021863117870722433,
+          "neg_rate": 0.00667779632721202,
+          "dev_pos_rate": 0.038,
+          "dev_neg_rate": 0.0044,
+          "dev_replicated": true
+        },
+        {
+          "token": "have_always",
+          "z": 3.8408645623946254,
+          "log_odds": 1.740367003623783,
+          "pos_docs": 16,
+          "neg_docs": 7,
+          "pos_rate": 0.015209125475285171,
+          "neg_rate": 0.002921535893155259,
+          "dev_pos_rate": 0.0127,
+          "dev_neg_rate": 0.0349,
+          "dev_replicated": false
+        },
+        {
+          "token": "consistent",
+          "z": 3.7880522916767827,
+          "log_odds": 0.7420283106237733,
+          "pos_docs": 48,
+          "neg_docs": 57,
+          "pos_rate": 0.045627376425855515,
+          "neg_rate": 0.02378964941569282,
+          "dev_pos_rate": 0.0,
+          "dev_neg_rate": 0.0175,
+          "dev_replicated": false
+        },
+        {
+          "token": "i_am",
+          "z": 3.774524276248266,
+          "log_odds": 0.4272465568579733,
+          "pos_docs": 126,
+          "neg_docs": 205,
+          "pos_rate": 0.11977186311787072,
+          "neg_rate": 0.08555926544240401,
+          "dev_pos_rate": 0.1139,
+          "dev_neg_rate": 0.1048,
+          "dev_replicated": true
+        },
+        {
+          "token": "yes_and",
+          "z": 3.759660559549251,
+          "log_odds": 1.5497132863894514,
+          "pos_docs": 17,
+          "neg_docs": 9,
+          "pos_rate": 0.016159695817490494,
+          "neg_rate": 0.0037562604340567614,
+          "dev_pos_rate": 0.0,
+          "dev_neg_rate": 0.0,
+          "dev_replicated": false
+        },
+        {
+          "token": "africa",
+          "z": 3.7123048687296936,
+          "log_odds": 0.9138397344796179,
+          "pos_docs": 33,
+          "neg_docs": 33,
+          "pos_rate": 0.03136882129277566,
+          "neg_rate": 0.013772954924874792,
+          "dev_pos_rate": 0.0,
+          "dev_neg_rate": 0.0349,
+          "dev_replicated": false
+        }
+      ],
+      "Ambivalent": [
+        {
+          "token": "are_not",
+          "z": 3.0868668226893416,
+          "log_odds": 0.4316701214236751,
+          "pos_docs": 206,
+          "neg_docs": 68,
+          "pos_rate": 0.10098039215686275,
+          "neg_rate": 0.048295454545454544,
+          "dev_pos_rate": 0.0534,
+          "dev_neg_rate": 0.0588,
+          "dev_replicated": false
+        },
+        {
+          "token": "it_for",
+          "z": 3.0133757838406394,
+          "log_odds": 1.4269991844151626,
+          "pos_docs": 41,
+          "neg_docs": 5,
+          "pos_rate": 0.020098039215686276,
+          "neg_rate": 0.0035511363636363635,
+          "dev_pos_rate": 0.0097,
+          "dev_neg_rate": 0.0098,
+          "dev_replicated": false
+        },
+        {
+          "token": "my_first",
+          "z": 3.006454891573477,
+          "log_odds": 2.1843844929794844,
+          "pos_docs": 35,
+          "neg_docs": 2,
+          "pos_rate": 0.01715686274509804,
+          "neg_rate": 0.0014204545454545455,
+          "dev_pos_rate": 0.0049,
+          "dev_neg_rate": 0.0,
+          "dev_replicated": true
+        },
+        {
+          "token": "alliance",
+          "z": 2.93917604866222,
+          "log_odds": 0.813246754635319,
+          "pos_docs": 71,
+          "neg_docs": 16,
+          "pos_rate": 0.03480392156862745,
+          "neg_rate": 0.011363636363636364,
+          "dev_pos_rate": 0.0194,
+          "dev_neg_rate": 0.0,
+          "dev_replicated": true
+        },
+        {
+          "token": "president_of",
+          "z": 2.916322395200351,
+          "log_odds": 0.5675673906474099,
+          "pos_docs": 118,
+          "neg_docs": 34,
+          "pos_rate": 0.05784313725490196,
+          "neg_rate": 0.024147727272727272,
+          "dev_pos_rate": 0.0146,
+          "dev_neg_rate": 0.0,
+          "dev_replicated": true
+        },
+        {
+          "token": "tough",
+          "z": 2.9022098205156466,
+          "log_odds": 0.4070993195237165,
+          "pos_docs": 201,
+          "neg_docs": 68,
+          "pos_rate": 0.09852941176470588,
+          "neg_rate": 0.048295454545454544,
+          "dev_pos_rate": 0.0874,
+          "dev_neg_rate": 0.0588,
+          "dev_replicated": true
+        },
+        {
+          "token": "independent",
+          "z": 2.860380482934042,
+          "log_odds": 1.0937439316332505,
+          "pos_docs": 47,
+          "neg_docs": 8,
+          "pos_rate": 0.02303921568627451,
+          "neg_rate": 0.005681818181818182,
+          "dev_pos_rate": 0.0097,
+          "dev_neg_rate": 0.0196,
+          "dev_replicated": false
+        },
+        {
+          "token": "now_and",
+          "z": 2.8276890133918786,
+          "log_odds": 0.6369393827840035,
+          "pos_docs": 93,
+          "neg_docs": 25,
+          "pos_rate": 0.045588235294117645,
+          "neg_rate": 0.01775568181818182,
+          "dev_pos_rate": 0.0388,
+          "dev_neg_rate": 0.0196,
+          "dev_replicated": true
+        },
+        {
+          "token": "a_level",
+          "z": 2.8275083873680744,
+          "log_odds": 1.4918737171372278,
+          "pos_docs": 35,
+          "neg_docs": 4,
+          "pos_rate": 0.01715686274509804,
+          "neg_rate": 0.002840909090909091,
+          "dev_pos_rate": 0.0097,
+          "dev_neg_rate": 0.0098,
+          "dev_replicated": false
+        },
+        {
+          "token": "be_on",
+          "z": 2.8067227860105444,
+          "log_odds": 1.0176659485539048,
+          "pos_docs": 49,
+          "neg_docs": 9,
+          "pos_rate": 0.024019607843137256,
+          "neg_rate": 0.006392045454545455,
+          "dev_pos_rate": 0.0097,
+          "dev_neg_rate": 0.0098,
+          "dev_replicated": false
+        },
+        {
+          "token": "purpose",
+          "z": 2.7935522211641817,
+          "log_odds": 1.138305568521437,
+          "pos_docs": 43,
+          "neg_docs": 7,
+          "pos_rate": 0.02107843137254902,
+          "neg_rate": 0.004971590909090909,
+          "dev_pos_rate": 0.068,
+          "dev_neg_rate": 0.0392,
+          "dev_replicated": true
+        },
+        {
+          "token": "taxes",
+          "z": 2.755969651621963,
+          "log_odds": 0.6337969321765584,
+          "pos_docs": 89,
+          "neg_docs": 24,
+          "pos_rate": 0.043627450980392155,
+          "neg_rate": 0.017045454545454544,
+          "dev_pos_rate": 0.0243,
+          "dev_neg_rate": 0.0294,
+          "dev_replicated": false
+        },
+        {
+          "token": "if_we're",
+          "z": 2.737841089741685,
+          "log_odds": 1.0502753713440818,
+          "pos_docs": 45,
+          "neg_docs": 8,
+          "pos_rate": 0.022058823529411766,
+          "neg_rate": 0.005681818181818182,
+          "dev_pos_rate": 0.0194,
+          "dev_neg_rate": 0.0098,
+          "dev_replicated": true
+        },
+        {
+          "token": "them_they",
+          "z": 2.7323885055785007,
+          "log_odds": 1.996544737982843,
+          "pos_docs": 29,
+          "neg_docs": 2,
+          "pos_rate": 0.014215686274509804,
+          "neg_rate": 0.0014204545454545455,
+          "dev_pos_rate": 0.0,
+          "dev_neg_rate": 0.0,
+          "dev_replicated": false
+        },
+        {
+          "token": "can_tell",
+          "z": 2.7112472141981607,
+          "log_odds": 0.6962403633778536,
+          "pos_docs": 75,
+          "neg_docs": 19,
+          "pos_rate": 0.03676470588235294,
+          "neg_rate": 0.013494318181818182,
+          "dev_pos_rate": 0.0194,
+          "dev_neg_rate": 0.049,
+          "dev_replicated": false
+        }
+      ],
+      "Clear Non-Reply": [
+        {
+          "token": "don't_know",
+          "z": 10.574118840008422,
+          "log_odds": 1.508627516380308,
+          "pos_docs": 61,
+          "neg_docs": 252,
+          "pos_rate": 0.17134831460674158,
+          "neg_rate": 0.0815006468305304,
+          "dev_pos_rate": 0.1739,
+          "dev_neg_rate": 0.0702,
+          "dev_replicated": true
+        },
+        {
+          "token": "you",
+          "z": 9.201695548385839,
+          "log_odds": 0.6496616827587003,
+          "pos_docs": 221,
+          "neg_docs": 2158,
+          "pos_rate": 0.6207865168539326,
+          "neg_rate": 0.6979301423027167,
+          "dev_pos_rate": 0.6087,
+          "dev_neg_rate": 0.7474,
+          "dev_replicated": false
+        },
+        {
+          "token": "i_don't",
+          "z": 8.686228326009406,
+          "log_odds": 0.9107958585998004,
+          "pos_docs": 103,
+          "neg_docs": 774,
+          "pos_rate": 0.2893258426966292,
+          "neg_rate": 0.2503234152652005,
+          "dev_pos_rate": 0.3043,
+          "dev_neg_rate": 0.2456,
+          "dev_replicated": true
+        },
+        {
+          "token": "to",
+          "z": 8.49471673639433,
+          "log_odds": 0.5698957272770002,
+          "pos_docs": 243,
+          "neg_docs": 2570,
+          "pos_rate": 0.6825842696629213,
+          "neg_rate": 0.8311772315653299,
+          "dev_pos_rate": 0.8261,
+          "dev_neg_rate": 0.9333,
+          "dev_replicated": false
+        },
+        {
+          "token": "i'm_not",
+          "z": 8.423721758238218,
+          "log_odds": 1.17802009152535,
+          "pos_docs": 60,
+          "neg_docs": 345,
+          "pos_rate": 0.16853932584269662,
+          "neg_rate": 0.11157826649417853,
+          "dev_pos_rate": 0.4348,
+          "dev_neg_rate": 0.1123,
+          "dev_replicated": true
+        },
+        {
+          "token": "i",
+          "z": 8.298923890820857,
+          "log_odds": 0.5576130996897453,
+          "pos_docs": 242,
+          "neg_docs": 2591,
+          "pos_rate": 0.6797752808988764,
+          "neg_rate": 0.8379689521345407,
+          "dev_pos_rate": 0.6957,
+          "dev_neg_rate": 0.9228,
+          "dev_replicated": false
+        },
+        {
+          "token": "comment_on",
+          "z": 8.103192564262233,
+          "log_odds": 2.4157058838467442,
+          "pos_docs": 18,
+          "neg_docs": 30,
+          "pos_rate": 0.05056179775280899,
+          "neg_rate": 0.009702457956015523,
+          "dev_pos_rate": 0.2609,
+          "dev_neg_rate": 0.0211,
+          "dev_replicated": true
+        },
+        {
+          "token": "to_comment",
+          "z": 7.980838174531841,
+          "log_odds": 2.3511766510004986,
+          "pos_docs": 18,
+          "neg_docs": 32,
+          "pos_rate": 0.05056179775280899,
+          "neg_rate": 0.01034928848641656,
+          "dev_pos_rate": 0.1739,
+          "dev_neg_rate": 0.014,
+          "dev_replicated": true
+        },
+        {
+          "token": "question",
+          "z": 7.925197774186745,
+          "log_odds": 0.8726032839209905,
+          "pos_docs": 93,
+          "neg_docs": 726,
+          "pos_rate": 0.2612359550561798,
+          "neg_rate": 0.23479948253557567,
+          "dev_pos_rate": 0.1739,
+          "dev_neg_rate": 0.2947,
+          "dev_replicated": false
+        },
+        {
+          "token": "let_you",
+          "z": 7.289273367961684,
+          "log_odds": 3.2140236241422304,
+          "pos_docs": 12,
+          "neg_docs": 9,
+          "pos_rate": 0.033707865168539325,
+          "neg_rate": 0.0029107373868046574,
+          "dev_pos_rate": 0.0,
+          "dev_neg_rate": 0.0035,
+          "dev_replicated": false
+        },
+        {
+          "token": "i'm",
+          "z": 7.1786254731063215,
+          "log_odds": 0.653462507739083,
+          "pos_docs": 133,
+          "neg_docs": 1293,
+          "pos_rate": 0.37359550561797755,
+          "neg_rate": 0.4181759379042691,
+          "dev_pos_rate": 0.5652,
+          "dev_neg_rate": 0.4211,
+          "dev_replicated": true
+        },
+        {
+          "token": "don't",
+          "z": 7.164021358017958,
+          "log_odds": 0.6422035703217608,
+          "pos_docs": 137,
+          "neg_docs": 1347,
+          "pos_rate": 0.3848314606741573,
+          "neg_rate": 0.435640362225097,
+          "dev_pos_rate": 0.3913,
+          "dev_neg_rate": 0.4175,
+          "dev_replicated": false
+        },
+        {
+          "token": "comment",
+          "z": 7.03125468090812,
+          "log_odds": 1.8115153329964606,
+          "pos_docs": 20,
+          "neg_docs": 61,
+          "pos_rate": 0.056179775280898875,
+          "neg_rate": 0.019728331177231564,
+          "dev_pos_rate": 0.2609,
+          "dev_neg_rate": 0.0281,
+          "dev_replicated": true
+        },
+        {
+          "token": "that_at",
+          "z": 6.582332678540625,
+          "log_odds": 1.8478039308290821,
+          "pos_docs": 17,
+          "neg_docs": 50,
+          "pos_rate": 0.047752808988764044,
+          "neg_rate": 0.016170763260025874,
+          "dev_pos_rate": 0.0,
+          "dev_neg_rate": 0.014,
+          "dev_replicated": false
+        },
+        {
+          "token": "that",
+          "z": 6.48768012139907,
+          "log_odds": 0.4639419922378494,
+          "pos_docs": 212,
+          "neg_docs": 2492,
+          "pos_rate": 0.5955056179775281,
+          "neg_rate": 0.8059508408796895,
+          "dev_pos_rate": 0.7391,
+          "dev_neg_rate": 0.8877,
+          "dev_replicated": false
+        }
+      ]
+    },
+    "answer_first15_top10": {
+      "Clear Reply": [
+        {
+          "token": "yes",
+          "z": 8.899421169821807,
+          "log_odds": 0.9188619945131986,
+          "pos_docs": 192,
+          "neg_docs": 183,
+          "pos_rate": 0.18250950570342206,
+          "neg_rate": 0.07637729549248748
+        },
+        {
+          "token": "no",
+          "z": 8.657010956152405,
+          "log_odds": 0.8865398252658121,
+          "pos_docs": 192,
+          "neg_docs": 189,
+          "pos_rate": 0.18250950570342206,
+          "neg_rate": 0.07888146911519199
+        },
+        {
+          "token": "no_i",
+          "z": 5.976228966961814,
+          "log_odds": 1.2552655971353035,
+          "pos_docs": 56,
+          "neg_docs": 38,
+          "pos_rate": 0.053231939163498096,
+          "neg_rate": 0.015859766277128547
+        },
+        {
+          "token": "yes_i",
+          "z": 5.122837107223205,
+          "log_odds": 1.311663411934795,
+          "pos_docs": 39,
+          "neg_docs": 25,
+          "pos_rate": 0.0370722433460076,
+          "neg_rate": 0.010434056761268781
+        },
+        {
+          "token": "i_do",
+          "z": 4.444300376390222,
+          "log_odds": 1.3656006253394022,
+          "pos_docs": 28,
+          "neg_docs": 17,
+          "pos_rate": 0.026615969581749048,
+          "neg_rate": 0.0070951585976627716
+        },
+        {
+          "token": "absolutely",
+          "z": 4.103303796061999,
+          "log_odds": 1.312863573583953,
+          "pos_docs": 25,
+          "neg_docs": 16,
+          "pos_rate": 0.02376425855513308,
+          "neg_rate": 0.00667779632721202
+        },
+        {
+          "token": "no_not",
+          "z": 3.931712680837469,
+          "log_odds": 2.9418936964363755,
+          "pos_docs": 16,
+          "neg_docs": 2,
+          "pos_rate": 0.015209125475285171,
+          "neg_rate": 0.0008347245409015025
+        },
+        {
+          "token": "not_at",
+          "z": 3.7395028224307314,
+          "log_odds": 2.117785733367068,
+          "pos_docs": 14,
+          "neg_docs": 4,
+          "pos_rate": 0.013307984790874524,
+          "neg_rate": 0.001669449081803005
+        },
+        {
+          "token": "think_so",
+          "z": 3.6077247451227854,
+          "log_odds": 2.735016084690261,
+          "pos_docs": 13,
+          "neg_docs": 2,
+          "pos_rate": 0.012357414448669201,
+          "neg_rate": 0.0008347245409015025
+        },
+        {
+          "token": "some",
+          "z": 3.5712002079466654,
+          "log_odds": 1.0339097793764642,
+          "pos_docs": 26,
+          "neg_docs": 22,
+          "pos_rate": 0.024714828897338403,
+          "neg_rate": 0.009181969949916527
+        }
+      ],
+      "Ambivalent": [
+        {
+          "token": "well",
+          "z": 3.722990588578133,
+          "log_odds": 0.25645472410204384,
+          "pos_docs": 634,
+          "neg_docs": 315,
+          "pos_rate": 0.3107843137254902,
+          "neg_rate": 0.2237215909090909
+        },
+        {
+          "token": "first",
+          "z": 3.600668943437702,
+          "log_odds": 0.36068724781496986,
+          "pos_docs": 322,
+          "neg_docs": 144,
+          "pos_rate": 0.15784313725490196,
+          "neg_rate": 0.10227272727272728
+        },
+        {
+          "token": "i_said",
+          "z": 3.4279859127099983,
+          "log_odds": 0.9554883486698609,
+          "pos_docs": 65,
+          "neg_docs": 16,
+          "pos_rate": 0.031862745098039214,
+          "neg_rate": 0.011363636363636364
+        },
+        {
+          "token": "first_of",
+          "z": 3.390593714252828,
+          "log_odds": 0.4299086173644797,
+          "pos_docs": 211,
+          "neg_docs": 88,
+          "pos_rate": 0.1034313725490196,
+          "neg_rate": 0.0625
+        },
+        {
+          "token": "that_the",
+          "z": 3.2892689201434737,
+          "log_odds": 0.8949806587607032,
+          "pos_docs": 65,
+          "neg_docs": 17,
+          "pos_rate": 0.031862745098039214,
+          "neg_rate": 0.012073863636363636
+        },
+        {
+          "token": "there",
+          "z": 3.2689695754651105,
+          "log_odds": 0.5683901005792027,
+          "pos_docs": 124,
+          "neg_docs": 45,
+          "pos_rate": 0.060784313725490195,
+          "neg_rate": 0.03196022727272727
+        },
+        {
+          "token": "of_all",
+          "z": 3.2175669040681365,
+          "log_odds": 0.4159622145824624,
+          "pos_docs": 201,
+          "neg_docs": 85,
+          "pos_rate": 0.09852941176470588,
+          "neg_rate": 0.060369318181818184
+        },
+        {
+          "token": "all",
+          "z": 3.1203790146023964,
+          "log_odds": 0.31693270962252384,
+          "pos_docs": 304,
+          "neg_docs": 142,
+          "pos_rate": 0.14901960784313725,
+          "neg_rate": 0.10085227272727272
+        },
+        {
+          "token": "there_is",
+          "z": 3.0301318009758527,
+          "log_odds": 1.2442982977527643,
+          "pos_docs": 38,
+          "neg_docs": 7,
+          "pos_rate": 0.018627450980392157,
+          "neg_rate": 0.004971590909090909
+        },
+        {
+          "token": "lot_of",
+          "z": 2.863184087819117,
+          "log_odds": 0.8347293977782106,
+          "pos_docs": 54,
+          "neg_docs": 15,
+          "pos_rate": 0.026470588235294117,
+          "neg_rate": 0.01065340909090909
+        }
+      ],
+      "Clear Non-Reply": [
+        {
+          "token": "don't_know",
+          "z": 9.337951302642058,
+          "log_odds": 2.2005534634188937,
+          "pos_docs": 35,
+          "neg_docs": 37,
+          "pos_rate": 0.09831460674157304,
+          "neg_rate": 0.011966364812419146
+        },
+        {
+          "token": "i_don't",
+          "z": 9.032984008178536,
+          "log_odds": 1.3460463667963367,
+          "pos_docs": 63,
+          "neg_docs": 157,
+          "pos_rate": 0.17696629213483145,
+          "neg_rate": 0.050776196636481245
+        },
+        {
+          "token": "don't",
+          "z": 8.393749094633932,
+          "log_odds": 1.1471459320635926,
+          "pos_docs": 71,
+          "neg_docs": 216,
+          "pos_rate": 0.199438202247191,
+          "neg_rate": 0.06985769728331177
+        },
+        {
+          "token": "i'm_not",
+          "z": 7.158161761678577,
+          "log_odds": 1.4552043340950416,
+          "pos_docs": 35,
+          "neg_docs": 78,
+          "pos_rate": 0.09831460674157304,
+          "neg_rate": 0.025226390685640362
+        },
+        {
+          "token": "you",
+          "z": 6.823796015501801,
+          "log_odds": 0.6987972278099965,
+          "pos_docs": 115,
+          "neg_docs": 549,
+          "pos_rate": 0.32303370786516855,
+          "neg_rate": 0.1775549805950841
+        },
+        {
+          "token": "know",
+          "z": 6.373552543991053,
+          "log_odds": 0.8691680993257318,
+          "pos_docs": 67,
+          "neg_docs": 269,
+          "pos_rate": 0.18820224719101122,
+          "neg_rate": 0.08699870633893919
+        },
+        {
+          "token": "on_that",
+          "z": 6.329001168719218,
+          "log_odds": 2.3968654779244085,
+          "pos_docs": 15,
+          "neg_docs": 13,
+          "pos_rate": 0.042134831460674156,
+          "neg_rate": 0.004204398447606727
+        },
+        {
+          "token": "i_can't",
+          "z": 5.882846798370491,
+          "log_odds": 2.184870175412926,
+          "pos_docs": 14,
+          "neg_docs": 15,
+          "pos_rate": 0.03932584269662921,
+          "neg_rate": 0.0048512289780077615
+        },
+        {
+          "token": "don't_want",
+          "z": 5.882846798370491,
+          "log_odds": 2.184870175412926,
+          "pos_docs": 14,
+          "neg_docs": 15,
+          "pos_rate": 0.03932584269662921,
+          "neg_rate": 0.0048512289780077615
+        },
+        {
+          "token": "i'm",
+          "z": 5.84911997101392,
+          "log_odds": 0.8185008019614148,
+          "pos_docs": 63,
+          "neg_docs": 266,
+          "pos_rate": 0.17696629213483145,
+          "neg_rate": 0.08602846054333764
+        }
+      ]
+    },
+    "answer_last15_top10": {
+      "Clear Reply": [
+        {
+          "token": "yes",
+          "z": 6.689580163191444,
+          "log_odds": 0.65226874838896,
+          "pos_docs": 190,
+          "neg_docs": 235,
+          "pos_rate": 0.1806083650190114,
+          "neg_rate": 0.09808013355592654
+        },
+        {
+          "token": "no",
+          "z": 4.7198311466472544,
+          "log_odds": 0.7493811895240103,
+          "pos_docs": 75,
+          "neg_docs": 84,
+          "pos_rate": 0.07129277566539924,
+          "neg_rate": 0.035058430717863104
+        },
+        {
+          "token": "sure",
+          "z": 3.328348582982085,
+          "log_odds": 0.9416084688337332,
+          "pos_docs": 26,
+          "neg_docs": 24,
+          "pos_rate": 0.024714828897338403,
+          "neg_rate": 0.01001669449081803
+        },
+        {
+          "token": "of_people",
+          "z": 3.1096245573589796,
+          "log_odds": 1.553692609690545,
+          "pos_docs": 12,
+          "neg_docs": 6,
+          "pos_rate": 0.011406844106463879,
+          "neg_rate": 0.0025041736227045075
+        },
+        {
+          "token": "no_no",
+          "z": 3.005251329025018,
+          "log_odds": 1.776445815466026,
+          "pos_docs": 10,
+          "neg_docs": 4,
+          "pos_rate": 0.009505703422053232,
+          "neg_rate": 0.001669449081803005
+        },
+        {
+          "token": "why",
+          "z": 2.926046365680908,
+          "log_odds": 1.055403401770774,
+          "pos_docs": 17,
+          "neg_docs": 14,
+          "pos_rate": 0.016159695817490494,
+          "neg_rate": 0.005843071786310518
+        },
+        {
+          "token": "if_they",
+          "z": 2.9043921648998285,
+          "log_odds": 3.0534888598998595,
+          "pos_docs": 9,
+          "neg_docs": 1,
+          "pos_rate": 0.008555133079847909,
+          "neg_rate": 0.00041736227045075126
+        },
+        {
+          "token": "life",
+          "z": 2.83857397290959,
+          "log_odds": 1.5536313712521927,
+          "pos_docs": 10,
+          "neg_docs": 5,
+          "pos_rate": 0.009505703422053232,
+          "neg_rate": 0.002086811352253756
+        },
+        {
+          "token": "yes_go",
+          "z": 2.815775916002377,
+          "log_odds": 0.7282275808886549,
+          "pos_docs": 28,
+          "neg_docs": 32,
+          "pos_rate": 0.026615969581749048,
+          "neg_rate": 0.01335559265442404
+        },
+        {
+          "token": "no_i",
+          "z": 2.7761926348124373,
+          "log_odds": 1.2663617575958455,
+          "pos_docs": 12,
+          "neg_docs": 8,
+          "pos_rate": 0.011406844106463879,
+          "neg_rate": 0.00333889816360601
+        }
+      ],
+      "Ambivalent": [
+        {
+          "token": "we'll_see",
+          "z": 2.798832064746252,
+          "log_odds": 1.3495672560125636,
+          "pos_docs": 30,
+          "neg_docs": 5,
+          "pos_rate": 0.014705882352941176,
+          "neg_rate": 0.0035511363636363635
+        },
+        {
+          "token": "countries",
+          "z": 2.7481214902243116,
+          "log_odds": 1.1389545194111577,
+          "pos_docs": 34,
+          "neg_docs": 7,
+          "pos_rate": 0.016666666666666666,
+          "neg_rate": 0.004971590909090909
+        },
+        {
+          "token": "to_it",
+          "z": 2.6019654103091874,
+          "log_odds": 1.593637981332126,
+          "pos_docs": 23,
+          "neg_docs": 3,
+          "pos_rate": 0.011274509803921568,
+          "neg_rate": 0.002130681818181818
+        },
+        {
+          "token": "believe",
+          "z": 2.5881900330172023,
+          "log_odds": 1.0784636615644017,
+          "pos_docs": 32,
+          "neg_docs": 7,
+          "pos_rate": 0.01568627450980392,
+          "neg_rate": 0.004971590909090909
+        },
+        {
+          "token": "we're",
+          "z": 2.463293780916756,
+          "log_odds": 0.3973064083588076,
+          "pos_docs": 127,
+          "neg_docs": 55,
+          "pos_rate": 0.062254901960784315,
+          "neg_rate": 0.0390625
+        },
+        {
+          "token": "like_to",
+          "z": 2.440176890779801,
+          "log_odds": 1.5030181518102408,
+          "pos_docs": 21,
+          "neg_docs": 3,
+          "pos_rate": 0.010294117647058823,
+          "neg_rate": 0.002130681818181818
+        },
+        {
+          "token": "of_all",
+          "z": 2.440176890779801,
+          "log_odds": 1.5030181518102408,
+          "pos_docs": 21,
+          "neg_docs": 3,
+          "pos_rate": 0.010294117647058823,
+          "neg_rate": 0.002130681818181818
+        },
+        {
+          "token": "being",
+          "z": 2.3722494728242736,
+          "log_odds": 0.8882358372044488,
+          "pos_docs": 34,
+          "neg_docs": 9,
+          "pos_rate": 0.016666666666666666,
+          "neg_rate": 0.006392045454545455
+        },
+        {
+          "token": "already",
+          "z": 2.328714504935368,
+          "log_odds": 2.384530892808982,
+          "pos_docs": 17,
+          "neg_docs": 1,
+          "pos_rate": 0.008333333333333333,
+          "neg_rate": 0.0007102272727272727
+        },
+        {
+          "token": "than",
+          "z": 2.2269574875704437,
+          "log_odds": 0.7081267689675554,
+          "pos_docs": 41,
+          "neg_docs": 13,
+          "pos_rate": 0.020098039215686276,
+          "neg_rate": 0.009232954545454546
+        }
+      ],
+      "Clear Non-Reply": [
+        {
+          "token": "know",
+          "z": 7.633716576205262,
+          "log_odds": 1.4752817100705995,
+          "pos_docs": 39,
+          "neg_docs": 85,
+          "pos_rate": 0.10955056179775281,
+          "neg_rate": 0.027490297542043983
+        },
+        {
+          "token": "question",
+          "z": 7.373249050199708,
+          "log_odds": 1.1451826647000711,
+          "pos_docs": 55,
+          "neg_docs": 167,
+          "pos_rate": 0.1544943820224719,
+          "neg_rate": 0.054010349288486414
+        },
+        {
+          "token": "don't",
+          "z": 7.332867463970797,
+          "log_odds": 1.5317348654527674,
+          "pos_docs": 34,
+          "neg_docs": 70,
+          "pos_rate": 0.09550561797752809,
+          "neg_rate": 0.022639068564036222
+        },
+        {
+          "token": "i_don't",
+          "z": 7.104434964587265,
+          "log_odds": 1.9539798501222245,
+          "pos_docs": 23,
+          "neg_docs": 31,
+          "pos_rate": 0.06460674157303371,
+          "neg_rate": 0.010025873221216041
+        },
+        {
+          "token": "i'm_not",
+          "z": 6.61036728015285,
+          "log_odds": 2.146418458712394,
+          "pos_docs": 18,
+          "neg_docs": 20,
+          "pos_rate": 0.05056179775280899,
+          "neg_rate": 0.00646830530401035
+        },
+        {
+          "token": "don't_know",
+          "z": 6.581309177755197,
+          "log_odds": 2.8792818874496637,
+          "pos_docs": 15,
+          "neg_docs": 8,
+          "pos_rate": 0.042134831460674156,
+          "neg_rate": 0.00258732212160414
+        },
+        {
+          "token": "what",
+          "z": 6.4513836717082675,
+          "log_odds": 0.9196027105416524,
+          "pos_docs": 62,
+          "neg_docs": 236,
+          "pos_rate": 0.17415730337078653,
+          "neg_rate": 0.07632600258732213
+        },
+        {
+          "token": "you",
+          "z": 6.094023950430107,
+          "log_odds": 0.6144300342454754,
+          "pos_docs": 117,
+          "neg_docs": 606,
+          "pos_rate": 0.32865168539325845,
+          "neg_rate": 0.19598965071151359
+        },
+        {
+          "token": "questions",
+          "z": 5.668703429154935,
+          "log_odds": 1.9152041174034862,
+          "pos_docs": 15,
+          "neg_docs": 21,
+          "pos_rate": 0.042134831460674156,
+          "neg_rate": 0.006791720569210867
+        },
+        {
+          "token": "hear",
+          "z": 5.60416164354104,
+          "log_odds": 2.3379558425554317,
+          "pos_docs": 12,
+          "neg_docs": 11,
+          "pos_rate": 0.033707865168539325,
+          "neg_rate": 0.0035575679172056922
+        }
+      ]
+    },
+    "question_3class_top10": {
+      "Clear Reply": [
+        {
+          "token": "address",
+          "z": 3.4649462046298667,
+          "log_odds": 1.3959293575258584,
+          "pos_docs": 16,
+          "neg_docs": 10,
+          "pos_rate": 0.015209125475285171,
+          "neg_rate": 0.004173622704507512
+        },
+        {
+          "token": "follow_up",
+          "z": 3.1150868931625375,
+          "log_odds": 1.8414746814395437,
+          "pos_docs": 10,
+          "neg_docs": 4,
+          "pos_rate": 0.009505703422053232,
+          "neg_rate": 0.001669449081803005
+        },
+        {
+          "token": "testing",
+          "z": 3.0379230581166734,
+          "log_odds": 2.023469062675219,
+          "pos_docs": 9,
+          "neg_docs": 3,
+          "pos_rate": 0.008555133079847909,
+          "neg_rate": 0.0012520868113522537
+        },
+        {
+          "token": "follow",
+          "z": 2.898664581956308,
+          "log_odds": 1.167259166487347,
+          "pos_docs": 14,
+          "neg_docs": 11,
+          "pos_rate": 0.013307984790874524,
+          "neg_rate": 0.004590984974958264
+        },
+        {
+          "token": "confirmation",
+          "z": 2.8913615577159484,
+          "log_odds": 1.7362343942049687,
+          "pos_docs": 9,
+          "neg_docs": 4,
+          "pos_rate": 0.008555133079847909,
+          "neg_rate": 0.001669449081803005
+        },
+        {
+          "token": "ask",
+          "z": 2.886010324503354,
+          "log_odds": 0.8799892539917131,
+          "pos_docs": 21,
+          "neg_docs": 22,
+          "pos_rate": 0.019961977186311788,
+          "neg_rate": 0.009181969949916527
+        },
+        {
+          "token": "the_question",
+          "z": 2.747640710708163,
+          "log_odds": 1.0803281676112677,
+          "pos_docs": 14,
+          "neg_docs": 12,
+          "pos_rate": 0.013307984790874524,
+          "neg_rate": 0.005008347245409015
+        },
+        {
+          "token": "you",
+          "z": 2.7419494164037217,
+          "log_odds": 0.1490160693562732,
+          "pos_docs": 493,
+          "neg_docs": 1076,
+          "pos_rate": 0.4686311787072243,
+          "neg_rate": 0.44908180300500833
+        },
+        {
+          "token": "satisfied",
+          "z": 2.71496604589383,
+          "log_odds": 1.5133772527252098,
+          "pos_docs": 9,
+          "neg_docs": 5,
+          "pos_rate": 0.008555133079847909,
+          "neg_rate": 0.002086811352253756
+        },
+        {
+          "token": "you_ask",
+          "z": 2.688359709605489,
+          "log_odds": 2.8684738676513604,
+          "pos_docs": 7,
+          "neg_docs": 1,
+          "pos_rate": 0.006653992395437262,
+          "neg_rate": 0.00041736227045075126
+        }
+      ],
+      "Ambivalent": [
+        {
+          "token": "and",
+          "z": 2.635359554577343,
+          "log_odds": 0.21110269841098006,
+          "pos_docs": 477,
+          "neg_docs": 231,
+          "pos_rate": 0.2338235294117647,
+          "neg_rate": 0.1640625
+        },
+        {
+          "token": "sanctions",
+          "z": 2.5059551634500634,
+          "log_odds": 0.7569460902012954,
+          "pos_docs": 50,
+          "neg_docs": 14,
+          "pos_rate": 0.024509803921568627,
+          "neg_rate": 0.009943181818181818
+        },
+        {
+          "token": "how_can",
+          "z": 2.3205932939362186,
+          "log_odds": 1.1315648264263638,
+          "pos_docs": 26,
+          "neg_docs": 5,
+          "pos_rate": 0.012745098039215686,
+          "neg_rate": 0.0035511363636363635
+        },
+        {
+          "token": "peace",
+          "z": 2.256782098341452,
+          "log_odds": 1.678000665544852,
+          "pos_docs": 18,
+          "neg_docs": 2,
+          "pos_rate": 0.008823529411764706,
+          "neg_rate": 0.0014204545454545455
+        },
+        {
+          "token": "say_that",
+          "z": 2.256782098341452,
+          "log_odds": 1.678000665544852,
+          "pos_docs": 18,
+          "neg_docs": 2,
+          "pos_rate": 0.008823529411764706,
+          "neg_rate": 0.0014204545454545455
+        },
+        {
+          "token": "be_a",
+          "z": 2.231642392237783,
+          "log_odds": 1.3791718425509663,
+          "pos_docs": 20,
+          "neg_docs": 3,
+          "pos_rate": 0.00980392156862745,
+          "neg_rate": 0.002130681818181818
+        },
+        {
+          "token": "towards",
+          "z": 2.1413875635523385,
+          "log_odds": 1.328044215383363,
+          "pos_docs": 19,
+          "neg_docs": 3,
+          "pos_rate": 0.009313725490196078,
+          "neg_rate": 0.002130681818181818
+        },
+        {
+          "token": "trump's",
+          "z": 2.0946354289389637,
+          "log_odds": 1.1410493678034843,
+          "pos_docs": 21,
+          "neg_docs": 4,
+          "pos_rate": 0.010294117647058823,
+          "neg_rate": 0.002840909090909091
+        },
+        {
+          "token": "want_to",
+          "z": 2.0479948571216013,
+          "log_odds": 1.0092462176014703,
+          "pos_docs": 23,
+          "neg_docs": 5,
+          "pos_rate": 0.011274509803921568,
+          "neg_rate": 0.0035511363636363635
+        },
+        {
+          "token": "how_do",
+          "z": 2.037911155095577,
+          "log_odds": 0.5173985530599934,
+          "pos_docs": 59,
+          "neg_docs": 21,
+          "pos_rate": 0.02892156862745098,
+          "neg_rate": 0.014914772727272728
+        }
+      ],
+      "Clear Non-Reply": [
+        {
+          "token": "will_the",
+          "z": 4.4575670197871196,
+          "log_odds": 1.6579937945505714,
+          "pos_docs": 11,
+          "neg_docs": 21,
+          "pos_rate": 0.03089887640449438,
+          "neg_rate": 0.006791720569210867
+        },
+        {
+          "token": "general",
+          "z": 4.1634875819612525,
+          "log_odds": 1.6114287202224826,
+          "pos_docs": 10,
+          "neg_docs": 20,
+          "pos_rate": 0.028089887640449437,
+          "neg_rate": 0.00646830530401035
+        },
+        {
+          "token": "attorney_general",
+          "z": 3.8656239684849574,
+          "log_odds": 2.1494649137579183,
+          "pos_docs": 6,
+          "neg_docs": 7,
+          "pos_rate": 0.016853932584269662,
+          "neg_rate": 0.002263906856403622
+        },
+        {
+          "token": "thinking_about",
+          "z": 3.6438817244027457,
+          "log_odds": 2.303354419041863,
+          "pos_docs": 5,
+          "neg_docs": 5,
+          "pos_rate": 0.014044943820224719,
+          "neg_rate": 0.0016170763260025874
+        },
+        {
+          "token": "attorney",
+          "z": 3.6040751288562847,
+          "log_odds": 1.8984084111620065,
+          "pos_docs": 6,
+          "neg_docs": 9,
+          "pos_rate": 0.016853932584269662,
+          "neg_rate": 0.0029107373868046574
+        },
+        {
+          "token": "thinking",
+          "z": 3.59689797401047,
+          "log_odds": 1.6851663933427314,
+          "pos_docs": 7,
+          "neg_docs": 13,
+          "pos_rate": 0.019662921348314606,
+          "neg_rate": 0.004204398447606727
+        },
+        {
+          "token": "request",
+          "z": 3.5530972272858428,
+          "log_odds": 1.1792775817513395,
+          "pos_docs": 12,
+          "neg_docs": 37,
+          "pos_rate": 0.033707865168539325,
+          "neg_rate": 0.011966364812419146
+        },
+        {
+          "token": "cases",
+          "z": 3.5049917611637365,
+          "log_odds": 2.121218128313581,
+          "pos_docs": 5,
+          "neg_docs": 6,
+          "pos_rate": 0.014044943820224719,
+          "neg_rate": 0.0019404915912031048
+        },
+        {
+          "token": "you_support",
+          "z": 3.474558553330003,
+          "log_odds": 1.7931614933982098,
+          "pos_docs": 6,
+          "neg_docs": 10,
+          "pos_rate": 0.016853932584269662,
+          "neg_rate": 0.003234152652005175
+        },
+        {
+          "token": "request_for",
+          "z": 3.4649053791959634,
+          "log_odds": 1.2753686983089505,
+          "pos_docs": 10,
+          "neg_docs": 28,
+          "pos_rate": 0.028089887640449437,
+          "neg_rate": 0.009055627425614488
+        }
+      ]
+    },
+    "answer_9class_top8": {
+      "Explicit": [
+        {
+          "token": "yes",
+          "z": 8.838842155625859,
+          "log_odds": 0.6216430570262235,
+          "pos_docs": 353,
+          "neg_docs": 473,
+          "pos_rate": 0.3355513307984791,
+          "neg_rate": 0.19741235392320533
+        },
+        {
+          "token": "no_i",
+          "z": 6.071249362212746,
+          "log_odds": 1.0680694671657651,
+          "pos_docs": 70,
+          "neg_docs": 60,
+          "pos_rate": 0.06653992395437262,
+          "neg_rate": 0.025041736227045076
+        },
+        {
+          "token": "yes_i",
+          "z": 5.542648742288182,
+          "log_odds": 1.0857461164601396,
+          "pos_docs": 57,
+          "neg_docs": 48,
+          "pos_rate": 0.05418250950570342,
+          "neg_rate": 0.02003338898163606
+        },
+        {
+          "token": "think_so",
+          "z": 4.413018348120441,
+          "log_odds": 2.0663755798047827,
+          "pos_docs": 19,
+          "neg_docs": 6,
+          "pos_rate": 0.01806083650190114,
+          "neg_rate": 0.0025041736227045075
+        },
+        {
+          "token": "no",
+          "z": 4.362554695614726,
+          "log_odds": 0.2762936722227112,
+          "pos_docs": 381,
+          "neg_docs": 721,
+          "pos_rate": 0.36216730038022815,
+          "neg_rate": 0.30091819699499167
+        },
+        {
+          "token": "no_not",
+          "z": 4.229462352183408,
+          "log_odds": 2.6481413764884785,
+          "pos_docs": 17,
+          "neg_docs": 3,
+          "pos_rate": 0.016159695817490494,
+          "neg_rate": 0.0012520868113522537
+        },
+        {
+          "token": "no_we",
+          "z": 4.0191644060062535,
+          "log_odds": 1.242330262788311,
+          "pos_docs": 25,
+          "neg_docs": 18,
+          "pos_rate": 0.02376425855513308,
+          "neg_rate": 0.007512520868113523
+        },
+        {
+          "token": "him_to",
+          "z": 3.96185799619344,
+          "log_odds": 0.7937551536204612,
+          "pos_docs": 47,
+          "neg_docs": 53,
+          "pos_rate": 0.04467680608365019,
+          "neg_rate": 0.022120200333889815
+        }
+      ],
+      "Dodging": [
+        {
+          "token": "suspect_that",
+          "z": 4.641522116654017,
+          "log_odds": 1.8947738847712294,
+          "pos_docs": 15,
+          "neg_docs": 10,
+          "pos_rate": 0.021246458923512748,
+          "neg_rate": 0.0036469730123997084
+        },
+        {
+          "token": "democratic_party",
+          "z": 4.151481487100944,
+          "log_odds": 1.894763797425556,
+          "pos_docs": 12,
+          "neg_docs": 8,
+          "pos_rate": 0.0169971671388102,
+          "neg_rate": 0.0029175784099197666
+        },
+        {
+          "token": "required_to",
+          "z": 4.151481487100944,
+          "log_odds": 1.894763797425556,
+          "pos_docs": 12,
+          "neg_docs": 8,
+          "pos_rate": 0.0169971671388102,
+          "neg_rate": 0.0029175784099197666
+        },
+        {
+          "token": "shall",
+          "z": 4.129008236223266,
+          "log_odds": 2.0954058419142942,
+          "pos_docs": 11,
+          "neg_docs": 6,
+          "pos_rate": 0.015580736543909348,
+          "neg_rate": 0.002188183807439825
+        },
+        {
+          "token": "sense_of",
+          "z": 4.1244856226279945,
+          "log_odds": 1.033952583585826,
+          "pos_docs": 26,
+          "neg_docs": 41,
+          "pos_rate": 0.036827195467422094,
+          "neg_rate": 0.014952589350838803
+        },
+        {
+          "token": "obtain",
+          "z": 4.059412489188781,
+          "log_odds": 1.563450017085568,
+          "pos_docs": 14,
+          "neg_docs": 13,
+          "pos_rate": 0.019830028328611898,
+          "neg_rate": 0.004741064916119621
+        },
+        {
+          "token": "investigations",
+          "z": 4.030089139351327,
+          "log_odds": 1.7769944327215583,
+          "pos_docs": 12,
+          "neg_docs": 9,
+          "pos_rate": 0.0169971671388102,
+          "neg_rate": 0.0032822757111597373
+        },
+        {
+          "token": "were_born",
+          "z": 4.015356046470743,
+          "log_odds": 1.9412748219413185,
+          "pos_docs": 11,
+          "neg_docs": 7,
+          "pos_rate": 0.015580736543909348,
+          "neg_rate": 0.002552881108679796
+        }
+      ],
+      "Implicit": [
+        {
+          "token": "if_we're",
+          "z": 4.655287391362381,
+          "log_odds": 1.2845590025969944,
+          "pos_docs": 24,
+          "neg_docs": 29,
+          "pos_rate": 0.04918032786885246,
+          "neg_rate": 0.009797297297297298
+        },
+        {
+          "token": "does_it",
+          "z": 4.098275343236472,
+          "log_odds": 2.0798093887664173,
+          "pos_docs": 11,
+          "neg_docs": 6,
+          "pos_rate": 0.022540983606557378,
+          "neg_rate": 0.002027027027027027
+        },
+        {
+          "token": "economy_we",
+          "z": 3.809447556729172,
+          "log_odds": 2.9775725941701072,
+          "pos_docs": 9,
+          "neg_docs": 2,
+          "pos_rate": 0.018442622950819672,
+          "neg_rate": 0.0006756756756756757
+        },
+        {
+          "token": "percent_of",
+          "z": 3.809323748249637,
+          "log_odds": 0.7215534548685376,
+          "pos_docs": 41,
+          "neg_docs": 87,
+          "pos_rate": 0.08401639344262295,
+          "neg_rate": 0.029391891891891894
+        },
+        {
+          "token": "90",
+          "z": 3.7804234161263714,
+          "log_odds": 1.4047674491504978,
+          "pos_docs": 14,
+          "neg_docs": 15,
+          "pos_rate": 0.028688524590163935,
+          "neg_rate": 0.005067567567567568
+        },
+        {
+          "token": "precisely_because",
+          "z": 3.634114527701419,
+          "log_odds": 1.3996499334713128,
+          "pos_docs": 13,
+          "neg_docs": 14,
+          "pos_rate": 0.02663934426229508,
+          "neg_rate": 0.00472972972972973
+        },
+        {
+          "token": "threaten",
+          "z": 3.591263382336323,
+          "log_odds": 1.5690440870658797,
+          "pos_docs": 11,
+          "neg_docs": 10,
+          "pos_rate": 0.022540983606557378,
+          "neg_rate": 0.0033783783783783786
+        },
+        {
+          "token": "base",
+          "z": 3.4727665559685623,
+          "log_odds": 1.1861036179489268,
+          "pos_docs": 15,
+          "neg_docs": 20,
+          "pos_rate": 0.030737704918032786,
+          "neg_rate": 0.006756756756756757
+        }
+      ],
+      "General": [
+        {
+          "token": "gotten",
+          "z": 4.654959950631917,
+          "log_odds": 1.0055013433238873,
+          "pos_docs": 30,
+          "neg_docs": 75,
+          "pos_rate": 0.07772020725388601,
+          "neg_rate": 0.02449379490529066
+        },
+        {
+          "token": "overall",
+          "z": 4.353544945076538,
+          "log_odds": 1.0869594349251717,
+          "pos_docs": 23,
+          "neg_docs": 53,
+          "pos_rate": 0.05958549222797927,
+          "neg_rate": 0.017308948399738733
+        },
+        {
+          "token": "an_overall",
+          "z": 4.311957177392557,
+          "log_odds": 2.1728915554313044,
+          "pos_docs": 9,
+          "neg_docs": 7,
+          "pos_rate": 0.023316062176165803,
+          "neg_rate": 0.0022860875244937948
+        },
+        {
+          "token": "obligations",
+          "z": 4.185065581650474,
+          "log_odds": 1.490887520699511,
+          "pos_docs": 13,
+          "neg_docs": 20,
+          "pos_rate": 0.03367875647668394,
+          "neg_rate": 0.006531678641410843
+        },
+        {
+          "token": "confident_about",
+          "z": 4.180099439877735,
+          "log_odds": 1.8263100227476787,
+          "pos_docs": 10,
+          "neg_docs": 11,
+          "pos_rate": 0.025906735751295335,
+          "neg_rate": 0.0035924232527759633
+        },
+        {
+          "token": "world_the",
+          "z": 3.9498549871728406,
+          "log_odds": 1.5469618457117367,
+          "pos_docs": 11,
+          "neg_docs": 16,
+          "pos_rate": 0.02849740932642487,
+          "neg_rate": 0.005225342913128674
+        },
+        {
+          "token": "his_people",
+          "z": 3.9450458951965364,
+          "log_odds": 1.6592740670392043,
+          "pos_docs": 10,
+          "neg_docs": 13,
+          "pos_rate": 0.025906735751295335,
+          "neg_rate": 0.004245591116917048
+        },
+        {
+          "token": "economy_so",
+          "z": 3.856556626173229,
+          "log_odds": 2.25802927013585,
+          "pos_docs": 7,
+          "neg_docs": 5,
+          "pos_rate": 0.018134715025906734,
+          "neg_rate": 0.0016329196603527107
+        }
+      ],
+      "Deflection": [
+        {
+          "token": "country_has",
+          "z": 5.5070316522811,
+          "log_odds": 1.8355702800755243,
+          "pos_docs": 18,
+          "neg_docs": 18,
+          "pos_rate": 0.047244094488188976,
+          "neg_rate": 0.0058689272905119005
+        },
+        {
+          "token": "nasty",
+          "z": 4.811193800957562,
+          "log_odds": 2.4416041384140232,
+          "pos_docs": 11,
+          "neg_docs": 6,
+          "pos_rate": 0.028871391076115485,
+          "neg_rate": 0.0019563090968373
+        },
+        {
+          "token": "it's_like",
+          "z": 4.434728615247678,
+          "log_odds": 1.4991195766185879,
+          "pos_docs": 15,
+          "neg_docs": 21,
+          "pos_rate": 0.03937007874015748,
+          "neg_rate": 0.006847081838930551
+        },
+        {
+          "token": "works_out",
+          "z": 4.340282261809469,
+          "log_odds": 2.0586537133891625,
+          "pos_docs": 10,
+          "neg_docs": 8,
+          "pos_rate": 0.026246719160104987,
+          "neg_rate": 0.0026084121291164004
+        },
+        {
+          "token": "it_they",
+          "z": 4.196291430601548,
+          "log_odds": 1.2294968374539756,
+          "pos_docs": 18,
+          "neg_docs": 33,
+          "pos_rate": 0.047244094488188976,
+          "neg_rate": 0.010759700032605152
+        },
+        {
+          "token": "massive",
+          "z": 4.132557862409693,
+          "log_odds": 1.0959912673871965,
+          "pos_docs": 21,
+          "neg_docs": 44,
+          "pos_rate": 0.05511811023622047,
+          "neg_rate": 0.014346266710140202
+        },
+        {
+          "token": "had_that",
+          "z": 4.10461945165115,
+          "log_odds": 1.8355346878540129,
+          "pos_docs": 10,
+          "neg_docs": 10,
+          "pos_rate": 0.026246719160104987,
+          "neg_rate": 0.0032605151613955006
+        },
+        {
+          "token": "taken_advantage",
+          "z": 4.075550515053243,
+          "log_odds": 3.2216067801418777,
+          "pos_docs": 8,
+          "neg_docs": 2,
+          "pos_rate": 0.02099737532808399,
+          "neg_rate": 0.0006521030322791001
+        }
+      ],
+      "Declining to answer": [
+        {
+          "token": "comment_on",
+          "z": 10.905498784522113,
+          "log_odds": 3.2511768876628615,
+          "pos_docs": 18,
+          "neg_docs": 30,
+          "pos_rate": 0.12413793103448276,
+          "neg_rate": 0.009082652134423252
+        },
+        {
+          "token": "to_comment",
+          "z": 10.380214376695424,
+          "log_odds": 3.0986949324019895,
+          "pos_docs": 17,
+          "neg_docs": 33,
+          "pos_rate": 0.11724137931034483,
+          "neg_rate": 0.009990917347865577
+        },
+        {
+          "token": "i'm_not",
+          "z": 9.85752531035262,
+          "log_odds": 1.6062261174296921,
+          "pos_docs": 42,
+          "neg_docs": 363,
+          "pos_rate": 0.2896551724137931,
+          "neg_rate": 0.10990009082652134
+        },
+        {
+          "token": "comment",
+          "z": 9.837806464818007,
+          "log_odds": 2.5794254796063028,
+          "pos_docs": 19,
+          "neg_docs": 62,
+          "pos_rate": 0.1310344827586207,
+          "neg_rate": 0.018770814411141385
+        },
+        {
+          "token": "you",
+          "z": 7.43112719506502,
+          "log_odds": 0.728218720403663,
+          "pos_docs": 109,
+          "neg_docs": 2270,
+          "pos_rate": 0.7517241379310344,
+          "neg_rate": 0.6872540115046927
+        },
+        {
+          "token": "at_different",
+          "z": 7.423172523287562,
+          "log_odds": 4.231585186780665,
+          "pos_docs": 8,
+          "neg_docs": 5,
+          "pos_rate": 0.05517241379310345,
+          "neg_rate": 0.0015137753557372085
+        },
+        {
+          "token": "let_you",
+          "z": 7.291276528091978,
+          "log_odds": 3.2761834051197347,
+          "pos_docs": 8,
+          "neg_docs": 13,
+          "pos_rate": 0.05517241379310345,
+          "neg_rate": 0.003935815924916743
+        },
+        {
+          "token": "not_going",
+          "z": 7.114152909698451,
+          "log_odds": 1.249823338427957,
+          "pos_docs": 35,
+          "neg_docs": 432,
+          "pos_rate": 0.2413793103448276,
+          "neg_rate": 0.1307901907356948
+        }
+      ],
+      "Claims ignorance": [
+        {
+          "token": "don't_know",
+          "z": 14.47254696948368,
+          "log_odds": 2.2324684195314726,
+          "pos_docs": 50,
+          "neg_docs": 263,
+          "pos_rate": 0.42016806722689076,
+          "neg_rate": 0.07900270351456894
+        },
+        {
+          "token": "i_don't",
+          "z": 9.586586401141801,
+          "log_odds": 1.2817520417596837,
+          "pos_docs": 60,
+          "neg_docs": 817,
+          "pos_rate": 0.5042016806722689,
+          "neg_rate": 0.24541904475818563
+        },
+        {
+          "token": "don't",
+          "z": 8.615919954433673,
+          "log_odds": 1.0017285047780664,
+          "pos_docs": 78,
+          "neg_docs": 1406,
+          "pos_rate": 0.6554621848739496,
+          "neg_rate": 0.4223490537699009
+        },
+        {
+          "token": "know",
+          "z": 7.758080384299758,
+          "log_odds": 0.9055933537522831,
+          "pos_docs": 77,
+          "neg_docs": 1528,
+          "pos_rate": 0.6470588235294118,
+          "neg_rate": 0.45899669570441576
+        },
+        {
+          "token": "i_haven't",
+          "z": 7.679745777574789,
+          "log_odds": 1.9974175564445042,
+          "pos_docs": 17,
+          "neg_docs": 113,
+          "pos_rate": 0.14285714285714285,
+          "neg_rate": 0.03394412736557525
+        },
+        {
+          "token": "can't_tell",
+          "z": 6.907631385421665,
+          "log_odds": 2.835047385783337,
+          "pos_docs": 8,
+          "neg_docs": 23,
+          "pos_rate": 0.06722689075630252,
+          "neg_rate": 0.006908981676179033
+        },
+        {
+          "token": "haven't",
+          "z": 6.77728381643293,
+          "log_odds": 1.410490861564929,
+          "pos_docs": 25,
+          "neg_docs": 299,
+          "pos_rate": 0.21008403361344538,
+          "neg_rate": 0.08981676179032742
+        },
+        {
+          "token": "much_about",
+          "z": 6.472771254184847,
+          "log_odds": 3.2848282016990513,
+          "pos_docs": 6,
+          "neg_docs": 11,
+          "pos_rate": 0.05042016806722689,
+          "neg_rate": 0.0033042955842595375
+        }
+      ],
+      "Clarification": [
+        {
+          "token": "question_was",
+          "z": 8.581430477943547,
+          "log_odds": 3.793862150905679,
+          "pos_docs": 7,
+          "neg_docs": 19,
+          "pos_rate": 0.07608695652173914,
+          "neg_rate": 0.00566150178784267
+        },
+        {
+          "token": "other_question",
+          "z": 8.341267088476254,
+          "log_odds": 4.504525731544697,
+          "pos_docs": 6,
+          "neg_docs": 8,
+          "pos_rate": 0.06521739130434782,
+          "neg_rate": 0.0023837902264600714
+        },
+        {
+          "token": "your_other",
+          "z": 8.323810611089774,
+          "log_odds": 4.386756529958333,
+          "pos_docs": 6,
+          "neg_docs": 9,
+          "pos_rate": 0.06521739130434782,
+          "neg_rate": 0.0026817640047675805
+        },
+        {
+          "token": "were_you",
+          "z": 8.323810611089774,
+          "log_odds": 4.386756529958333,
+          "pos_docs": 6,
+          "neg_docs": 9,
+          "pos_rate": 0.06521739130434782,
+          "neg_rate": 0.0026817640047675805
+        },
+        {
+          "token": "i'm_sorry",
+          "z": 7.897530412752137,
+          "log_odds": 3.304413332230558,
+          "pos_docs": 7,
+          "neg_docs": 31,
+          "pos_rate": 0.07608695652173914,
+          "neg_rate": 0.009237187127532777
+        },
+        {
+          "token": "question",
+          "z": 7.889398924081616,
+          "log_odds": 1.4904881234950533,
+          "pos_docs": 29,
+          "neg_docs": 790,
+          "pos_rate": 0.31521739130434784,
+          "neg_rate": 0.23539928486293207
+        },
+        {
+          "token": "was_the",
+          "z": 7.8428711205119495,
+          "log_odds": 2.16991307811327,
+          "pos_docs": 14,
+          "neg_docs": 193,
+          "pos_rate": 0.15217391304347827,
+          "neg_rate": 0.05750893921334922
+        },
+        {
+          "token": "noticed",
+          "z": 7.772958990064325,
+          "log_odds": 3.6396523587385285,
+          "pos_docs": 6,
+          "neg_docs": 19,
+          "pos_rate": 0.06521739130434782,
+          "neg_rate": 0.00566150178784267
+        }
+      ],
+      "Partial/half-answer": [
+        {
+          "token": "we_deal",
+          "z": 5.072195147803122,
+          "log_odds": 2.3607285153783497,
+          "pos_docs": 6,
+          "neg_docs": 20,
+          "pos_rate": 0.0759493670886076,
+          "neg_rate": 0.005936479667557139
+        },
+        {
+          "token": "where_that",
+          "z": 4.794540830545129,
+          "log_odds": 3.0049343079177273,
+          "pos_docs": 4,
+          "neg_docs": 7,
+          "pos_rate": 0.05063291139240506,
+          "neg_rate": 0.0020777678836449986
+        },
+        {
+          "token": "laura",
+          "z": 4.4360245819103366,
+          "log_odds": 1.989251021304737,
+          "pos_docs": 6,
+          "neg_docs": 29,
+          "pos_rate": 0.0759493670886076,
+          "neg_rate": 0.008607895517957851
+        },
+        {
+          "token": "possibility_of",
+          "z": 4.414482624554566,
+          "log_odds": 1.6740795793637346,
+          "pos_docs": 8,
+          "neg_docs": 53,
+          "pos_rate": 0.10126582278481013,
+          "neg_rate": 0.015731671119026416
+        },
+        {
+          "token": "trade_that",
+          "z": 4.372942078383627,
+          "log_odds": 2.553016549011625,
+          "pos_docs": 4,
+          "neg_docs": 11,
+          "pos_rate": 0.05063291139240506,
+          "neg_rate": 0.003265063817156426
+        },
+        {
+          "token": "to_trade",
+          "z": 4.3112921669905635,
+          "log_odds": 1.922578343049901,
+          "pos_docs": 6,
+          "neg_docs": 31,
+          "pos_rate": 0.0759493670886076,
+          "neg_rate": 0.009201543484713566
+        },
+        {
+          "token": "believe_is",
+          "z": 4.280268951997153,
+          "log_odds": 2.129643680898271,
+          "pos_docs": 5,
+          "neg_docs": 21,
+          "pos_rate": 0.06329113924050633,
+          "neg_rate": 0.006233303650934996
+        },
+        {
+          "token": "some_real",
+          "z": 4.18171742945536,
+          "log_odds": 3.0536929988291597,
+          "pos_docs": 3,
+          "neg_docs": 5,
+          "pos_rate": 0.0379746835443038,
+          "neg_rate": 0.0014841199168892847
+        }
+      ]
+    },
+    "dev_replication_rate_top45": 48.9
+  },
+  "H7_pronoun_blame_shift": {
+    "i_rate": {
+      "kruskal_H": 53.59,
+      "p_value": 2.305924083864968e-12,
+      "means": {
+        "Clear Reply": 0.0393,
+        "Ambivalent": 0.0369,
+        "Clear Non-Reply": 0.0673
+      },
+      "medians": {
+        "Clear Reply": 0.028,
+        "Ambivalent": 0.028,
+        "Clear Non-Reply": 0.0476
+      }
+    },
+    "we_rate": {
+      "kruskal_H": 77.73,
+      "p_value": 1.3191083460351788e-17,
+      "means": {
+        "Clear Reply": 0.0289,
+        "Ambivalent": 0.0285,
+        "Clear Non-Reply": 0.0195
+      },
+      "medians": {
+        "Clear Reply": 0.025,
+        "Ambivalent": 0.0271,
+        "Clear Non-Reply": 0.0049
+      }
+    },
+    "they_rate": {
+      "kruskal_H": 102.6,
+      "p_value": 5.257212056111579e-23,
+      "means": {
+        "Clear Reply": 0.0141,
+        "Ambivalent": 0.0136,
+        "Clear Non-Reply": 0.009
+      },
+      "medians": {
+        "Clear Reply": 0.0091,
+        "Ambivalent": 0.0093,
+        "Clear Non-Reply": 0.0
+      }
+    },
+    "you_rate": {
+      "kruskal_H": 26.33,
+      "p_value": 1.9144888710818653e-06,
+      "means": {
+        "Clear Reply": 0.0137,
+        "Ambivalent": 0.0162,
+        "Clear Non-Reply": 0.0369
+      },
+      "medians": {
+        "Clear Reply": 0.0076,
+        "Ambivalent": 0.0078,
+        "Clear Non-Reply": 0.0134
+      }
+    },
+    "i_vs_we": {
+      "kruskal_H": 57.24,
+      "p_value": 3.727548206791361e-13,
+      "means": {
+        "Clear Reply": 1.9174,
+        "Ambivalent": 1.7505,
+        "Clear Non-Reply": 2.2424
+      },
+      "medians": {
+        "Clear Reply": 1.0,
+        "Ambivalent": 1.0,
+        "Clear Non-Reply": 1.5941
+      }
+    }
+  },
+  "H8_ejection_seat": {
+    "train_eject_last15_nonreply": {
+      "n_match": 604,
+      "pct_match": 17.52,
+      "base_rate": 10.32,
+      "cond_rate": 8.77,
+      "non_rate": 10.65,
+      "lift": 0.85,
+      "odds_ratio": 0.81,
+      "p_value": 0.1919525937204047
+    },
+    "dev_eject_last15_nonreply": {
+      "n_match": 44,
+      "pct_match": 14.29,
+      "base_rate": 7.47,
+      "cond_rate": 2.27,
+      "non_rate": 8.33,
+      "lift": 0.3,
+      "odds_ratio": 0.26,
+      "p_value": 0.22028335925849696
+    },
+    "train_dist_eject_last15": {
+      "Clear Reply": 31.1,
+      "Ambivalent": 60.1,
+      "Clear Non-Reply": 8.8
+    },
+    "eval_pct_eject_last15": 7.59
+  },
+  "H9_promise_delivery_and_hedges": {
+    "hedge_rate_train": {
+      "kruskal_H": 19.44,
+      "p_value": 6.009377743705091e-05,
+      "means": {
+        "Clear Reply": 1.7725,
+        "Ambivalent": 1.7164,
+        "Clear Non-Reply": 1.8171
+      },
+      "medians": {
+        "Clear Reply": 1.3015,
+        "Ambivalent": 1.3363,
+        "Clear Non-Reply": 0.7585
+      }
+    },
+    "hedge_rate_dev": {
+      "kruskal_H": 7.52,
+      "p_value": 0.0233015567101787,
+      "means": {
+        "Clear Reply": 1.4332,
+        "Ambivalent": 1.6987,
+        "Clear Non-Reply": 0.9283
+      },
+      "medians": {
+        "Clear Reply": 1.203,
+        "Ambivalent": 1.4337,
+        "Clear Non-Reply": 1.2048
+      }
+    },
+    "mismatch_when_ambiv": {
+      "n_match": 48,
+      "pct_match": 1.39,
+      "base_rate": 59.16,
+      "cond_rate": 62.5,
+      "non_rate": 59.12,
+      "lift": 1.06,
+      "odds_ratio": 1.15,
+      "p_value": 0.7447559730199524
+    },
+    "mismatch_howmany_ambiv": {
+      "n_match": 18,
+      "pct_match": 0.52,
+      "base_rate": 59.16,
+      "cond_rate": 55.56,
+      "non_rate": 59.18,
+      "lift": 0.94,
+      "odds_ratio": 0.86,
+      "p_value": 0.9426413286276614
+    },
+    "match_yesno_polarity_clear": {
+      "n_match": 1060,
+      "pct_match": 30.74,
+      "base_rate": 30.51,
+      "cond_rate": 33.4,
+      "non_rate": 29.23,
+      "lift": 1.09,
+      "odds_ratio": 1.21,
+      "p_value": 0.015873817152462173
+    }
+  },
+  "H10_gzip_bs_detector": {
+    "gz_ratio_a_train": {
+      "kruskal_H": 202.72,
+      "p_value": 9.541911807293907e-45,
+      "means": {
+        "Clear Reply": 0.9149,
+        "Ambivalent": 0.7172,
+        "Clear Non-Reply": 1.0105
+      },
+      "medians": {
+        "Clear Reply": 0.5247,
+        "Ambivalent": 0.5096,
+        "Clear Non-Reply": 0.7678
+      }
+    },
+    "ncd_qa_train": {
+      "kruskal_H": 210.97,
+      "p_value": 1.5436008160801227e-46,
+      "means": {
+        "Clear Reply": 0.8709,
+        "Ambivalent": 0.8891,
+        "Clear Non-Reply": 0.7835
+      },
+      "medians": {
+        "Clear Reply": 0.9227,
+        "Ambivalent": 0.9344,
+        "Clear Non-Reply": 0.784
+      }
+    },
+    "min_sent_ncd_train": {
+      "kruskal_H": 23.89,
+      "p_value": 6.4817955065612075e-06,
+      "means": {
+        "Clear Reply": 0.5954,
+        "Ambivalent": 0.6072,
+        "Clear Non-Reply": 0.613
+      },
+      "medians": {
+        "Clear Reply": 0.5865,
+        "Ambivalent": 0.5965,
+        "Clear Non-Reply": 0.6135
+      }
+    },
+    "min_sent_ncd_dev": {
+      "kruskal_H": 10.4,
+      "p_value": 0.005511835049116114,
+      "means": {
+        "Clear Reply": 0.6092,
+        "Ambivalent": 0.5917,
+        "Clear Non-Reply": 0.6369
+      },
+      "medians": {
+        "Clear Reply": 0.5938,
+        "Ambivalent": 0.5825,
+        "Clear Non-Reply": 0.6364
+      }
+    }
+  },
+  "H11_primacy_vs_recency": {
+    "multi_rows": 2156,
+    "orig_tie_broken_first_clear_reply": {
+      "n_match": 896,
+      "pct_match": 41.56,
+      "base_rate": 28.01,
+      "cond_rate": 33.48,
+      "non_rate": 24.13,
+      "lift": 1.2,
+      "odds_ratio": 1.58,
+      "p_value": 2.377041628787746e-06
+    },
+    "orig_tie_broken_last_clear_reply": {
+      "n_match": 896,
+      "pct_match": 41.56,
+      "base_rate": 28.01,
+      "cond_rate": 25.67,
+      "non_rate": 29.68,
+      "lift": 0.92,
+      "odds_ratio": 0.82,
+      "p_value": 0.04591496644220512
+    },
+    "reverse_csv_tie_first_vs_last": {
+      "first_rate": 30.58,
+      "last_rate": 28.46,
+      "diff_pp": 2.12
+    },
+    "literal_unique_subset": {
+      "train": {
+        "n_turns": 327,
+        "n_urls": 173,
+        "first_rate": 30.28,
+        "last_rate": 26.91,
+        "diff_pp": 3.36,
+        "ci95_pp": [
+          -2.64,
+          9.62
+        ]
+      },
+      "dev": {
+        "n_turns": 25,
+        "n_urls": 20,
+        "first_rate": 16.0,
+        "last_rate": 8.0,
+        "diff_pp": 8.0,
+        "ci95_pp": [
+          -9.68,
+          30.43
+        ]
+      }
+    }
+  },
+  "H12_sibling_hunger_games": {
+    "train_strict_mixed_cw_winner_clear": {
+      "n_match": 507,
+      "pct_match": 48.33,
+      "base_rate": 39.56,
+      "cond_rate": 46.94,
+      "non_rate": 32.66,
+      "lift": 1.19,
+      "odds_ratio": 1.82,
+      "p_value": 3.079836586260935e-06
+    },
+    "dev_strict_mixed_cw_winner_clear": {
+      "n_match": 44,
+      "pct_match": 48.35,
+      "base_rate": 39.56,
+      "cond_rate": 52.27,
+      "non_rate": 27.66,
+      "lift": 1.32,
+      "odds_ratio": 2.86,
+      "p_value": 0.028884740672386448
+    },
+    "train_strict_mixed_sent_winner_clear": {
+      "n_match": 506,
+      "pct_match": 48.24,
+      "base_rate": 39.56,
+      "cond_rate": 46.84,
+      "non_rate": 32.78,
+      "lift": 1.18,
+      "odds_ratio": 1.81,
+      "p_value": 4.44615071017715e-06
+    },
+    "train_equal_turn_non_tie": {
+      "n_turns": 357,
+      "winner_clear_rate": 51.54,
+      "loser_clear_rate": 32.26
+    },
+    "dev_equal_turn_non_tie": {
+      "n_turns": 32,
+      "winner_clear_rate": 60.42,
+      "loser_clear_rate": 28.12
+    }
+  },
+  "H13_forensic_xray_diagnostic_only": {
+    "president_counts": {
+      "Donald J. Trump": 1325,
+      "Barack Obama": 1010,
+      "George W. Bush": 714,
+      "Joseph R. Biden": 399
+    },
+    "president_clarity_pct": {
+      "Barack Obama": {
+        "Ambivalent": 68.12,
+        "Clear Non-Reply": 9.5,
+        "Clear Reply": 22.38
+      },
+      "Donald J. Trump": {
+        "Ambivalent": 55.620000000000005,
+        "Clear Non-Reply": 11.77,
+        "Clear Reply": 32.6
+      },
+      "George W. Bush": {
+        "Ambivalent": 56.99999999999999,
+        "Clear Non-Reply": 8.68,
+        "Clear Reply": 34.31
+      },
+      "Joseph R. Biden": {
+        "Ambivalent": 52.129999999999995,
+        "Clear Non-Reply": 10.530000000000001,
+        "Clear Reply": 37.34
+      }
+    },
+    "president_chi2_p": 7.442511089073211e-11,
+    "annotator_counts": {
+      "86": 1290,
+      "85": 1102,
+      "89": 1056
+    },
+    "annotator_clarity_pct": {
+      "85": {
+        "Ambivalent": 63.43,
+        "Clear Non-Reply": 12.34,
+        "Clear Reply": 24.23
+      },
+      "86": {
+        "Ambivalent": 53.49,
+        "Clear Non-Reply": 9.84,
+        "Clear Reply": 36.67
+      },
+      "89": {
+        "Ambivalent": 61.650000000000006,
+        "Clear Non-Reply": 8.81,
+        "Clear Reply": 29.549999999999997
+      }
+    },
+    "annotator_chi2_p": 5.571733043235965e-10,
+    "style_only_president_5fold_acc": 0.5626,
+    "president_majority_baseline_acc": 0.3843
+  },
+  "H14_reporter_rambling_filibuster": {
+    "filibuster_ratio_train": {
+      "kruskal_H": 148.54,
+      "p_value": 5.552020514193075e-33,
+      "means": {
+        "Clear Reply": 7.0781,
+        "Ambivalent": 6.997,
+        "Clear Non-Reply": 3.9247
+      },
+      "medians": {
+        "Clear Reply": 4.2495,
+        "Ambivalent": 4.5639,
+        "Clear Non-Reply": 1.56
+      }
+    },
+    "iq_qmarks_train": {
+      "kruskal_H": 50.77,
+      "p_value": 9.438734784413465e-12,
+      "means": {
+        "Clear Reply": 1.8935,
+        "Ambivalent": 2.1422,
+        "Clear Non-Reply": 1.8624
+      },
+      "medians": {
+        "Clear Reply": 2.0,
+        "Ambivalent": 2.0,
+        "Clear Non-Reply": 1.0
+      }
+    }
+  },
+  "H15_dev_annotator_disagreement": {
+    "n_agree_all3": 125,
+    "n_disagree": 183,
+    "feature_tests": {
+      "len_a": {
+        "agree_mean": 270.632,
+        "disagree_mean": 377.361,
+        "p_value": 0.0007458252007172397
+      },
+      "a_dash_density": {
+        "agree_mean": 1.096,
+        "disagree_mean": 1.181,
+        "p_value": 0.8808953364439289
+      },
+      "hedge_rate": {
+        "agree_mean": 1.486,
+        "disagree_mean": 1.633,
+        "p_value": 0.08367752369390645
+      },
+      "q_starts_inquiring": {
+        "agree_mean": 0.008,
+        "disagree_mean": 0.005,
+        "p_value": 0.7895276034140446
+      },
+      "turn_size": {
+        "agree_mean": 1.928,
+        "disagree_mean": 2.038,
+        "p_value": 0.1856701477163002
+      }
+    }
+  }
+}
