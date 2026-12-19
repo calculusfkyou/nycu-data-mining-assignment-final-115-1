@@ -1,0 +1,14 @@
+model,oof_macro_f1,oof_correct_rows,true_singleq_correct,repeat_subq_correct,strict_same_correct,strict_mixed_correct,oof_mixed_exact,oof_same_exact,oof_same_const_wrong,oof_same_false_div,dev_macro_f1,dev_mixed_exact,dev_same_exact,dev_same_const_wrong,dev_same_false_div
+L3b_MultiViewTFIDF+Zoo_LR9to3,0.5509,2092,697,114,730,551,51/416,251/480,103/480,126/480,0.5225,4/37,27/49,11/49,11/49
+Track3_roberta_ce3,0.589,2112,755,95,739,523,18/416,297/480,138/480,45/480,0.5721,2/37,32/49,8/49,9/49
+Track3_roberta_ce9to3,0.5866,2079,737,95,711,536,40/416,282/480,146/480,52/480,0.5438,5/37,19/49,14/49,16/49
+Ensemble_Raw,0.6026,2137,728,90,731,588,66/416,253/480,109/480,118/480,0.5903,5/37,31/49,7/49,11/49
+Ensemble_Raw+TextBGE_GateOnly_tau045,0.6009,2128,728,90,739,571,43/416,279/480,129/480,72/480,0.5868,4/37,33/49,9/49,7/49
+Ensemble_Raw+SoftShrink_Nested,0.6005,2129,728,90,734,577,53/416,272/480,126/480,82/480,0.5747,4/37,31/49,9/49,9/49
+Global_All7_NLL_Nested,0.6204,2218,775,108,779,556,40/416,292/480,109/480,79/480,0.5755,4/37,29/49,7/49,13/49
+StructRouted_2Route_NLL_Nested,0.6199,2224,764,108,784,568,47/416,285/480,98/480,97/480,0.5665,4/37,27/49,10/49,12/49
+StructRouted_3Route_NLL_Nested,0.6242,2229,769,109,785,566,47/416,293/480,101/480,86/480,0.582,4/37,30/49,7/49,12/49
+Global_All7_NLL_Nested+SoftShrink_Nested,0.6193,2217,775,108,784,550,30/416,303/480,116/480,61/480,0.5794,4/37,30/49,8/49,11/49
+Global_All7_NLL_Nested+SoftShrink+Ranker_Nested,0.6205,2222,775,108,778,561,41/416,291/480,109/480,80/480,0.5831,5/37,29/49,8/49,12/49
+Global_All7_NLL_Nested+ClassMult_Nested,0.6226,2239,775,106,799,559,38/416,305/480,105/480,70/480,0.5908,3/37,31/49,6/49,12/49
+Global_All7_NLL_Nested+SoftShrink+ClassMult_Nested,0.6184,2228,771,107,797,553,30/416,310/480,112/480,58/480,0.5942,4/37,31/49,7/49,11/49

@@ -1,0 +1,8 @@
+model_a,model_b,oof_f1_diff,oof_f1_url_ci95,mixed_exact_net,mixed_exact_p,mixed_url_ci95,same_falsediv_net_reduced,same_falsediv_p,same_falsediv_url_ci95,mixed_exact_p_holm,same_falsediv_p_holm
+StructRouted_2Route_NLL_Nested,Ensemble_Raw,0.0173,"[+0.0031, +0.0316]",-19,0.016348,"[-7.92, -1.12] pp",21,0.043875,"[-8.32, -0.43] pp",0.049044,0.087751
+StructRouted_2Route_NLL_Nested,Track3_roberta_ce3,0.0309,"[+0.0143, +0.0475]",29,0.000114,"[+3.53, +10.42] pp",-52,0.0,"[+6.89, +14.59] pp",0.000888,5e-06
+StructRouted_2Route_NLL_Nested,L3b_MultiViewTFIDF+Zoo_LR9to3,0.069,"[+0.0510, +0.0878]",-4,0.665466,"[-4.01, +2.01] pp",29,0.005536,"[-10.02, -2.17] pp",0.665466,0.022144
+Global_All7_NLL_Nested,Ensemble_Raw,0.0177,"[+0.0042, +0.0309]",-26,0.000862,"[-9.69, -2.76] pp",39,0.000111,"[-11.88, -4.47] pp",0.005171,0.000888
+Global_All7_NLL_Nested+SoftShrink_Nested,Global_All7_NLL_Nested,-0.0011,"[-0.0044, +0.0021]",-10,0.001953,"[-4.16, -0.95] pp",18,8e-06,"[-5.65, -2.05] pp",0.009766,6.9e-05
+Global_All7_NLL_Nested+SoftShrink_Nested,Ensemble_Raw,0.0166,"[+0.0034, +0.0297]",-36,5e-06,"[-11.96, -5.34] pp",57,0.0,"[-15.60, -8.33] pp",5.3e-05,0.0
+Global_All7_NLL_Nested+SoftShrink+ClassMult_Nested,Ensemble_Raw,0.0158,"[+0.0018, +0.0290]",-36,5e-06,"[-12.03, -5.36] pp",60,0.0,"[-16.27, -8.92] pp",5.3e-05,0.0

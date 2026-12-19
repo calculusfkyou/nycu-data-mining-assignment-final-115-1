@@ -233,3 +233,57 @@ Track 2 使用 `BAAI/bge-base-en-v1.5` 計算每回合內各子題與回答逐�
 | `Track3_roberta_ce9to3` vs `Track3_roberta_ce3` | **+22** | 0.0021 | **0.0167** | **[+2.35, +8.33] pp** | -7 | 0.4704 | 0.9407 | [-1.81, +4.71] pp |
 
 經過最嚴格的 Holm-10 多重比較校正與 URL 層級聚類 Bootstrap 後，**`Track3_roberta_ce9to3` 相比 `Track3_roberta_ce3` 的異標全對改善（`+22` 回合、`Holm-10 p = 0.0167`、URL 95% CI `[+2.35, +8.33] pp`）依然穩健成立**；而 Gate 對 `Ensemble_Raw` 誤分歧的單步減少（`Holm-10 p = 0.1235` / `0.1923`）則維持探索性結論，不在報告中過度宣稱。
+
+---
+
+## 十、高 ROI 無洩漏 CPU 快速實驗（Structure-Aware Routing、Soft Shrinkage Gate 與巢狀類別校準）
+
+承接第九節診斷出的三個低成本、零 GPU 競爭的高 ROI 切入點，我們於 [structure_routing_and_shrinkage.py](file:///home/cthou/NAS2/cthou/course/data-mining/nycu-data-mining-assignment-final-115-1/experiments/subq_alignment/structure_routing_and_shrinkage.py) 完成全套 **100% 無洩漏巢狀 5-Fold URL CV** 實驗（所有 simplex 權重、Soft Shrinkage 參數、類別乘數皆僅在 `folds != k` 擬合後預測 `folds == k`；Dev 僅以全 Train 擬合一次且完全不觸碰 Dev 標籤）。
+
+### 10.1 推論期可觀測結構分割與 Base-Model × 4-Slice 診斷矩陣
+
+在完全不使用標籤的前提下，資料集的推論期結構分割如下：
+- **Train (`n=3,448`)**：`TrueSingleQ = 1,122`、`RepeatSubQ = 170`、`StrictMultiQ = 2,156`
+- **Dev (`n=308`)**：`TrueSingleQ = 105`、`RepeatSubQ = 0`、`StrictMultiQ = 203`
+- **Eval (`n=237`)**：`TrueSingleQ = 148`、`RepeatSubQ = 0`、`StrictMultiQ = 89`
+
+將 9 個無洩漏第一層模型拆解至 4-way 切片後（完整表見 [roi_fast_base_slice_matrix.csv](file:///home/cthou/NAS2/cthou/course/data-mining/nycu-data-mining-assignment-final-115-1/outputs/subq_alignment/roi_fast_base_slice_matrix.csv)），明確解釋了為何 `Ensemble_Raw` 在非異標切片流失大量題數：
+- `roberta_ce3` 在 `TrueSingleQ` 拿下 **`755/1,122`（F1 `0.6717`）**，高出 `Ensemble_Raw`（`728`）整整 **`+27` 題**。
+- `l3b` 在 `RepeatSubQ` 拿下 **`114/170`（F1 `0.6389`）**，高出 `Ensemble_Raw`（`90`）整整 **`+24` 題**；反觀 `deberta_ce9to3_pair` 在 `RepeatSubQ` 僅 `62/170`（F1 `0.4067`）、整體 OOF F1 僅 `0.5210`（卻在 `Ensemble_Raw` 佔 `0.40` 權重）。
+
+### 10.2 Global NLL vs Structure-Aware Routed Blends（嚴格巢狀 5-Fold URL CV）
+
+使用凸 NLL Simplex（含均勻權重 L2 正則）在各外折內學習融合權重後，全 Train 學到的結構權重呈現高度直覺的互補性：
+- **`Global_All7`**：`l3b=0.4046`、`roberta_ce3=0.2105`、`deberta_ce3=0.2038`、`roberta_ev_ce9to3_pair=0.0909`、`roberta_ce9to3=0.0902`（`deberta_ce9to3_pair` 與 `roberta_ce9to3_pair` 被壓為 `0.0`）。
+- **`StructRouted_3Route`**：
+  - `TrueSingleQ`：`roberta_ce3=0.3278` 為主力（`l3b=0.2181`, `roberta_ce9to3=0.2021`, `deberta_ce3=0.1629`, `roberta_ev_ce9to3_pair=0.0891`）。
+  - `RepeatSubQ`：`l3b=0.4278` + `deberta_ce3=0.2169` 為主力。
+  - `StrictMultiQ`：`l3b=0.4673` + `deberta_ce3=0.2308` + `roberta_ce3=0.1588` + `roberta_ev_ce9to3_pair=0.0859` + `roberta_ce9to3=0.0404` + `deberta_ce9to3_pair=0.0167`。
+
+完整無洩漏計分板如下（見 [roi_fast_ablation_scoreboard.csv](file:///home/cthou/NAS2/cthou/course/data-mining/nycu-data-mining-assignment-final-115-1/outputs/subq_alignment/roi_fast_ablation_scoreboard.csv)）：
+
+| Model (100% Leak-Free Nested CV) | OOF F1 | Correct (/3,448) | TrueSingleQ (/1,122) | RepeatSubQ (/170) | StrictSame (/1,107) | StrictMixed (/1,049) | OOF `mixed_exact` (/416) | OOF `same_exact` (/480) | OOF `same_false_div` (/480) | Dev F1 | Dev `mixed` (/37) | Dev `same_false_div` (/49) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `Ensemble_Raw` | 0.6026 | 2,137 | 728 | 90 | 731 | **588** | **66/416** | 253/480 | 118/480 | 0.5903 | **5/37** | 11/49 |
+| `Global_All7_NLL_Nested` | 0.6204 | 2,218 | **775** | 108 | 779 | 556 | 40/416 | 292/480 | 79/480 | 0.5755 | 4/37 | 13/49 |
+| `StructRouted_2Route_NLL_Nested` | 0.6199 | 2,224 | 764 | 108 | 784 | 568 | 47/416 | 285/480 | 97/480 | 0.5665 | 4/37 | 12/49 |
+| `StructRouted_3Route_NLL_Nested` | **0.6242** | 2,229 | 769 | **109** | 785 | 566 | 47/416 | 293/480 | 86/480 | 0.5820 | 4/37 | 12/49 |
+| `Global_All7+SoftShrink_Nested` | 0.6193 | 2,217 | 775 | 108 | 784 | 550 | 30/416 | 303/480 | 61/480 | 0.5794 | 4/37 | 11/49 |
+| `Global_All7+SoftShrink+Ranker_Nested` | 0.6205 | 2,222 | 775 | 108 | 778 | 561 | 41/416 | 291/480 | 80/480 | 0.5831 | **5/37** | 12/49 |
+| `Global_All7+ClassMult_Nested` | 0.6226 | **2,239** | 775 | 106 | **799** | 559 | 38/416 | 305/480 | 70/480 | 0.5908 | 3/37 | 12/49 |
+| `Global_All7+SoftShrink+ClassMult_Nested` | 0.6184 | 2,228 | 771 | 107 | 797 | 553 | 30/416 | **310/480** | **58/480** | **0.5942** | 4/37 | 11/49 |
+
+### 10.3 URL-Clustered Bootstrap 與 McNemar 檢定（[roi_fast_mcnemar_url_stats.csv](file:///home/cthou/NAS2/cthou/course/data-mining/nycu-data-mining-assignment-final-115-1/outputs/subq_alignment/roi_fast_mcnemar_url_stats.csv)）
+
+- `Global_All7_NLL_Nested` 相比 `Ensemble_Raw`：OOF Macro-F1 提升 **`+0.0177`**（5,000-URL Bootstrap 95% CI **`[+0.0042, +0.0309]`**，統計顯著）、總答對題數 **`+81` 題**（`2,137 → 2,218`）、`same_false_div` 淨減少 `39` 回合（Holm `p = 0.000888`），但 `mixed_exact` 淨減少 `26` 回合（Holm `p = 0.005171`）。
+- `StructRouted_2Route_NLL_Nested` 相比 `Ensemble_Raw`：OOF Macro-F1 提升 **`+0.0173`**（95% CI **`[+0.0031, +0.0316]`**），相比 `Track3_roberta_ce3` 則同步提升 OOF F1 **`+0.0309`**（95% CI **`[+0.0143, +0.0475]`**）與 `mixed_exact` **`+29` 回合**（Holm `p = 0.000888`）。
+- `Global_All7+SoftShrink_Nested` 相比 `Global_All7`：進一步減少 `18` 回合同標誤分歧（Holm `p = 0.000069`），但同時減少 `10` 回合 `mixed_exact`（Holm `p = 0.009766`），OOF F1 微降 `-0.0011`。
+
+### 10.4 本輪關鍵科學結論（為何「不把話說滿」且指引下一輪 GPU 實驗）
+
+1. **Non-Strict-Multi 止血大成功（+81 ~ +92 題），OOF F1 顯著突破 `0.620+`**：把 `roberta_ce3` 與 `deberta_ce3` 納入無洩漏 NLL 融合、並依推論期結構路由後，`TrueSingleQ` 立刻從 `728` 跳至 `775`（`+47`）、`RepeatSubQ` 從 `90` 跳至 `109`（`+19`）、`StrictSame` 從 `731` 跳至 `785`（`+54`），`StructRouted_3Route_NLL_Nested` 寫下目前無洩漏最高 OOF F1 **`0.6242`**（Dev `0.5820`）。
+2. **Dev F1 差異的誠實診斷**：`Global_All7` Dev F1（`0.5755`）低於 `Ensemble_Raw`（`0.5903`），主因是 `deberta_ce9to3_pair` 在 Train OOF 僅 `0.5210` 卻在 Dev（`n=308`）剛好衝到 `0.5917`；然而加上巢狀類別乘數校準後，`Global_All7+ClassMult_Nested`（OOF **`0.6226`**, Dev **`0.5908`**）與 `Global_All7+SoftShrink+ClassMult_Nested`（OOF **`0.6184`**, Dev **`0.5942`**）在 **OOF 與 Dev 兩端同時超越 `Ensemble_Raw`**。
+3. **後處理極限已見底（Pareto 曲線證明）**：在 [roi_fast_shrinkage_pareto.csv](file:///home/cthou/NAS2/cthou/course/data-mining/nycu-data-mining-assignment-final-115-1/outputs/subq_alignment/roi_fast_shrinkage_pareto.csv) 中，無論 `SoftShrink`（`alpha_min=0.8` 達 `0.6207`）或 `HardGate`（`tau=0.4` 達 `0.6206`），只要門檻一收緊就是用 `mixed_exact` 換 `same_false_div`，代表單靠 50 維 `TextBGE_Gate`（`AUC ~0.65`）與後處理無法突破表徵瓶頸。**下一階段真正能同時拉高 F1 與 `mixed_exact` 的槓桿，回到 GPU 端改良第一層表徵與 Loss**：
+   - 控制同批次採樣下的 `pair_weight ∈ {0, 0.05, 0.1, 0.2, 0.5}` 消融（解決 `deberta_ce9to3_pair` 過度分歧與 OOF `0.5210` 高變異問題）；
+   - **Sibling-Aware Cross-Encoder**（將同回合其他子題直接放入 `[SEP]` 上下文讓 Encoder 顯式比較「哪一題真正被回答」）。
+

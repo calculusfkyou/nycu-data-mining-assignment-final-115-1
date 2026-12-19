@@ -1,0 +1,15 @@
+method,param,oof_macro_f1,mixed_exact,same_exact,same_const_wrong,same_false_div,dev_macro_f1,dev_mixed_exact
+"SoftShrink(beta=8,center=0.45)",alpha_min=0.0,0.6181,22,313,126,41,0.5922,2
+"SoftShrink(beta=8,center=0.45)",alpha_min=0.2,0.6184,27,308,125,47,0.5882,2
+"SoftShrink(beta=8,center=0.45)",alpha_min=0.4,0.6181,29,303,123,54,0.592,3
+"SoftShrink(beta=8,center=0.45)",alpha_min=0.6,0.619,32,301,118,61,0.5815,3
+"SoftShrink(beta=8,center=0.45)",alpha_min=0.8,0.6207,35,296,111,73,0.5794,4
+"SoftShrink(beta=8,center=0.45)",alpha_min=1.0,0.6204,40,292,109,79,0.5755,4
+HardGate,tau=0.0,0.6204,40,292,109,79,0.5755,4
+HardGate,tau=0.3,0.6196,39,294,112,74,0.5718,3
+HardGate,tau=0.4,0.6206,38,302,118,60,0.5755,3
+HardGate,tau=0.45,0.6194,31,307,123,50,0.5793,3
+HardGate,tau=0.5,0.6191,27,315,129,36,0.5855,2
+HardGate,tau=0.6,0.6173,11,331,135,14,0.592,1
+HardGate,tau=0.7,0.6147,3,334,137,9,0.5904,0
+HardGate,tau=1.0,0.6152,0,342,138,0,0.5924,0
