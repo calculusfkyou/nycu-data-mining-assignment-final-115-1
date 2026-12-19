@@ -1,0 +1,6 @@
+model_a,model_b,mixed_exact_net,mixed_exact_p,mixed_url_ci95,same_falsediv_net_reduced,same_falsediv_p,same_falsediv_url_ci95,mixed_exact_p_holm10,same_falsediv_p_holm10
+Ensemble+TextBGE_Gate+Ranker,Ensemble_Raw,-11,0.214539,"[-6.12, +0.99] pp",23,0.020584,"[-8.52, -0.90] pp",0.770106,0.123505
+Ensemble+TextBGE_Gate+Ranker,Track3_roberta_ce3,37,2e-06,"[+5.12, +12.74] pp",-50,1e-06,"[+6.76, +14.29] pp",1.8e-05,7e-06
+Ensemble+TextBGE_Gate+Ranker,L3b_MultiViewTFIDF+Zoo_LR9to3,4,0.720203,"[-2.54, +4.53] pp",31,0.006151,"[-10.92, -1.91] pp",0.940737,0.043056
+Ensemble+SemNeuralGate+FullRanker_NonNested,Ensemble_Raw,11,0.192526,"[-0.67, +6.17] pp",18,0.03846,"[-6.96, -0.46] pp",0.770106,0.1923
+Track3_roberta_ce9to3,Track3_roberta_ce3,22,0.002088,"[+2.35, +8.33] pp",-7,0.470369,"[-1.81, +4.71] pp",0.016705,0.940737

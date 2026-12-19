@@ -1,0 +1,2 @@
+lightgbm==4.6.0
+snowballstemmer==3.0.1

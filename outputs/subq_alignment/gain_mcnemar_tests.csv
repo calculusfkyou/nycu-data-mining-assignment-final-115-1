@@ -1,0 +1,6 @@
+model_a,model_b,mixed_exact_wins,mixed_exact_losses,mixed_exact_net,mixed_exact_p,same_falsediv_reduced,same_falsediv_added,same_falsediv_net_reduced,same_falsediv_p
+Ensemble+SemNeuralGate+FullRanker,Ensemble_L3b+DeBERTaPair+RoBERTaPair,35,24,11,0.192526,43,25,18,0.03846
+Ensemble+SemNeuralGate+FullRanker,Track3_roberta_ce3,70,11,59,0.0,29,84,-55,0.0
+Ensemble+SemNeuralGate+FullRanker,L3b_MultiViewTFIDF+Zoo_LR9to3,51,25,26,0.003836,69,43,26,0.017766
+Track3_roberta_ce9to3,Track3_roberta_ce3,35,13,22,0.002088,31,38,-7,0.470369
+Track3_roberta_ce9to3_pair,Track3_roberta_ce9to3,35,25,10,0.245061,39,71,-32,0.002944

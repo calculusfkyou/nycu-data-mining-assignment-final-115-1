@@ -1,0 +1,6 @@
+gate_model,n_features,train_all_auc,train_2q_auc,dev_all_auc,dev_2q_auc
+Gate_Baseline_LR,57,0.634,0.5831,0.5803,0.4702
+Gate_PlusSemantic_LR,77,0.6518,0.6055,0.6365,0.5119
+Gate_PlusSemantic_LGBM,77,0.6217,0.5672,0.6089,0.5226
+Gate_PlusSem+Neural_LR,131,0.6591,0.6236,0.6503,0.5274
+Gate_PlusSem+Neural_LGBM,131,0.6233,0.5838,0.6128,0.5

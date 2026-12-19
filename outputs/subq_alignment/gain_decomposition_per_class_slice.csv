@@ -1,0 +1,11 @@
+model,oof_macro_f1,oof_correct_total,f1_clear_reply,f1_ambivalent,f1_clear_non_reply,true_singleq_correct,true_singleq_f1,repeat_subq_correct,repeat_subq_f1,strict_same_correct,strict_same_f1,strict_mixed_correct,strict_mixed_f1
+L3b_MultiViewTFIDF+Zoo_LR9to3,0.5509,2092,0.5034,0.686,0.4635,697,0.6047,114,0.6389,730,0.5503,551,0.421
+Track3_roberta_ce3,0.589,2112,0.522,0.6718,0.5731,755,0.6717,95,0.5717,739,0.5979,523,0.4638
+Track3_roberta_ce9to3,0.5866,2079,0.5393,0.6505,0.5701,737,0.6612,95,0.5784,711,0.5853,536,0.4778
+Track3_roberta_ce9to3_pair,0.5662,1975,0.5552,0.5925,0.551,713,0.6376,95,0.5594,634,0.5446,533,0.4842
+Track3_deberta_ce9to3_pair,0.521,1823,0.5505,0.5216,0.4909,628,0.5471,62,0.4067,593,0.5219,540,0.4711
+Ensemble_Raw,0.6026,2137,0.5843,0.6566,0.5669,728,0.646,90,0.5462,731,0.6127,588,0.5101
+Ensemble+TextBGE_Gate_Only,0.6009,2128,0.5771,0.6554,0.5701,728,0.646,90,0.5462,739,0.6142,571,0.5043
+Ensemble+TextBGE_Ranker_Only,0.5958,2106,0.5727,0.6476,0.5669,728,0.646,90,0.5462,709,0.5953,579,0.5039
+Ensemble+TextBGE_Gate+Ranker,0.597,2111,0.5699,0.6509,0.5701,728,0.646,90,0.5462,724,0.6005,569,0.5031
+Ensemble+SemNeuralGate+FullRanker_NonNested,0.6047,2144,0.5814,0.6608,0.5718,728,0.646,90,0.5462,725,0.6024,601,0.5242
