@@ -3,7 +3,8 @@
 > **Task**: SemEval-2026 Task 6 — CLARITY (Political Question-Answering Evasion Detection)  
 > **Dataset**: [`ailsntua/QEvasion`](https://huggingface.co/datasets/ailsntua/QEvasion) (`Train = 3,448`, `Dev = 308`, `Eval = 237`; total `3,993` rows)  
 > **Official Eval Leaderboard Background** (different split from Dev 308): `Llama 70B` (`0.82` / `0.57`), `TeleAI` (`0.89` / `0.68`), `CSE-UOI` (`0.85`), `SG-UniBuc-NLP` (`0.80`)  
-> **Note**: `main` branch stays empty; all EDA code, aggregated tables, figures, PDF/MD reports, integrity tests, and modeling handoff artifacts live on branch `EDA`.
+> **Note**: `main` branch stays empty; all EDA code, aggregated tables, figures, PDF/MD reports, integrity tests, and modeling handoff artifacts live on branch `EDA`.  
+> **Reports**: [`CLARITY_EDA_Report.md`](reports/CLARITY_EDA_Report.md) (Main Report) · [`CLARITY_EDA_Report_Extended.md`](reports/CLARITY_EDA_Report_Extended.md) (Extended 15-Hypothesis & L0–L4 Ladder) · [`CLARITY_EDA_Summary_1Page.md`](reports/CLARITY_EDA_Summary_1Page.md) (1-Page Summary) · [`CLARITY_EDA_Report.pdf`](reports/CLARITY_EDA_Report.pdf)
 
 ---
 
@@ -25,6 +26,9 @@
 5. **Truncation (`only_second`, 512) & 9→3 Parent-Class Weight Fix**:
    - **28.57%** of Train (`985/3,448`) and **32.47%** of Dev (`100/308`) exceed 512 RoBERTa tokens; **218/985 (22.13%)** Train candidate evidence sentences are `fully_truncated` under `truncation="only_second"`.
    - Fixing 9-class `class_weight="balanced"` (implicit `1:5:3` coarse weights, `0.4127`) to equal 3-parent-class sample weights (`balanced3_weights_on9`) jumps Macro-F1 to **0.5112** (`+0.0985`, 95% CI `[+0.0769, +0.1197]`; `+0.0039` vs `direct3`, 95% CI `[-0.0071, +0.0139]`).
+6. **Extended 15-Hypothesis Audit & Feature Ladder (L0–L4)**:
+   - Audited non-standard cues under strict whitelist (`H2` dash density `p=2.17e-12`, `H5` first-3-words `Yes/No` `1.81×` Clear & `I don't/What` `3.27×` Non-Reply, `H10` gzip `H=202.72`, `H12` sibling subquestion lexical competition `51.54%` vs `32.26%`, `H14` filibuster ratio `H=148.54`, `H15` Dev 9-class disagreement length `270.6` vs `377.4` words), with `H1` Dev reversal, `H6` descriptive-only, `H11` unconfirmed after tie-breaking fix, and `H13` diagnostic-only caveats explicitly documented.
+   - Feature-only `L2_NowDongZoo_LGBM` (no TF-IDF) reaches **0.5356** Train URL 5-Fold OOF (`0.4956` Dev); multi-view TF-IDF + features + `9→3` projection (`L3b_MultiViewTFIDF+Zoo_LR9to3`) reaches **0.5509** OOF (`+0.0416`, 95% CI `[+0.0196, +0.0634]`, Dev `0.5225`), while nested sibling stacking (`L4`) reveals the precision/divergence tradeoff motivating separate Divergence Gating and Pairwise Ranking.
 
 ---
 
@@ -56,4 +60,9 @@ python src/question_info_type_analysis.py
 python tests/test_eda_integrity.py
 python src/generate_figures.py
 python src/build_pdf_report.py
+
+# 4. Extended hypothesis lab & feature ladder
+python src/now_dong/hypothesis_lab.py
+python src/now_dong/experiment_ladder.py
+python src/now_dong/generate_now_dong_figures.py
 ```
