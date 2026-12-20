@@ -1,0 +1,123 @@
+{
+ "note": "C5 single pre-registered Dev evaluation (plan 3.5)",
+ "n": 308,
+ "n_url": 56,
+ "rows": [
+  {
+   "enc": "SG43",
+   "protocol": "sel",
+   "primary": false,
+   "base": 0.6868,
+   "cpoe": 0.6791,
+   "d_RCN": -0.0077,
+   "ci_RCN": [
+    -0.0527,
+    0.0488
+   ],
+   "d_X": -0.0311,
+   "d_prior": -0.0787,
+   "RCN_minus_X": [
+    -0.0215,
+    0.0743
+   ],
+   "flip_rate": 0.0942,
+   "per_class_base": [
+    0.6272,
+    0.8109,
+    0.6222
+   ],
+   "per_class_cpoe": [
+    0.6627,
+    0.8031,
+    0.5714
+   ]
+  },
+  {
+   "enc": "SG43",
+   "protocol": "avg4-8",
+   "primary": true,
+   "base": 0.6874,
+   "cpoe": 0.6915,
+   "d_RCN": 0.0042,
+   "ci_RCN": [
+    -0.0527,
+    0.0587
+   ],
+   "d_X": 0.003,
+   "d_prior": -0.0865,
+   "RCN_minus_X": [
+    -0.0418,
+    0.0457
+   ],
+   "flip_rate": 0.1006,
+   "per_class_base": [
+    0.6358,
+    0.804,
+    0.6222
+   ],
+   "per_class_cpoe": [
+    0.6358,
+    0.7959,
+    0.6429
+   ]
+  },
+  {
+   "enc": "SG42",
+   "protocol": "sel",
+   "primary": false,
+   "base": 0.6955,
+   "cpoe": 0.7003,
+   "d_RCN": 0.0048,
+   "ci_RCN": [
+    -0.0523,
+    0.0614
+   ],
+   "d_X": -0.0282,
+   "d_prior": -0.0745,
+   "RCN_minus_X": [
+    -0.0179,
+    0.0821
+   ],
+   "flip_rate": 0.0877,
+   "per_class_base": [
+    0.5647,
+    0.7901,
+    0.7317
+   ],
+   "per_class_cpoe": [
+    0.6364,
+    0.7979,
+    0.6667
+   ]
+  },
+  {
+   "enc": "D0",
+   "protocol": "sel",
+   "primary": false,
+   "base": 0.6772,
+   "cpoe": 0.6903,
+   "d_RCN": 0.0131,
+   "ci_RCN": [
+    -0.0628,
+    0.0939
+   ],
+   "d_X": -0.0216,
+   "d_prior": -0.0182,
+   "RCN_minus_X": [
+    -0.0315,
+    0.1104
+   ],
+   "flip_rate": 0.0909,
+   "per_class_base": [
+    0.6286,
+    0.803,
+    0.6
+   ],
+   "per_class_cpoe": [
+    0.6272,
+    0.802,
+    0.6415
+   ]
+  }
+ ]
+}

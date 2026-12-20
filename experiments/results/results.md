@@ -32,3 +32,22 @@ Runs：`runs/20261215_aiums_task{1,2}_s{42,1337,2024}/`；checkpoints：`model/c
 | HF test（308） | 0.662 [0.593, 0.731] | 0.510 [0.443, 0.559] | — |
 
 注意：照官方做法，CV 的 fold 沒有依「同一段回答」分組，所以 CV/OOF 的分數可能偏高；eval 和 test 不受影響。
+
+
+## P5 CPoE（12-20，train URL 5-fold OOF，Task 1 macro-F1）
+| 系統 | 協定 | OOF | run |
+|---|---|---|---|
+| SG42 | val 選 epoch | 0.6645 | runs/20261218_sgunibuc_urlfold_task1_kfold |
+| SG42 + CPoE | val 選 epoch | 0.6779 | runs/20261220_cpoe/cpoe.json |
+| SG43 | epoch 4–8 平均 / val 選 epoch | 0.6556 / 0.6641 | runs/20261220_sg_s43 |
+| **SG43 + CPoE（確認性）** | epoch 4–8 平均 / val 選 epoch | **0.6732 / 0.6739** | runs/20261220_cpoe/cpoe.json |
+| D0 | epoch 4–8 平均 / val 選 epoch | 0.6675 / 0.6738 | runs/20261219_enc_d0 |
+| D0 + CPoE | epoch 4–8 平均 / val 選 epoch | 0.6826 / 0.6776 | runs/20261220_cpoe/cpoe.json |
+
+### P5 CPoE Dev（308 列，只評估一次，`runs/20261220_cpoe/cpoe_dev.json`）
+| 系統 | Dev macro-F1 |
+|---|---|
+| SG43（epoch 4–8 平均） → + CPoE（主比較） | 0.6874 → 0.6915（+0.004 [−0.053, +0.059]） |
+| SG43（val 選 epoch） → + CPoE | 0.6868 → 0.6791 |
+| SG42（val 選 epoch） → + CPoE | 0.6955 → 0.7003 |
+| D0（val 選 epoch） → + CPoE | 0.6772 → 0.6903 |

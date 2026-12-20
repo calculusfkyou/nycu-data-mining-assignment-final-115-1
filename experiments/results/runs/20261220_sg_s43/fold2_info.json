@@ -1,0 +1,14 @@
+{
+ "fold": 2,
+ "backbone": "roberta",
+ "seed": 45,
+ "epochs_run": 14,
+ "train_hours": 0.6282011395692826,
+ "val_f1_clarity": 0.6471452262497038,
+ "val_f1_combined": 0.500127095310256,
+ "pred_share": [
+  184,
+  434,
+  65
+ ]
+}

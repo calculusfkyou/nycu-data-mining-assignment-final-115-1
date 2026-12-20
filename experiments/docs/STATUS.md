@@ -12,7 +12,8 @@
 | P2b 重現 SG-UniBuc（驗證 eval 標籤） | 完成（使用者決定不重跑）：CV clarity 通過、evasion 低 0.043；標籤驗證無法判定 |
 | **P3 baseline 階梯** | **進行中**：SG-UniBuc URL 5-fold 完成（12-18 20:15）：OOF macro-F1 0.6645（fold 0.663 ± 0.011）、Dev 0.6955（5 模型平均），CNR recall 0.596 / 0.652；checkpoint 保留 |
 | P4 設計分析 | 完成：D03 裁決，使用者 12-19 同意試做 |
-| **P5 自訓 encoder + 自訂特徵** | **S1、S2 完成，D1 門檻沒過**：D0 OOF 0.6738（SG 0.6645，差距不顯著）；S2 的 C−A +0.020，CI 下界 −0.0007，不跑 D1；接下來要派 Reviewer 並決定下一步 |
+| **P5 自訓 encoder + 自訂特徵** | **12-20 結案**。最終方法是 CPoE（`docs/plans/P5_cpoe.md`）：OOF 上 SG43 0.6556→0.6732（+0.018 [+0.002, +0.035]），Dev +0.004，不顯著。沒做：M1 CORE、D0 多 seed |
+| **P6 補實驗與報告** | 計畫 `docs/plans/P6_report.md` 已寫好，**等使用者確認**。內容：X1–X6 補實驗（只用 CPU，含最後一次 Eval），R1–R6 報告 |
 
 ## 進行中
 - 主 agent 重跑 A 第 2 輪腳本，驗證 QAEF 數字（CPU，背景）

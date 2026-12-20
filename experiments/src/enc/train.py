@@ -6,6 +6,8 @@ Differences from src/sgunibuc/train_kfold.py (everything else is imported from i
 - early stopping is not allowed before epoch --min_epochs (8), so the pre-registered fixed-epoch E=8 view exists
 - every epoch's val probabilities are saved (fixed-epoch analysis, D05)
 - per-fold outputs; the OOF/dev/eval files are assembled once all folds exist
+- P5_cpoe: --backbone roberta runs the original SG model class (roberta-large) through this same loop, --seed sets the
+  per-fold seed base, and dev/eval probabilities are also saved at every epoch (epoch_dev_c / epoch_eval_c)
 
 CUDA_VISIBLE_DEVICES=0 python -m src.enc.train --folds_to_run 1 [--limit 64 --epochs 1 --tag _smoke]
 """
@@ -24,7 +26,7 @@ import pandas as pd
 import torch
 import torch.nn as nn
 from datasets import Dataset
-from transformers import AutoConfig, AutoModel, AutoTokenizer, TrainingArguments
+from transformers import AutoConfig, AutoModel, AutoTokenizer, TrainerCallback, TrainingArguments
 from transformers.models.deberta_v2.modeling_deberta_v2 import DebertaV2Model, DebertaV2PreTrainedModel
 
 import src.sgunibuc.train_kfold as sg
@@ -32,9 +34,8 @@ import src.sgunibuc.train_kfold as sg
 BACKBONE = str(ROOT / "model/pretrained/deberta-v3-large")
 FOLDS = ROOT / "repo/outputs/handoff/folds_url_5fold.csv"
 FOLDS_SHA = "8fe78e5049fe622be2e0ff7882d1bd36518db5041a440d7ed80a8d4245099f8d"
-SEED = 42
-tokenizer = AutoTokenizer.from_pretrained(BACKBONE)
-sg.tokenizer = tokenizer  # sg's tokenize functions read this module global
+ROBERTA_TOK = sg.tokenizer  # sg loads roberta-large's tokenizer at import
+DEBERTA_TOK = AutoTokenizer.from_pretrained(BACKBONE)
 
 
 class DebertaMaxPool(DebertaV2PreTrainedModel):
@@ -73,6 +74,19 @@ class MinEpochEarlyStopping(sg.EarlyStoppingCallback):
         super().on_evaluate(args, state, control, metrics, **kw)
         if state.epoch is not None and state.epoch < self.min_epochs - 1e-6:
             control.should_training_stop = False
+
+
+class EpochPredict(TrainerCallback):
+    """After every evaluation, also predict dev/eval so fixed-epoch protocols exist for them (P5_cpoe)."""
+
+    def __init__(self, sets):
+        self.sets, self.trainer, self.out = sets, None, []
+
+    def on_evaluate(self, args, state, control, **kw):
+        t = self.trainer
+        cm, t.compute_metrics = t.compute_metrics, None  # keep the val-metrics recorder untouched
+        self.out.append([sg.softmax_np(t.predict(ds).predictions[0]) for ds in self.sets])
+        t.compute_metrics = cm
 
 
 def load_data(limit):
@@ -118,7 +132,11 @@ def main():
     ap.add_argument("--epochs", type=int, default=15)
     ap.add_argument("--min_epochs", type=int, default=8)
     ap.add_argument("--name", default="", help="run name; reuse the same name to add folds to an existing run")
+    ap.add_argument("--backbone", choices=["deberta", "roberta"], default="deberta")
+    ap.add_argument("--seed", type=int, default=42, help="per-fold seed = seed + fold")
     a = ap.parse_args()
+    tokenizer = DEBERTA_TOK if a.backbone == "deberta" else ROBERTA_TOK
+    sg.tokenizer = tokenizer  # sg's tokenize functions read this module global
     assert os.environ.get("CUDA_VISIBLE_DEVICES", "").strip().isdigit(), "set CUDA_VISIBLE_DEVICES to exactly one GPU id"
     import hashlib
     assert hashlib.sha256(open(FOLDS, "rb").read()).hexdigest() == FOLDS_SHA, "fold file changed"
@@ -136,11 +154,16 @@ def main():
         tr_idx, val_idx = np.where(fl != fold)[0], np.where(fl == fold)[0]
         print(f"\nFold {fold}: train {len(tr_idx)} val {len(val_idx)}", flush=True)
         assert len(val_idx) > 0, f"fold {fold} has no rows (with --limit, pick a fold present in the first rows)"
-        torch.manual_seed(SEED + fold)
-        np.random.seed(SEED + fold)
-        model = DebertaMaxPool(AutoConfig.from_pretrained(BACKBONE))
-        base = AutoModel.from_pretrained(BACKBONE)
-        model.deberta.load_state_dict(base.state_dict())
+        torch.manual_seed(a.seed + fold)
+        np.random.seed(a.seed + fold)
+        if a.backbone == "deberta":
+            model = DebertaMaxPool(AutoConfig.from_pretrained(BACKBONE))
+            base = AutoModel.from_pretrained(BACKBONE)
+            model.deberta.load_state_dict(base.state_dict())
+        else:
+            model = sg.MultiHeadHierarchicalMaxPooling(AutoConfig.from_pretrained(sg.MODEL_NAME))
+            base = AutoModel.from_pretrained(sg.MODEL_NAME)
+            model.roberta.load_state_dict(base.state_dict())
         del base
 
         epoch_probs = []  # clarity/evasion probs of every epoch-end evaluation on the val fold
@@ -156,25 +179,30 @@ def main():
             max_grad_norm=1.0, gradient_checkpointing=True, bf16=True, bf16_full_eval=True, optim="adamw_torch",
             eval_strategy="epoch", save_strategy="epoch", save_total_limit=1, save_only_model=True,
             load_best_model_at_end=True, metric_for_best_model="f1_combined", greater_is_better=True,
-            logging_steps=50, seed=SEED + fold, report_to="none")
+            logging_steps=50, seed=a.seed + fold, report_to="none")
+        ep_pred = EpochPredict([dev_tok, ev_tok])
         trainer = sg.MultiHeadTrainer(
             model=model, args=args, train_dataset=tr_tok.select(tr_idx), eval_dataset=tr_tok.select(val_idx),
             data_collator=sg.HierarchicalMultiHeadDataCollator(tokenizer=tokenizer), compute_metrics=metrics,
-            callbacks=[MinEpochEarlyStopping(a.min_epochs, patience=3, metric_name="eval_f1_combined")])
+            callbacks=[MinEpochEarlyStopping(a.min_epochs, patience=3, metric_name="eval_f1_combined"), ep_pred])
+        ep_pred.trainer = trainer
         t0 = time.time()
         trainer.train()
         train_sec = time.time() - t0
         n_ep = len(epoch_probs)
         trainer.compute_metrics = sg.compute_metrics  # stop recording
+        trainer.remove_callback(ep_pred)
         res = trainer.evaluate()
         vc, ve = map(sg.softmax_np, trainer.predict(tr_tok.select(val_idx)).predictions)
         dc, de = map(sg.softmax_np, trainer.predict(dev_tok).predictions)
         ec, ee = map(sg.softmax_np, trainer.predict(ev_tok).predictions)
+        assert len(ep_pred.out) == n_ep, (len(ep_pred.out), n_ep)
         np.savez(run_dir / f"fold{fold}.npz", val_idx=val_idx, val_c=vc, val_e=ve, dev_c=dc, dev_e=de, eval_c=ec, eval_e=ee,
-                 epoch_c=np.stack([p[0] for p in epoch_probs[:n_ep]]), epoch_e=np.stack([p[1] for p in epoch_probs[:n_ep]]))
+                 epoch_c=np.stack([p[0] for p in epoch_probs[:n_ep]]), epoch_e=np.stack([p[1] for p in epoch_probs[:n_ep]]),
+                 epoch_dev_c=np.stack([o[0] for o in ep_pred.out[:n_ep]]), epoch_eval_c=np.stack([o[1] for o in ep_pred.out[:n_ep]]))
         json.dump(trainer.state.log_history, open(run_dir / f"log_history_fold{fold}.json", "w"), indent=1)
         pred = vc.argmax(1)
-        info = dict(fold=fold, epochs_run=n_ep, train_hours=train_sec / 3600, val_f1_clarity=res["eval_f1_clarity"],
+        info = dict(fold=fold, backbone=a.backbone, seed=a.seed + fold, epochs_run=n_ep, train_hours=train_sec / 3600, val_f1_clarity=res["eval_f1_clarity"],
                     val_f1_combined=res["eval_f1_combined"], pred_share=np.bincount(pred, minlength=3).tolist())
         json.dump(info, open(run_dir / f"fold{fold}_info.json", "w"), indent=1)
         print(f"Fold {fold} done: {json.dumps(info)}", flush=True)

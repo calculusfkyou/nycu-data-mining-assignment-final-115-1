@@ -10,19 +10,28 @@
 | `src/aiums/` | P2：AI@UMS 重現（RoBERTa 滑窗） |
 | `src/sgunibuc/` | P2b/P3：SG-UniBuc 移植（roberta-large、max-pool、雙頭），修改處標註 `# MODIFIED` |
 | `src/pcq/` | P5：LLM 概念問卷計分（`score.py`、`pilot.py`、`infer.py`、`pilot_eval.py`）、移植過來的 regex 特徵（`regex_feats.py`） |
-| `src/enc/` | P5/D05：DeBERTa-v3-large D0（`train.py`）、S2 特徵疊加 ablation（`stack.py`） |
+| `src/enc/` | P5：encoder 訓練（`train.py`，可選 DeBERTa（D0）或 roberta（SG），可以設 seed，存每個 epoch 的機率）；S2 特徵疊加（`stack.py`）；**CPoE 評估（`cpoe.py`）** |
 | `configs/`、`scripts/` | 設定檔與執行腳本 |
 | `docs/plans/` | 各階段計畫（含驗收標準、checklist、結果與 Review） |
-| `docs/decisions/` | 對抗式討論 D01–D05 的證據包與裁決 |
+| `docs/decisions/` | 對抗式討論 D01–D07 的證據包與裁決 |
 | `results/` | 結果表、P2 / P2b 的 json |
-| `results/runs/` | OOF / Dev / Eval 的預測機率（parquet）、S2 結果（`s2_stack.json`）、LLM 概念分數、先導試跑的逐題檢查 |
+| `results/runs/` | OOF / Dev / Eval 的預測機率（parquet）、S2 結果（`s2_stack.json`）、LLM 概念分數、先導試跑的逐題檢查、SG seed 43、CPoE 結果（`20261220_cpoe/`） |
 
-## 主要結果（Task 1 macro-F1，train URL 5-fold OOF；Dev 和 Eval 都還沒評估）
+## 主要結果（Task 1 macro-F1）
 
-| 系統 | OOF |
-|------|-----|
-| SG-UniBuc（roberta-large） | 0.6645 |
-| D0（deberta-v3-large，SG 配方，只用文字） | 0.6738（D0 − SG = +0.009，不顯著） |
-| D0 + 自訂特徵（S2 Set C） | 0.6585 |
+**方法 CPoE（Concept Product-of-Experts）**：用 LLM 問卷的概念分數（Llama-3.1-8B，16 題）訓練一個 balanced LR 當 expert，再和 encoder 的機率以固定權重 1 相乘（`src/enc/cpoe.py`）。
 
-詳細內容見 `docs/plans/P5_construct_tool.md` 第 5 節，以及 `docs/decisions/D05_method_direction.md`。
+| 系統 | train URL 5-fold OOF | Dev（308 列，只評估一次） |
+|------|-----|-----|
+| SG-UniBuc seed 42（val 選 epoch） | 0.6645 | 0.6955 |
+| SG + CPoE | 0.6779 | 0.7003 |
+| SG seed 43（epoch 4–8 平均，設定鎖定後才訓練） | 0.6556 | 0.6874 |
+| **SG43 + CPoE（確認性）** | **0.6732（+0.018 [+0.002, +0.035]）** | 0.6915（+0.004 [−0.053, +0.059]） |
+| D0 deberta-v3-large（epoch 4–8 平均） | 0.6675 | — |
+| D0 + CPoE | 0.6826 | — |
+
+- 對照組：無關題、打亂的概念、只做先驗校正、在 OOF 上直接調閾值，這幾種都達不到同樣的增益。
+- 在 Dev 上不顯著。
+- 每個 fold 的 `.npz` 不在快照裡。`cpoe.py` 的 epoch 4–8 協定需要這些檔案。
+
+詳細內容見 `docs/plans/P5_cpoe.md` 和 `docs/decisions/D07_method_direction.md`。下一階段的計畫在 `docs/plans/P6_report.md`。
