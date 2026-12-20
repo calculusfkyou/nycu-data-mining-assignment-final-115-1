@@ -20,11 +20,60 @@ from common_em import (  # noqa: E402
     compute_net_utility_metrics,
     eval_routing_row_tie_aware,
     exact_mcnemar,
+    macro_f1_idx,
     mixed_turn_breakdown,
     same_turn_breakdown,
     url_bootstrap_macro_f1_diff,
 )
 from uncertainty_analysis import build_inference_signals  # noqa: E402
+from utility_router import (  # noqa: E402
+    DEFAULT_ROUTER_FEATURES,
+    LearnedNetUtilityRouter,
+    cross_fit_utility_scores_by_url,
+)
+
+
+def load_train_matrices() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    tr = pd.read_parquet(EM_LOCAL_CACHE / "master_error_matrix_train_oof.parquet").reset_index(drop=True)
+    sem_tr = pd.read_csv(SUBQ_OUT_DIR / "semantic_evidence_train.csv")
+    qt_tr = pd.read_parquet(EM_LOCAL_CACHE / "qtype_15_train.parquet")
+    return tr, sem_tr, qt_tr
+
+
+def fit_train_utility_router(
+    train_cache_path: Path,
+    exp_name: str,
+    c_reg: float = 0.5,
+) -> tuple[LearnedNetUtilityRouter, pd.DataFrame]:
+    """Fit LearnedNetUtilityRouter strictly on Train 3,448 OOF (ZERO Dev leakage)."""
+    tr, sem_tr, qt_tr = load_train_matrices()
+    tr_pred, _ = load_predictions_from_jsonl(train_cache_path, exp_name, expected_n=len(tr))
+    sigs_tr = build_inference_signals(tr, sem_tr, qt_tr, "ensemble_raw")
+    feat_tr = pd.DataFrame({c: sigs_tr[c] for c in DEFAULT_ROUTER_FEATURES})
+    y_tr = tr["gold_3class_idx"].to_numpy(int)
+    p_int_tr = tr["pred__ensemble_raw"].to_numpy(int)
+    p_llm_tr = np.array([LABEL_TO_IDX[str(v)] for v in tr_pred["clarity_from_9class"]], dtype=int)
+    outcome_tr = np.where((p_int_tr != y_tr) & (p_llm_tr == y_tr), 1, np.where((p_int_tr == y_tr) & (p_llm_tr != y_tr), -1, 0))
+
+    router = LearnedNetUtilityRouter(feature_cols=DEFAULT_ROUTER_FEATURES, c_reg=c_reg)
+    router.fit(feat_tr, outcome_tr)
+
+    # Extract standardized coefficients for interpretability
+    coef_r = router.clf_rescue.coef_[0] if router._const_p_rescue is None else np.zeros(len(DEFAULT_ROUTER_FEATURES))
+    coef_h = router.clf_harm.coef_[0] if router._const_p_harm is None else np.zeros(len(DEFAULT_ROUTER_FEATURES))
+    w_rows = []
+    for f, cr, ch in zip(DEFAULT_ROUTER_FEATURES, coef_r, coef_h):
+        w_rows.append({
+            "feature": f,
+            "coef_rescue": round(float(cr), 5),
+            "coef_harm": round(float(ch), 5),
+            "coef_net_diff": round(float(cr - ch), 5),
+            "train_n": len(tr),
+            "train_rescue_n": int((outcome_tr == 1).sum()),
+            "train_harm_n": int((outcome_tr == -1).sum()),
+        })
+    weights_df = pd.DataFrame(w_rows).sort_values("coef_net_diff", ascending=False).reset_index(drop=True)
+    return router, weights_df
 
 
 def load_dev_matrices() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, np.ndarray]:
@@ -150,12 +199,15 @@ def evaluate_routing_curves(
     exp_name: str,
     budgets: tuple[float, ...] = (0.0, 0.10, 0.25, 0.50, 0.75, 1.0),
     n_trials: int = 1000,
+    train_router: LearnedNetUtilityRouter | None = None,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Evaluate tie-aware selective routing & net-utility metrics on BOTH Dev 308 and Disjoint-190."""
+    """Evaluate tie-aware selective routing & net-utility metrics on BOTH Dev 308 and Disjoint-190,
+    including LearnedNetUtilityRouter (URL cross-fitted AND optional zero-Dev-leakage Train-OOF fit).
+    """
     p_llm_all = np.array([LABEL_TO_IDX[str(v)] for v in pred_df["clarity_from_9class"]], dtype=int)
     p_int_all = dv["pred__ensemble_raw"].to_numpy(int)
     y_all = dv["gold_3class_idx"].to_numpy(int)
-    signals_to_eval = ["entropy", "inv_max_prob", "b9_vote_entropy", "b9_disagreement_rate", "turn_best_sent_collision", "answer_words"]
+    heuristic_signals = ["entropy", "inv_max_prob", "b9_vote_entropy", "b9_disagreement_rate", "turn_best_sent_collision", "answer_words"]
 
     curve_rows = []
     util_rows = []
@@ -175,16 +227,53 @@ def evaluate_routing_curves(
             "strict_mixed": dv_s["strict_mixed"].to_numpy(),
             "strict_mixed_two": dv_s["strict_mixed_two"].to_numpy(),
         }, index=dv_s.index)
-        for sname in signals_to_eval:
-            um = compute_net_utility_metrics(sigs_s[sname], outcome, n_trials=n_trials, seed=2026)
-            util_rows.append({"exp_name": exp_name, "eval_subset": subset_name, "signal": sname, **um})
+
+        # Collect all scoring signals: 6 heuristics + LearnedNetUtilityRouter (URL cross-fit + optional Train-OOF)
+        score_map: dict[str, tuple[np.ndarray, str]] = {
+            s: (sigs_s[s], "inference_rule") for s in heuristic_signals
+        }
+        feat_s = pd.DataFrame({c: sigs_s[c] for c in DEFAULT_ROUTER_FEATURES})
+        u_cf = cross_fit_utility_scores_by_url(feat_s, outcome, dv_s["url_key"].to_numpy(), n_folds=5, c_reg=0.5)
+        score_map["learned_u_hat_url_crossfit"] = (u_cf, "learned_url_crossfit")
+        if train_router is not None:
+            u_tr = train_router.predict_utility(feat_s)
+            score_map["learned_u_hat_train_oof"] = (u_tr, "learned_train_oof_zero_dev_leak")
+
+        for sname, (sval, validity) in score_map.items():
+            um = compute_net_utility_metrics(sval, outcome, n_trials=n_trials, seed=2026)
+            util_rows.append({"exp_name": exp_name, "eval_subset": subset_name, "signal": sname, "validity": validity, **um})
             for b in budgets:
                 k = 0 if b <= 0.0 else (len(y_s) if b >= 1.0 else max(1, int(round(len(y_s) * b))))
-                ev = eval_routing_row_tie_aware(sigs_s[sname], y_s, pi_s, pl_s, df_tmp, dv_s, k=k, n_trials=n_trials, seed=2026)
+                ev = eval_routing_row_tie_aware(sval, y_s, pi_s, pl_s, df_tmp, dv_s, k=k, n_trials=n_trials, seed=2026)
                 curve_rows.append({
-                    "exp_name": exp_name, "eval_subset": subset_name, "signal": sname, "budget_target": b,
+                    "exp_name": exp_name, "eval_subset": subset_name, "signal": sname, "validity": validity, "budget_target": b,
                     **{kk: (round(vv, 4) if isinstance(vv, float) else vv) for kk, vv in ev.items()},
                 })
+
+        # Add 200-seed random expectation baseline for direct visual/numerical comparison
+        for b in budgets:
+            k = 0 if b <= 0.0 else (len(y_s) if b >= 1.0 else max(1, int(round(len(y_s) * b))))
+            rng = np.random.default_rng(42 + int(b * 1000))
+            f1s, nets, rescs, regs = [], [], [], []
+            c_int = (pi_s == y_s)
+            c_llm = (pl_s == y_s)
+            for _ in range(200):
+                rm = np.zeros(len(y_s), dtype=bool)
+                if k > 0:
+                    rm[rng.choice(len(y_s), size=k, replace=False)] = True
+                pr = np.where(rm, pl_s, pi_s)
+                f1s.append(macro_f1_idx(y_s, pr))
+                r = int((~c_int & c_llm & rm).sum())
+                h = int((c_int & ~c_llm & rm).sum())
+                rescs.append(r); regs.append(h); nets.append(r - h)
+            curve_rows.append({
+                "exp_name": exp_name, "eval_subset": subset_name, "signal": "random_200seed", "validity": "baseline", "budget_target": b,
+                "routed_rows": k, "actual_budget": round(k / len(y_s), 4),
+                "macro_f1": round(float(np.mean(f1s)), 4),
+                "rescue_count": round(float(np.mean(rescs)), 4),
+                "regression_count": round(float(np.mean(regs)), 4),
+                "net_benefit": round(float(np.mean(nets)), 4),
+            })
     return pd.DataFrame(curve_rows), pd.DataFrame(util_rows)
 
 
@@ -194,40 +283,58 @@ def evaluate_experiment_cache(
     out_dir: Path = OUT_P5_DIR,
     n_boot: int = 5000,
     n_tie_trials: int = 1000,
+    train_cache_path: Path | None = None,
+    tag: str = "",
 ) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     ensure_p5_dirs(out_dir, cache_path.parent)
     dv, sem_dv, qt_dv, disj_mask = load_dev_matrices()
     pred_df, cost = load_predictions_from_jsonl(cache_path, exp_name, expected_n=len(dv))
+    stem = f"{exp_name}_{tag}" if tag else exp_name
 
-    s_all = evaluate_subset(dv, pred_df, "dev_all_308", exp_name, cost_info=cost, n_boot=n_boot)
+    train_router: LearnedNetUtilityRouter | None = None
+    if train_cache_path is not None and train_cache_path.exists():
+        train_router, weights_df = fit_train_utility_router(train_cache_path, exp_name)
+        weights_df.to_csv(out_dir / f"utility_router_weights_{stem}.csv", index=False)
+
+    s_all = evaluate_subset(dv, pred_df, "dev_all_308", stem, cost_info=cost, n_boot=n_boot)
     s_d190 = evaluate_subset(
         dv.iloc[np.flatnonzero(disj_mask)].reset_index(drop=True),
         pred_df.iloc[np.flatnonzero(disj_mask)].reset_index(drop=True),
         "dev_disjoint_190",
-        exp_name,
+        stem,
         cost_info=None,
         n_boot=n_boot,
     )
     summary_df = pd.DataFrame([s_all, s_d190])
-    curves_df, util_df = evaluate_routing_curves(dv, sem_dv, qt_dv, disj_mask, pred_df, exp_name, n_trials=n_tie_trials)
+    curves_df, util_df = evaluate_routing_curves(
+        dv, sem_dv, qt_dv, disj_mask, pred_df, stem, n_trials=n_tie_trials, train_router=train_router
+    )
 
-    summary_df.to_csv(out_dir / f"summary_{exp_name}.csv", index=False)
-    curves_df.to_csv(out_dir / f"routing_curves_{exp_name}.csv", index=False)
-    util_df.to_csv(out_dir / f"net_utility_{exp_name}.csv", index=False)
+    summary_df.to_csv(out_dir / f"summary_{stem}.csv", index=False)
+    curves_df.to_csv(out_dir / f"routing_curves_{stem}.csv", index=False)
+    util_df.to_csv(out_dir / f"net_utility_{stem}.csv", index=False)
     return summary_df, curves_df, util_df
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Evaluate Phase 5 LLM experiment JSONL cache on Dev 308 & Disjoint-190.")
     parser.add_argument("--exp", required=True, help="Experiment name (e.g. exp1_direct, exp2_joint, exp3_evidence)")
-    parser.add_argument("--cache", type=Path, required=True, help="Path to JSONL cache file")
+    parser.add_argument("--cache", type=Path, required=True, help="Path to Dev JSONL cache file")
+    parser.add_argument("--train-cache", type=Path, default=None, help="Optional Train 3,448 JSONL cache to fit zero-leakage LearnedNetUtilityRouter")
+    parser.add_argument("--tag", default="", help="Optional suffix tag (e.g. think) to avoid overwriting outputs")
     parser.add_argument("--out-dir", type=Path, default=OUT_P5_DIR)
     parser.add_argument("--n-boot", type=int, default=5000)
     parser.add_argument("--n-tie-trials", type=int, default=1000)
     args = parser.parse_args()
 
     summary_df, _, _ = evaluate_experiment_cache(
-        args.cache, args.exp, out_dir=args.out_dir, n_boot=args.n_boot, n_tie_trials=args.n_tie_trials
+        args.cache,
+        args.exp,
+        out_dir=args.out_dir,
+        n_boot=args.n_boot,
+        n_tie_trials=args.n_tie_trials,
+        train_cache_path=args.train_cache,
+        tag=args.tag,
     )
     print(summary_df.to_string(index=False))
 

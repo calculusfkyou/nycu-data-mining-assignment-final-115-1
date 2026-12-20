@@ -1,0 +1,6 @@
+slice,n_rows,exp3_macro_f1,exp6_macro_f1,delta_f1_exp6_minus_exp3,exp3_total_tokens,exp6_total_tokens,df1_per_1k_extra_tokens
+all_dev_308,308,0.7045,0.5132,-0.1914,273244.0,499174.0,-0.000847
+disjoint_190,190,0.7282,0.5111,-0.2171,,,
+strict_mixed_rows,91,0.5678,0.4554,-0.1124,,,
+strict_same_rows,112,0.7061,0.4847,-0.2214,,,
+top25_entropy_rows,77,0.6622,0.5714,-0.0908,,,

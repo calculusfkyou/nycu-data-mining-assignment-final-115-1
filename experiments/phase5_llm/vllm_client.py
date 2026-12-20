@@ -3,11 +3,12 @@ from __future__ import annotations
 
 import json
 import os
+import threading
 import time
 import urllib.error
 import urllib.request
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 from config import (
     DEFAULT_API_KEY_FILE,
@@ -58,47 +59,79 @@ class VLLMClient:
         seed: int = DEFAULT_SEED,
         max_tokens: int = DEFAULT_MAX_TOKENS,
         max_retries: int = 2,
+        validator_fn: Callable[[dict[str, Any]], Any] | None = None,
     ) -> dict[str, Any]:
-        body: dict[str, Any] = {
-            "model": self.model,
-            "messages": messages,
-            "temperature": temperature,
-            "top_p": top_p,
-            "seed": seed,
-            "max_tokens": max_tokens,
-            "response_format": response_format,
-            "chat_template_kwargs": {"enable_thinking": self.enable_thinking},
-        }
-        data = json.dumps(body).encode("utf-8")
         headers = {"Content-Type": "application/json"}
         if self.api_key:
             headers["Authorization"] = f"Bearer {self.api_key}"
 
         url = f"{self.base_url}/chat/completions"
+        cur_messages = list(messages)
+        cur_max_tokens = int(max_tokens)
+        cur_temp = float(temperature)
         last_err: Exception | None = None
+        last_raw_content = ""
+
         for attempt in range(max_retries + 1):
+            body: dict[str, Any] = {
+                "model": self.model,
+                "messages": cur_messages,
+                "temperature": cur_temp,
+                "top_p": top_p,
+                "seed": seed + attempt,
+                "max_tokens": cur_max_tokens,
+                "response_format": response_format,
+                "chat_template_kwargs": {"enable_thinking": self.enable_thinking},
+            }
+            data = json.dumps(body).encode("utf-8")
             t0 = time.monotonic()
             req = urllib.request.Request(url, data=data, headers=headers, method="POST")
             try:
                 with urllib.request.urlopen(req, timeout=self.timeout) as resp:
                     raw = json.loads(resp.read().decode("utf-8"))
                 latency_ms = (time.monotonic() - t0) * 1000.0
-                content = raw["choices"][0]["message"]["content"]
-                parsed = extract_json_object(content)
+                msg = raw["choices"][0]["message"]
+                content = msg.get("content")
+                reasoning = msg.get("reasoning_content") or msg.get("reasoning") or ""
+                if content is None or not str(content).strip():
+                    raise ValueError(
+                        f"Empty content (finish_reason={raw['choices'][0].get('finish_reason')}, "
+                        f"reasoning_chars={len(reasoning)}); thinking may have truncated output"
+                    )
+                last_raw_content = str(content)
+                parsed = extract_json_object(last_raw_content)
+                validated = validator_fn(parsed) if validator_fn is not None else None
                 usage = raw.get("usage", {})
                 return {
                     "parsed": parsed,
-                    "raw_content": content,
+                    "validated": validated,
+                    "raw_content": last_raw_content,
+                    "reasoning_chars": len(reasoning),
                     "prompt_tokens": int(usage.get("prompt_tokens", 0)),
                     "completion_tokens": int(usage.get("completion_tokens", 0)),
                     "latency_ms": round(latency_ms, 1),
                     "model_returned": raw.get("model", self.model),
                 }
-            except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, ValueError, KeyError) as e:
+            except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, ValueError, KeyError, TypeError) as e:
                 last_err = e
                 if attempt < max_retries:
-                    time.sleep(1.5 * (attempt + 1))
-        raise RuntimeError(f"vLLM call failed after {max_retries + 1} attempts: {last_err}")
+                    err_s = str(e)
+                    if "Empty content" in err_s or "truncated" in err_s:
+                        cur_max_tokens = min(6144, int(cur_max_tokens * 1.5))
+                    elif validator_fn is not None and last_raw_content:
+                        cur_messages = list(messages) + [
+                            {"role": "assistant", "content": last_raw_content[:2000]},
+                            {
+                                "role": "user",
+                                "content": (
+                                    f"Your previous JSON failed validation with error: {err_s[:300]}. "
+                                    "Return ONLY corrected valid JSON matching the exact required schema and all q_idx values."
+                                ),
+                            },
+                        ]
+                        cur_temp = 0.15
+                    time.sleep(1.0 * (attempt + 1))
+        raise RuntimeError(f"vLLM call failed after {max_retries + 1} attempts ({self.base_url}): {last_err}")
 
 
 class MockDryRunClient:
@@ -111,6 +144,7 @@ class MockDryRunClient:
         self,
         messages: list[dict[str, str]],
         response_format: dict[str, Any],
+        validator_fn: Callable[[dict[str, Any]], Any] | None = None,
         **_: Any,
     ) -> dict[str, Any]:
         schema_name = response_format["json_schema"]["name"]
@@ -196,9 +230,12 @@ class MockDryRunClient:
             raise ValueError(f"Unsupported mock schema: {schema_name}")
 
         raw_content = json.dumps(parsed, ensure_ascii=False)
+        validated = validator_fn(parsed) if validator_fn is not None else None
         return {
             "parsed": parsed,
+            "validated": validated,
             "raw_content": raw_content,
+            "reasoning_chars": 0,
             "prompt_tokens": in_tok,
             "completion_tokens": int(len(raw_content.split()) * 1.33) + 4,
             "latency_ms": 0.5,
@@ -207,11 +244,12 @@ class MockDryRunClient:
 
 
 class JSONLCache:
-    """Append-only resume-safe JSONL cache keyed by (exp_name, model, split, unit_id, prompt_hash)."""
+    """Thread-safe append-only resume-safe JSONL cache keyed by (exp, model, split, unit_id, prompt_hash, think)."""
 
     def __init__(self, path: Path) -> None:
         self.path = path
         self.path.parent.mkdir(parents=True, exist_ok=True)
+        self._lock = threading.Lock()
         self._index: dict[str, dict[str, Any]] = {}
         if self.path.exists():
             with self.path.open("r", encoding="utf-8") as fh:
@@ -219,21 +257,37 @@ class JSONLCache:
                     line = line.strip()
                     if not line:
                         continue
-                    rec = json.loads(line)
-                    self._index[rec["cache_key"]] = rec
+                    try:
+                        rec = json.loads(line)
+                    except json.JSONDecodeError:
+                        continue
+                    if "cache_key" in rec:
+                        self._index[rec["cache_key"]] = rec
 
     @staticmethod
-    def make_key(exp_name: str, model: str, split: str, unit_id: str, p_hash: str) -> str:
-        return f"{exp_name}|{model}|{split}|{unit_id}|{p_hash}"
+    def make_key(
+        exp_name: str,
+        model: str,
+        split: str,
+        unit_id: str,
+        p_hash: str,
+        enable_thinking: bool = False,
+    ) -> str:
+        t_flag = 1 if enable_thinking else 0
+        return f"{exp_name}|{model}|{split}|{unit_id}|{p_hash}|think={t_flag}"
 
     def get(self, key: str) -> dict[str, Any] | None:
-        return self._index.get(key)
+        with self._lock:
+            return self._index.get(key)
 
     def put(self, record: dict[str, Any]) -> None:
         key = record["cache_key"]
-        self._index[key] = record
-        with self.path.open("a", encoding="utf-8") as fh:
-            fh.write(json.dumps(record, ensure_ascii=False) + "\n")
+        line = json.dumps(record, ensure_ascii=False) + "\n"
+        with self._lock:
+            self._index[key] = record
+            with self.path.open("a", encoding="utf-8") as fh:
+                fh.write(line)
 
     def all_records(self) -> list[dict[str, Any]]:
-        return list(self._index.values())
+        with self._lock:
+            return list(self._index.values())

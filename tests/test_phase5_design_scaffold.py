@@ -151,6 +151,9 @@ def test_end_to_end_dry_run_all_modes(tmp_path: Path) -> None:
     assert int(summary_df.loc[summary_df["eval_subset"] == "dev_disjoint_190", "n_rows"].iloc[0]) == 190
     assert float(summary_df.loc[summary_df["eval_subset"] == "dev_all_308", "quote_grounded_rate"].iloc[0]) == 1.0
     assert len(curves_df) > 0 and len(util_df) > 0
+    assert "learned_u_hat_url_crossfit" in set(curves_df["signal"])
+    assert "learned_u_hat_url_crossfit" in set(util_df["signal"])
+    assert "random_200seed" in set(curves_df["signal"])
 
     # Smoke dry-runs for exp1, exp2, exp5 (with prior exp3 cache), exp6
     for exp_name in ["exp1_direct", "exp2_joint", "exp5_judge", "exp6_multirole"]:

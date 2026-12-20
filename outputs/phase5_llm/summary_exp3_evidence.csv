@@ -1,0 +1,3 @@
+exp_name,eval_subset,n_rows,macro_f1_9to3,macro_f1_direct3,accuracy,f1_cr,f1_amb,f1_cnr,projection_match_rate,quote_grounded_rate,mixed_n,mixed_exact,mixed_collapsed,same_n,same_exact,same_false_div,same_const_wrong,baseline,df1_vs_baseline,df1_ci95_lo,df1_ci95_hi,mcnemar_p,rescues,regressions,net_benefit,n_calls,prompt_tokens,completion_tokens,total_tokens,total_latency_s
+exp3_evidence,dev_all_308,308,0.7045,0.7045,0.7565,0.6703,0.8092,0.6341,1.0,0.9448,37,11,15,49,36,11,2,ensemble_raw,0.1142,0.0211,0.2144,0.00246,73,40,33,191.0,214764.0,58480.0,273244.0,2119.61
+exp3_evidence,dev_disjoint_190,190,0.7282,0.7282,0.7684,0.6727,0.8197,0.6923,1.0,0.9368,20,7,7,33,26,7,0,ensemble_raw,0.1136,-0.0286,0.2649,0.01393,44,23,21,,,,,

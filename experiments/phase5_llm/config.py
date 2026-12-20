@@ -1,14 +1,16 @@
 """Configuration & canonical paths for CLARITY Phase 5 (Generative LLM Intervention)."""
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = ROOT / "data"
-SUBQ_OUT_DIR = ROOT / "outputs" / "subq_alignment"
+_FAST_DIR = os.environ.get("CLARITY_FAST_LOCAL_DIR", "").strip()
+SUBQ_OUT_DIR = Path(_FAST_DIR) if _FAST_DIR else (ROOT / "outputs" / "subq_alignment")
 EM_OUT_DIR = ROOT / "outputs" / "error_mining"
-EM_LOCAL_CACHE = EM_OUT_DIR / "local_cache"
+EM_LOCAL_CACHE = Path(_FAST_DIR) if _FAST_DIR else (EM_OUT_DIR / "local_cache")
 
 OUT_P5_DIR = ROOT / "outputs" / "phase5_llm"
 CACHE_P5_DIR = OUT_P5_DIR / "local_cache"

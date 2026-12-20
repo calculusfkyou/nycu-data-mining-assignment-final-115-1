@@ -1,0 +1,7 @@
+model,eval_subset,n_ens_wrong,agree_with_wrong_ens_anchoring_n,anchoring_rate_when_ens_wrong,b9_covered_err_n,b9_covered_rescued_n,b9_covered_rescue_rate,b9_unanimous_wrong_n,b9_unanimous_wrong_rescued_n,ens_correct_n,regressions_when_ens_correct_n,regression_rate
+exp3_evidence,dev_all_308,108,30,0.2778,87,61,0.7011,21,12,200,40,0.2
+exp3_evidence,dev_disjoint_190,65,19,0.2923,56,40,0.7143,9,4,125,23,0.184
+exp5b_meta_arbitrator,dev_all_308,108,45,0.4167,87,57,0.6552,21,4,200,14,0.07
+exp5b_meta_arbitrator,dev_disjoint_190,65,24,0.3692,56,39,0.6964,9,2,125,9,0.072
+exp5_judge,dev_all_308,108,30,0.2778,87,61,0.7011,21,12,200,36,0.18
+exp5_judge,dev_disjoint_190,65,18,0.2769,56,41,0.7321,9,4,125,21,0.168
