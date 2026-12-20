@@ -1,4 +1,4 @@
-# experiments/：P2–P5 實驗快照（branch `exp/p5-construct-tool`）
+# experiments/：P2–P5 實驗快照（branch `experiments-cpoe`）
 
 這是專案工作目錄的快照，包含程式、設定、計畫、決策紀錄和小型結果檔。
 大型檔案不在這裡，包括資料、模型、checkpoint、hidden-state `.npy`、每個 fold 的 `.npz`，以及第三方程式碼。
