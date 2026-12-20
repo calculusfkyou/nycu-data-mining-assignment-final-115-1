@@ -17,6 +17,9 @@
 4. **問題資訊類型分布與截斷風險**：
    - Dev 上 `CSE-UOI Stage 2` 在 `Yes/No`（n=108）錯誤率最低（`12.0%`），而 `Method/How`（`23.5%`）、`Reason/Why`（`22.2%`）、`Entity/Fact`（`19.6%`）、`Time/When`（`19.1%`）偏高；`RoBERTa-base` 在 `Reason/Why` 錯誤率達 `44.4%`（Train `53.3%`）。
    - Train 28.57%（985/3,448）超過 512 RoBERTa tokens，在 `truncation="only_second"` 下有 **218/985 (22.13%)** 候選證據句被完全截斷。
+5. **延伸語言假說與特徵階梯基準（L0–L4）**：
+   - `H5` 開頭前 3 詞（`Yes/No` → `Clear 55.14%`；`I don't/What` → `Non-Reply 3.27×` / Dev `4.46×`）、`H10` `gz_ratio_a`（`H=202.72`）、`H12` `strict_mixed` 子題詞彙競爭（Train `51.54%` vs `32.26%`；Dev `60.42%` vs `28.12%`）、`H14` 冗長比例（`H=148.54`）及 `H15` Dev 9 類分歧回答長度差異（`270.6` vs `377.4` 詞）皆提供強訊號。
+   - 無 TF-IDF 的 `L2_NowDongZoo_LGBM` 達 **0.5356** OOF；多視角詞袋 + `9→3` 投影 `L3b_MultiViewTFIDF+Zoo_LR9to3` 達 **0.5509** OOF（Dev `0.5225`）；而巢狀同回合比對 `L4` 凸顯 Precision / Divergence Tradeoff，成為後續拆分 Divergence Gate 與 Pairwise Ranking 的依據。
 
 ---
 
@@ -37,4 +40,4 @@
 | **C** | Yes | — | Yes | **★★★★☆ 獨立消融**（檢驗加入時間/數量/理由/方法資訊類型能否改善高錯誤率題型，仍待實驗） |
 | **D** | Yes | Yes | Yes | **★★★★☆ 完整整合**（長回答選句/滑窗視 A/B 結果再決定） |
 
-- **固定 5-Fold**：`outputs/handoff/folds_url_5fold.csv`｜**白名單與規範**：`outputs/handoff/column_whitelist.json`｜**完整報告**：`reports/CLARITY_EDA_Report.pdf` & `.md`
+- **固定 5-Fold**：`outputs/handoff/folds_url_5fold.csv`｜**白名單與規範**：`outputs/handoff/column_whitelist.json`｜**完整報告**：`reports/CLARITY_EDA_Report.pdf` & `.md`｜**延伸篇**：`reports/CLARITY_EDA_Report_Extended.md`

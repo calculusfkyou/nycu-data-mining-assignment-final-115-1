@@ -4,6 +4,8 @@
 
 > **研究核心問題**：模型判斷政治人物是否閃避問題，究竟是依賴回答長短與表面措辭，還是能真正辨識「這段回答有沒有回應記者指定的子問題」？本報告嚴格區分「重現前人（Reproduced）」、「本組實測（Train 5-Fold OOF / Dev 308）」、「外隊公開預測統一重評（Dev 308）」與「官方 Eval 論文背景（Llama 70B 0.82/0.57、TeleAI 0.89/0.68、CSE-UOI 0.85、SG-UniBuc 0.80）」，不混用不同資料集的分數。
 
+> **報告導覽**：一頁重點摘要見 [`CLARITY_EDA_Summary_1Page.md`](./CLARITY_EDA_Summary_1Page.md)；15 項延伸語言假說統計檢定與 L0–L4 特徵階梯實驗見 [`CLARITY_EDA_Report_Extended.md`](./CLARITY_EDA_Report_Extended.md)。
+
 
 ## 一、資料來源、格式修正與切分防漏（P0 核對）
 
@@ -104,7 +106,25 @@ Dev 排除 12 筆非標準細標籤後，296 筆可映射回三分類：九類�
 ![圖 8](../outputs/figures/fig8_cross_encoder_weights_infotype.png)
 
 
-## 六、期末專題定位與 2×2 實驗路線圖（A/B/C/D）
+## 六、延伸假說檢驗與語言特徵基準（摘要，詳見延伸篇）
+
+在嚴格遵守 [`outputs/handoff/column_whitelist.json`](../outputs/handoff/column_whitelist.json)（僅使用 `question`、`interview_answer`、`interview_question`）下，我們進一步對 15 項語言與結構假說進行統計檢定，並建構 L0–L4 傳統特徵階梯（完整數據與 5 張圖表見 [`CLARITY_EDA_Report_Extended.md`](./CLARITY_EDA_Report_Extended.md)）：
+
+- **強訊號實證（Train 3,448 / Dev 308）**：
+  - **開頭前三個字 (`H5`)**：`Yes/No/Sure` 開頭使 `Clear Reply` 達 **55.14%**（`1.81×`, `p=9.59e-43`）；`I don't/What` 開頭使 `Clear Non-Reply` 提升 **3.27×**（Dev **4.46×**）。
+  - **標點與停頓 (`H2`)**：破折號 `-- >= 2` 者 `Ambivalent` 達 **63.60%**（`p=1.28e-9`，Dev `70.59%`）；`dash_density` Kruskal `p=2.17e-12`。
+  - **資訊理論壓縮率 (`H10`)**：無參數 `gz_ratio_a` Kruskal **`H=202.72`**（`p=9.54e-45`），`min_sent_NCD` `H=23.89`（`p=6.48e-6`，Dev `H=10.4`）。
+  - **代名詞與冗長比例 (`H7`, `H14`)**：`they_rate` (`H=102.60`) 與 `filibuster_ratio = len_a / len_iq`（`H=148.54`，`Non-Reply` 均值 `3.92` vs `Clear` `7.08`）皆具高度區辨力。
+  - **同回合子題詞彙競爭 (`H12`)**：在 `strict_mixed` 事後切片等權重去平手中，詞彙重疊度較高之子題 `Clear Reply` 達 **51.54%** vs 較低者 **32.26%**（Train `n=357` 回合；Dev `n=32` 為 **60.42%** vs **28.12%**）。
+  - **九類標註分歧歸因 (`H15`)**：Dev 原始 9 類標註分歧回合（`183/308`）之回答平均長度為 **377.4 詞**，顯著長於三人全同意回合的 **270.6 詞**（`p=0.00075`）。
+- **需保留或降級之假說限制**：`H1`（回答含 `?`）在 Dev 方向反轉（`3.64%` vs `9.60%`）；`H6`（Monroe Log-Odds 顯著詞）僅作描述性探索（無正式檢定）；`H11`（首因效應）在修正同分順序為字面唯一定位子集（`n=327`）後僅差 `+3.36` pp（95% CI `[-2.64, +9.62]`），未達顯著；`H13`（總統/標註者風格差異）僅作資料診斷，建模時嚴格排除。
+- **L0–L4 特徵階梯基準（URL 5-Fold OOF）**：
+  - 純延伸特徵（無 TF-IDF、無神經網路）`L2_NowDongZoo_LGBM` 達 **0.5356** OOF / **0.4956** Dev。
+  - 結合多視角詞袋（問題詞+字元 n-gram、回答首尾 20 詞）與三大類等權 `9→3` 投影之 `L3b_MultiViewTFIDF+Zoo_LR9to3` 達 **0.5509** OOF（較階梯基準 `+0.0416`, 95% CI `[+0.0196, +0.0634]`）與 **0.5225** Dev。
+  - 巢狀同回合兄弟比對 `L4_Nested_TurnSiblingBlend` 雖將 `strict_mixed` 全對拉高至 **58/416**（Dev `6/37`），但誤分歧亦升至 `147/480`，顯示「該不該分開判（Divergence Gate）」與「哪一題答得比較好（Pairwise Ranking）」必須拆開設計。
+
+
+## 七、期末專題定位與 2×2 實驗路線圖（A/B/C/D）
 
 **專題主線定位**：<i>Subquestion-Aware Political Evasion Detection（政治人物迴避偵測中的子問題辨識能力）</i>——核心研究問題為「能否讓模型在面對同一段回答時，更準確地辨別哪些子問題有被回答，同時避免對原本應該同標的子問題過度區分？」。
 
