@@ -10,6 +10,7 @@ outputs/gpu/embeddings_*.npy
 outputs/**/*.npy
 outputs/**/*.npz
 outputs/error_mining/local_cache/
+outputs/phase5_llm/local_cache/
 
 # Python caches & notebooks
 __pycache__/

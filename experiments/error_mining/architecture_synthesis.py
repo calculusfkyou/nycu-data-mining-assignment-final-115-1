@@ -35,16 +35,29 @@ def main() -> None:
     # Turn Oracle gap on Train strict_mixed
     tm_tr = tab[(tab["split"] == "train_oof") & (tab["pool"] == "Internal_Base9") & (tab["subset"] == "strict_mixed")].iloc[0]
 
-    # Routing at 25% & 50% (ensemble_raw -> cse_uoi_s2, interpretable_combo)
+    # Routing at 25% & 50% (ensemble_raw -> cse_uoi_s2, high_entropy & semantic_collision tie-averaged)
     def _rc(pol, b):
         sub = rc[(rc["anchor"] == "ensemble_raw") & (rc["llm"] == "cse_uoi_s2") & (rc["level"] == "row") &
                  (rc["policy"] == pol) & (rc["budget_target"] == b)]
         return sub.iloc[0] if len(sub) else None
 
-    r25 = _rc("interpretable_combo", 0.25)
-    r50 = _rc("interpretable_combo", 0.50)
-    r25_str = f"F1={r25['macro_f1']:.4f}, net={int(r25['net_benefit']):+d}" if r25 is not None else "N/A"
-    r50_str = f"F1={r50['macro_f1']:.4f}, net={int(r50['net_benefit']):+d}" if r50 is not None else "N/A"
+    r25_ent = _rc("high_entropy", 0.25)
+    r25_col = _rc("semantic_collision", 0.25)
+    r50_ent = _rc("high_entropy", 0.50)
+    r25_str = (
+        f"high_entropy F1={r25_ent['macro_f1']:.4f} (net={r25_ent['net_benefit']:+.1f}); "
+        f"semantic_collision tie-avg net={r25_col['net_benefit']:+.2f} [{r25_col['net_benefit_ci95_lo']:.1f},{r25_col['net_benefit_ci95_hi']:.1f}]"
+        if (r25_ent is not None and r25_col is not None) else "N/A"
+    )
+    r50_str = f"high_entropy F1={r50_ent['macro_f1']:.4f} (net={r50_ent['net_benefit']:+.1f})" if r50_ent is not None else "N/A"
+
+    # Load exact unanimous-wrong breakdown
+    uw_df = pd.read_csv(OUT_DIR / "oracle_unanimous_wrong_breakdown.csv")
+    uw_308 = uw_df[uw_df["eval_subset"] == "dev_all_308"].set_index("metric")
+    cse_alone_uw = int(uw_308.loc["cse_uoi_s2_alone", "count"])
+    clac_alone_uw = int(uw_308.loc["clac_prompt_ens_alone", "count"])
+    union2_uw = int(uw_308.loc["cse_s2_or_clac_p_all", "count"])
+    cse_cov_b9 = int(uw_308.loc["cse_uoi_s2_rescues_covered_by_base9", "count"])
 
     two_agr = par[par["policy"] == "TwoLLM_Agree_Else_EnsRaw"].iloc[0]
     maj3 = par[par["policy"] == "Majority_Vote_EnsRaw_CSE2_CLaCPrompt"].iloc[0]
@@ -54,7 +67,7 @@ def main() -> None:
             architecture="Arch_A_Direct_LLM",
             name="Direct LLM Classifier (3-class or 9->3)",
             target_failure_modes="Implicit answer, missing temporal/num/commitment, rhetorical deflection",
-            supporting_empirical_evidence=f"Dev CSE-UOI S2 F1=0.8100 (+{e_cse['net_rows']} net vs EnsRaw); CLaC Prompt F1=0.7815 (+{e_clac['net_rows']} net); rescues {n_llm_only}/21 All-9-wrong Dev rows",
+            supporting_empirical_evidence=f"Dev CSE-UOI S2 F1=0.8100 (+{int(e_cse['net_rows'])} net vs EnsRaw; {cse_cov_b9}/77 rescues already in Base-9); CLaC-P F1=0.7815 (+{int(e_clac['net_rows'])} net). All-9-wrong (n=21): CSE-S2 alone={cse_alone_uw}, CLaC-P alone={clac_alone_uw}, union={union2_uw}, 8-LLM pool excl CLaC-Enc={n_llm_only}",
             addressable_sample_count=f"Dev: {int(e_cse['potential_llm_rescue'])} rescues vs EnsRaw ({n_llm_only} LLM-only)",
             potential_benefit=f"High Macro-F1 (+{e_cse['f1_diff_ext_minus_int']:.4f} vs EnsRaw on Dev)",
             potential_damage=f"Harms {int(e_cse['potential_llm_harm'])} Dev rows EnsRaw got right; collapses StrictMixed (15/19 failed constant on S2)",
@@ -71,8 +84,8 @@ def main() -> None:
         dict(
             architecture="Arch_B_Selective_Cascade",
             name="Selective LLM Cascade (ML/Encoder -> LLM on hard rows)",
-            target_failure_modes="Low-confidence, high Base-9 JSD, hard question types",
-            supporting_empirical_evidence=f"At 25% budget ({r25_str}), 50% budget ({r50_str}); captures majority of net rescues at fraction of calls",
+            target_failure_modes="Low Expected Net Utility U(x)=P(rescue|x)-P(harm|x) gating: high entropy, Base-9 disagreement, semantic collision",
+            supporting_empirical_evidence=f"At 25% budget ({r25_str}), 50% budget ({r50_str}); captures ~57% of full-LLM F1 gain at 25% calls",
             addressable_sample_count="Configurable 10%-50% of samples",
             potential_benefit="Strong cost-efficiency (higher gain per 100 LLM calls than 100% direct)",
             potential_damage="Risk of missing high-confidence All-9-wrong rows (8.9% rate when mean conf>=0.60!)",
@@ -83,7 +96,7 @@ def main() -> None:
             engineering_complexity="Low-Medium",
             scientific_contribution="Medium (cost-aware routing analysis)",
             leakage_risk="Low if router thresholds fit on URL CV (NOT Dev)",
-            recommended_ablation="Low-conf vs JSD vs Interpretable Combo at 10/25/50% budget",
+            recommended_ablation="Direct 3-class vs Joint-turn vs Evidence-based Joint vs Net-Utility U(x) Selective Cascade",
             priority="P1_High_CostEff",
         ),
         dict(

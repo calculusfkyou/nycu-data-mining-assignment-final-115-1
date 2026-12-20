@@ -1,0 +1,33 @@
+eval_subset,n_rows,category,metric,count,denom,pct_of_denom,note
+dev_all_308,308,base9_unanimous_wrong_breakdown,unanimous_wrong_base9_total,21,21,1.0,Base-9 (3 ML + 6 Neural) all wrong
+dev_all_308,308,base9_unanimous_wrong_breakdown,cse_uoi_s2_alone,14,21,0.6667,Single external system: CSE-UOI Stage 2
+dev_all_308,308,base9_unanimous_wrong_breakdown,clac_prompt_ens_alone,14,21,0.6667,Single external system: CLaC Prompt Ensemble
+dev_all_308,308,base9_unanimous_wrong_breakdown,cse_s2_or_clac_p_all,16,21,0.7619,Union of CSE-UOI S2 and CLaC Prompt (incl. CLaC-Enc overlap)
+dev_all_308,308,base9_unanimous_wrong_breakdown,cse_s2_or_clac_p_excl_clac_enc,15,21,0.7143,Union of CSE-UOI S2 and CLaC Prompt (excl. CLaC-Enc)
+dev_all_308,308,base9_unanimous_wrong_breakdown,clac_encoder_ens,1,21,0.0476,External non-LLM encoder: CLaC Encoder Ensemble
+dev_all_308,308,base9_unanimous_wrong_breakdown,ext_5_indiv_llms_all,17,21,0.8095,"5 individual LLMs (Grok, Gemini-CSE, GPT-5, Gemini3-F, Qwen3-235B)"
+dev_all_308,308,base9_unanimous_wrong_breakdown,ext_all8_llms_all,17,21,0.8095,All 8 external LLM systems (incl. CLaC-Enc overlap)
+dev_all_308,308,base9_unanimous_wrong_breakdown,ext_all8_llms_excl_clac_enc,16,21,0.7619,All 8 external LLM systems excluding CLaC-Enc
+dev_all_308,308,base9_unanimous_wrong_breakdown,unresolved_by_all_systems,4,21,0.1905,Base-9 + CLaC-Enc + all 8 external LLMs wrong
+dev_all_308,308,cse_uoi_s2_rescues_vs_ensemble_raw,cse_uoi_s2_total_rescues,77,108,0.713,Total rows where ensemble_raw is wrong and external LLM is correct
+dev_all_308,308,cse_uoi_s2_rescues_vs_ensemble_raw,cse_uoi_s2_rescues_covered_by_base9,63,77,0.8182,At least 1 of Internal Base-9 already knew the right answer (Judge/Selection role)
+dev_all_308,308,cse_uoi_s2_rescues_vs_ensemble_raw,cse_uoi_s2_rescues_outside_base9,14,77,0.1818,All 9 Internal Base models failed (Pure Expert reasoning role)
+dev_all_308,308,clac_prompt_ens_rescues_vs_ensemble_raw,clac_prompt_ens_total_rescues,77,108,0.713,Total rows where ensemble_raw is wrong and external LLM is correct
+dev_all_308,308,clac_prompt_ens_rescues_vs_ensemble_raw,clac_prompt_ens_rescues_covered_by_base9,63,77,0.8182,At least 1 of Internal Base-9 already knew the right answer (Judge/Selection role)
+dev_all_308,308,clac_prompt_ens_rescues_vs_ensemble_raw,clac_prompt_ens_rescues_outside_base9,14,77,0.1818,All 9 Internal Base models failed (Pure Expert reasoning role)
+dev_disjoint_190,190,base9_unanimous_wrong_breakdown,unanimous_wrong_base9_total,9,9,1.0,Base-9 (3 ML + 6 Neural) all wrong
+dev_disjoint_190,190,base9_unanimous_wrong_breakdown,cse_uoi_s2_alone,5,9,0.5556,Single external system: CSE-UOI Stage 2
+dev_disjoint_190,190,base9_unanimous_wrong_breakdown,clac_prompt_ens_alone,7,9,0.7778,Single external system: CLaC Prompt Ensemble
+dev_disjoint_190,190,base9_unanimous_wrong_breakdown,cse_s2_or_clac_p_all,7,9,0.7778,Union of CSE-UOI S2 and CLaC Prompt (incl. CLaC-Enc overlap)
+dev_disjoint_190,190,base9_unanimous_wrong_breakdown,cse_s2_or_clac_p_excl_clac_enc,7,9,0.7778,Union of CSE-UOI S2 and CLaC Prompt (excl. CLaC-Enc)
+dev_disjoint_190,190,base9_unanimous_wrong_breakdown,clac_encoder_ens,0,9,0.0,External non-LLM encoder: CLaC Encoder Ensemble
+dev_disjoint_190,190,base9_unanimous_wrong_breakdown,ext_5_indiv_llms_all,8,9,0.8889,"5 individual LLMs (Grok, Gemini-CSE, GPT-5, Gemini3-F, Qwen3-235B)"
+dev_disjoint_190,190,base9_unanimous_wrong_breakdown,ext_all8_llms_all,8,9,0.8889,All 8 external LLM systems (incl. CLaC-Enc overlap)
+dev_disjoint_190,190,base9_unanimous_wrong_breakdown,ext_all8_llms_excl_clac_enc,8,9,0.8889,All 8 external LLM systems excluding CLaC-Enc
+dev_disjoint_190,190,base9_unanimous_wrong_breakdown,unresolved_by_all_systems,1,9,0.1111,Base-9 + CLaC-Enc + all 8 external LLMs wrong
+dev_disjoint_190,190,cse_uoi_s2_rescues_vs_ensemble_raw,cse_uoi_s2_total_rescues,44,65,0.6769,Total rows where ensemble_raw is wrong and external LLM is correct
+dev_disjoint_190,190,cse_uoi_s2_rescues_vs_ensemble_raw,cse_uoi_s2_rescues_covered_by_base9,39,44,0.8864,At least 1 of Internal Base-9 already knew the right answer (Judge/Selection role)
+dev_disjoint_190,190,cse_uoi_s2_rescues_vs_ensemble_raw,cse_uoi_s2_rescues_outside_base9,5,44,0.1136,All 9 Internal Base models failed (Pure Expert reasoning role)
+dev_disjoint_190,190,clac_prompt_ens_rescues_vs_ensemble_raw,clac_prompt_ens_total_rescues,46,65,0.7077,Total rows where ensemble_raw is wrong and external LLM is correct
+dev_disjoint_190,190,clac_prompt_ens_rescues_vs_ensemble_raw,clac_prompt_ens_rescues_covered_by_base9,39,46,0.8478,At least 1 of Internal Base-9 already knew the right answer (Judge/Selection role)
+dev_disjoint_190,190,clac_prompt_ens_rescues_vs_ensemble_raw,clac_prompt_ens_rescues_outside_base9,7,46,0.1522,All 9 Internal Base models failed (Pure Expert reasoning role)

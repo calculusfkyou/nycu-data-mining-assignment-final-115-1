@@ -36,7 +36,7 @@
 | **3. 最適合期末專題時程的架構** | **Arch B（Selective Cascade）＋ Arch D（Multi-Q Joint）** | 兩者皆可在 1–2 天內完成、無需全量重訓 5-fold Neural 模型，結果直觀適合簡報。 |
 | **4. 最有機會提升 Macro-F1 的架構** | **Arch I（LLM 蒸餾 DeBERTa-v3）或 Arch X（全開聯合模式）** | 蒸餾可將 ~0.78–0.81 LLM 語意判準內化至本地 Cross-Encoder，搭配 `L3b` + 9→3 投影穩定拉高整體 F1。 |
 | **5. 最能改善 `StrictMixed` 的架構** | **Arch D（Sibling-Aware Joint Turn Reasoning）** | 讓模型一次看到全部兄弟子題與同一段回答，直接解除獨立預測導致的 `15/19`（`CSE-S2`）與 `95%`（`CE3`）同判坍縮。 |
-| **6. 最具成本效率的架構** | **Arch B（`low_confidence` + `turn_best_sent_collision` 路由）** | 僅 10% 呼叫即可取得 `+41.9 net / 100 calls`；`turn_best_sent_collision` Top-25% 達 **27 救回 : 1 退步**。 |
+| **6. 最具成本效率的架構** | **Arch B（預期淨收益 $U(x)$ 路由：`entropy` + `turn_best_sent_collision`）** | 25% 預算下，`high_entropy` 達 **`0.7149` (`26R/2H`)**；`turn_best_sent_collision`（1,000 次破同分）淨 `+23.09 [20.0, 26.0]`，且在 Disjoint-190 改錯風險最低（`harm_auroc=0.3587`）。 |
 
 ---
 
@@ -44,21 +44,22 @@
 
 ```mermaid
 flowchart TD
-    A["Input Turn: (interview_question, interview_answer, sub-questions[])"] --> B["Layer 1 (Fast Local Base Ensemble, Zero LLM)<br/>L3b LR9to3 + RoBERTa CE3 + DeBERTa Pair + L2 LGBM + RoBERTa Ev-Pair"]
-    B --> C["Observable Structure Split (Label-Free)"]
-    C -->|"StrictMultiQ (turn_size >= 2, no repeats)"| D["Check BGE turn_best_sent_collision<br/>OR Base-9 disagreement / low margin"]
-    C -->|"TrueSingleQ / RepeatSubQ"| E["Check Calibrated low_confidence<br/>OR Base-9 vote entropy / JSD"]
-    D -->|"Easy & Consensus"| F["Keep Local Ensemble Prediction<br/>(Optional SoftShrink / L3b+Pair calibration)"]
-    D -->|"Hard / Collision / Sub-Q Risk"| G["Arch D: Sibling-Aware Joint LLM Call<br/>(1 call per turn: ALL sub-Qs + answer)"]
-    E -->|"High Conf & Consensus"| F
-    E -->|"Uncertain / High Entropy"| H["Single-Q Structured LLM Call<br/>(9->3 + missing info + evidence span)"]
-    G --> I["Structured JSON Output per Sub-Q:<br/>evidence_span, requested_vs_provided, missing_slot, 9->3 label"]
-    H --> I
-    I --> J{"Conflict Check:<br/>Internal vs LLM Strongly Contradict?"}
-    J -->|"Agree / Low Internal Conf"| K["Final Prediction (Adopt LLM / Calibrated Merge)"]
-    J -->|"Strong Conflict (e.g. High-Conf CR vs Amb)"| L["Arch F: Secondary Blind LLM Arbitrator<br/>(only ~10-15% of total turns)"]
-    L --> K
+    A["原始訪談與所有子問題<br/>(interview_question, interview_answer, sub-Qs)"] --> B["既有 ML 與 Neural 模型群<br/>(Base-9: L2/L3a/L3b + RoBERTa/DeBERTa + Ensemble Raw)"]
+    B --> C["信心與模型分歧分析<br/>(entropy, inv_max_prob, b9_vote_entropy,<br/>b9_disagreement_rate, turn_best_sent_collision)"]
+    C --> D{"是否值得介入？<br/>預期淨收益 U(x) = P(rescue|x) − P(harm|x)"}
+    D -->|"低預期收益"| E["保留原本預測<br/>(Zero LLM Cost)"]
+    D -->|"高預期收益"| F["LLM 聯合閱讀整個回合<br/>(1 call per turn: ALL sub-Qs + answer)"]
+    F --> G1["辨識各子題要求的資訊<br/>(requested_info)"]
+    F --> G2["擷取各子題對應的回答證據<br/>(verbatim answer_evidence_quote)"]
+    G1 --> H["逐題判斷證據是否充分<br/>(missing_info & Sufficient/Partial/Missing/Refused)"]
+    G2 --> H
+    H --> I["最終裁決 (Final Arbitration)<br/>9-class → 3-class + 衝突檢核"]
+    B -.->|"Skip Connection:<br/>校準機率、票數與分歧摘要"| I
+    E --> J["最終輸出"]
+    I --> J
 ```
+
+> **完整 Phase 5 執行藍圖**：請見新增的 [CLARITY_Phase5_LLM_Intervention_Design.md](./CLARITY_Phase5_LLM_Intervention_Design.md) 與乾跑驗證腳本 [experiments/phase5_llm/](../experiments/phase5_llm/README.md)（固定 `qwen3.5-9b` Backbone，強制同步回報 Dev 308 ＋ Disjoint-190）。
 
 ---
 

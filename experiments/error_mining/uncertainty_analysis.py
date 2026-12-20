@@ -11,6 +11,7 @@ from common_em import (
     LOCAL_CACHE_DIR,
     OUT_DIR,
     SUBQ_OUT_DIR,
+    compute_net_utility_metrics,
     ensure_dirs,
 )
 
@@ -82,42 +83,27 @@ def eval_error_signal(score: np.ndarray, err: np.ndarray, name: str, split: str,
     return rec
 
 
-def eval_rescue_signal(score: np.ndarray, outcome: np.ndarray, name: str, llm_name: str, anchor: str) -> dict:
-    """outcome: +1 = rescue (int wrong, LLM right), 0 = neutral, -1 = regression (int right, LLM wrong)."""
-    valid = np.isfinite(score)
-    s = score[valid]
-    o = outcome[valid].astype(int)
-    n = len(o)
-    is_resc = (o == 1).astype(int)
-    is_reg = (o == -1).astype(int)
-    auroc_r = float(roc_auc_score(is_resc, s)) if len(set(is_resc)) > 1 and len(set(s)) > 1 else np.nan
-    # Rank correlation (Spearman) with net outcome {-1, 0, +1}
-    from scipy.stats import spearmanr
-    rho = float(spearmanr(s, o).statistic) if len(set(s)) > 1 else np.nan
-
-    order = np.argsort(-s)
-    o_ord = o[order]
-    rec = {
+def eval_rescue_signal(
+    score: np.ndarray,
+    outcome: np.ndarray,
+    name: str,
+    llm_name: str,
+    anchor: str,
+    eval_subset: str = "dev_all_308",
+    n_trials: int = 1000,
+    seed: int = 2026,
+) -> dict:
+    """outcome: +1 = rescue (int wrong, LLM right), 0 = neutral, -1 = regression (int right, LLM wrong).
+    Evaluates Expected Net Utility U(x) = P(rescue|x) - P(harm|x) with 1,000-trial random tie-breaking.
+    """
+    metrics = compute_net_utility_metrics(score, outcome, n_trials=n_trials, seed=seed, pcts=(10, 25, 50))
+    return {
+        "eval_subset": eval_subset,
         "anchor": anchor,
         "llm": llm_name,
         "signal": name,
-        "n": n,
-        "rescue_auroc": round(auroc_r, 4) if pd.notna(auroc_r) else np.nan,
-        "net_outcome_spearman": round(rho, 4) if pd.notna(rho) else np.nan,
-        "base_rescue_rate": round(float(is_resc.mean()), 4),
-        "base_reg_rate": round(float(is_reg.mean()), 4),
-        "base_net_rate": round(float(o.mean()), 4),
+        **metrics,
     }
-    for pct in [10, 25, 50]:
-        k = max(1, int(round(n * pct / 100.0)))
-        sub = o_ord[:k]
-        r_cnt = int((sub == 1).sum())
-        h_cnt = int((sub == -1).sum())
-        rec[f"top{pct}_rescue_n"] = r_cnt
-        rec[f"top{pct}_reg_n"] = h_cnt
-        rec[f"top{pct}_net_n"] = r_cnt - h_cnt
-        rec[f"top{pct}_net_per_call"] = round((r_cnt - h_cnt) / k, 4)
-    return rec
 
 
 def build_inference_signals(df: pd.DataFrame, sem_df: pd.DataFrame, qt_df: pd.DataFrame, anchor: str) -> dict[str, np.ndarray]:
@@ -227,17 +213,25 @@ def main() -> None:
                 err_rows.append(eval_error_signal(sval, aw_tr, sname, "train_oof", "b9_unanimous_wrong"))
     pd.DataFrame(err_rows).to_csv(OUT_DIR / "error_predictability.csv", index=False)
 
-    # I3: LLM Rescue Predictability (Dev 308)
+    # I3: Expected Net Utility U(x) = P(rescue|x) - P(harm|x) Predictability (Dev 308 & Disjoint-190)
+    tr_urls = set(tr["url_key"].unique())
+    disj_mask = ~dv["url_key"].isin(tr_urls).to_numpy(bool)
     resc_rows = []
-    for anchor in ["ensemble_raw", "struct_routed_3route"]:
-        sigs_dv = build_inference_signals(dv, sem_dv, qt_dv, anchor)
-        c_int = dv[f"corr__{anchor}"].to_numpy(bool)
-        for llm in ["cse_uoi_s2", "clac_prompt_ens"]:
-            c_llm = dv[f"corr__{llm}"].to_numpy(bool)
-            # +1 rescue, 0 neutral, -1 regression
-            outcome = np.where((~c_int) & c_llm, 1, np.where(c_int & (~c_llm), -1, 0))
-            for sname, sval in sigs_dv.items():
-                resc_rows.append(eval_rescue_signal(sval, outcome, sname, llm, anchor))
+    for eval_subset, sub_idx in [("dev_all_308", np.arange(len(dv))), ("dev_disjoint_190", np.flatnonzero(disj_mask))]:
+        dv_sub = dv.iloc[sub_idx].reset_index(drop=True)
+        sem_sub = sem_dv.iloc[sub_idx].reset_index(drop=True)
+        qt_sub = qt_dv.iloc[sub_idx].reset_index(drop=True)
+        for anchor in ["ensemble_raw", "struct_routed_3route"]:
+            sigs_sub = build_inference_signals(dv_sub, sem_sub, qt_sub, anchor)
+            c_int = dv_sub[f"corr__{anchor}"].to_numpy(bool)
+            for llm in ["cse_uoi_s2", "clac_prompt_ens"]:
+                c_llm = dv_sub[f"corr__{llm}"].to_numpy(bool)
+                # +1 rescue, 0 neutral, -1 regression
+                outcome = np.where((~c_int) & c_llm, 1, np.where(c_int & (~c_llm), -1, 0))
+                for sname, sval in sigs_sub.items():
+                    resc_rows.append(
+                        eval_rescue_signal(sval, outcome, sname, llm, anchor, eval_subset=eval_subset, n_trials=1000, seed=2026)
+                    )
     resc_df = pd.DataFrame(resc_rows)
     resc_df.to_csv(OUT_DIR / "rescue_predictability.csv", index=False)
 
@@ -248,10 +242,14 @@ def main() -> None:
     print(edf[(edf["split"] == "train_oof") & (edf["target"] == "err__ensemble_raw")].sort_values("auroc", ascending=False)[
         ["signal", "auroc", "auprc", "top20_precision", "top20_capture", "top20_lift"]
     ].head(10).to_string(index=False))
-    print("\n=== I3: TOP LLM RESCUE SIGNALS (DEV, ENSEMBLE_RAW -> CSE_UOI_S2) ===")
-    print(resc_df[(resc_df["anchor"] == "ensemble_raw") & (resc_df["llm"] == "cse_uoi_s2")].sort_values("rescue_auroc", ascending=False)[
-        ["signal", "rescue_auroc", "net_outcome_spearman", "top25_rescue_n", "top25_reg_n", "top25_net_n", "top25_net_per_call"]
-    ].head(10).to_string(index=False))
+    print("\n=== I3: NET UTILITY SIGNALS (DEV ALL 308, ENSEMBLE_RAW -> CSE_UOI_S2) ===")
+    print(resc_df[(resc_df["eval_subset"] == "dev_all_308") & (resc_df["anchor"] == "ensemble_raw") & (resc_df["llm"] == "cse_uoi_s2")].sort_values("top25_net_mean", ascending=False)[
+        ["signal", "rescue_auroc", "regression_auroc", "utility_auroc_gap", "qini_auuc", "top25_n_tied", "top25_rescue_mean", "top25_reg_mean", "top25_net_mean", "top25_net_ci95_lo", "top25_net_ci95_hi"]
+    ].head(12).to_string(index=False))
+    print("\n=== I3: NET UTILITY SIGNALS (DEV DISJOINT-190, ENSEMBLE_RAW -> CSE_UOI_S2) ===")
+    print(resc_df[(resc_df["eval_subset"] == "dev_disjoint_190") & (resc_df["anchor"] == "ensemble_raw") & (resc_df["llm"] == "cse_uoi_s2")].sort_values("top25_net_mean", ascending=False)[
+        ["signal", "rescue_auroc", "regression_auroc", "utility_auroc_gap", "qini_auuc", "top25_net_mean", "top25_net_ci95_lo", "top25_net_ci95_hi"]
+    ].head(8).to_string(index=False))
 
 
 if __name__ == "__main__":

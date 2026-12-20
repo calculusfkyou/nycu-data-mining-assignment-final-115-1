@@ -483,3 +483,402 @@ def wilson_ci(k: int, n: int, z: float = 1.95996) -> tuple[float, float]:
     center = (p + z * z / (2.0 * n)) / den
     half = z * math.sqrt((p * (1.0 - p) + z * z / (4.0 * n)) / n) / den
     return (max(0.0, center - half), min(1.0, center + half))
+
+
+def _tie_split_indices(score: np.ndarray, k: int) -> tuple[np.ndarray, np.ndarray, int, bool]:
+    """Split indices at top-k cutoff into strictly-above and tied-at-cutoff sets."""
+    s = np.asarray(score, dtype=np.float64)
+    n = len(s)
+    assert 0 < k <= n, f"Invalid k={k} for n={n}"
+    cutoff = float(np.sort(s)[::-1][k - 1])
+    above_idx = np.flatnonzero(s > cutoff)
+    tie_idx = np.flatnonzero(s == cutoff)
+    need_from_tie = k - len(above_idx)
+    has_tie_ambiguity = (len(tie_idx) > 1) and (0 < need_from_tie < len(tie_idx))
+    return above_idx, tie_idx, need_from_tie, has_tie_ambiguity
+
+
+def eval_topk_tie_aware(
+    score: np.ndarray,
+    outcome: np.ndarray,
+    k: int,
+    n_trials: int = 1000,
+    seed: int = 2026,
+) -> dict:
+    """Evaluate top-k rescue/regression/net outcome with random tie-breaking at cutoff k."""
+    s = np.asarray(score, dtype=np.float64)
+    o = np.asarray(outcome, dtype=int)
+    n = len(s)
+    k = max(1, min(int(k), n))
+    above_idx, tie_idx, need_from_tie, has_tie_ambiguity = _tie_split_indices(s, k)
+    n_strict_above = int(len(above_idx))
+    n_tied_at_cut = int(len(tie_idx))
+
+    if not has_tie_ambiguity:
+        if need_from_tie > 0:
+            sel = np.concatenate([above_idx, tie_idx[:need_from_tie]])
+        else:
+            sel = above_idx[:k]
+        r = float((o[sel] == 1).sum())
+        h = float((o[sel] == -1).sum())
+        net = r - h
+        return {
+            "k": k,
+            "n_strict_above": n_strict_above,
+            "n_tied_at_cut": n_tied_at_cut,
+            "need_from_tie": int(need_from_tie),
+            "has_tie_ambiguity": False,
+            "n_trials_used": 1,
+            "rescue_mean": r,
+            "rescue_ci95_lo": r,
+            "rescue_ci95_hi": r,
+            "reg_mean": h,
+            "reg_ci95_lo": h,
+            "reg_ci95_hi": h,
+            "net_mean": net,
+            "net_std": 0.0,
+            "net_ci95_lo": net,
+            "net_ci95_hi": net,
+            "utility_per_call": net / k,
+        }
+
+    rng = np.random.default_rng(seed)
+    base_r = int((o[above_idx] == 1).sum())
+    base_h = int((o[above_idx] == -1).sum())
+    rescs = np.empty(n_trials, dtype=np.float64)
+    regs = np.empty(n_trials, dtype=np.float64)
+    for t in range(n_trials):
+        picked = rng.choice(tie_idx, size=need_from_tie, replace=False)
+        op = o[picked]
+        rescs[t] = base_r + int((op == 1).sum())
+        regs[t] = base_h + int((op == -1).sum())
+    nets = rescs - regs
+    return {
+        "k": k,
+        "n_strict_above": n_strict_above,
+        "n_tied_at_cut": n_tied_at_cut,
+        "need_from_tie": int(need_from_tie),
+        "has_tie_ambiguity": True,
+        "n_trials_used": int(n_trials),
+        "rescue_mean": float(rescs.mean()),
+        "rescue_ci95_lo": float(np.percentile(rescs, 2.5)),
+        "rescue_ci95_hi": float(np.percentile(rescs, 97.5)),
+        "reg_mean": float(regs.mean()),
+        "reg_ci95_lo": float(np.percentile(regs, 2.5)),
+        "reg_ci95_hi": float(np.percentile(regs, 97.5)),
+        "net_mean": float(nets.mean()),
+        "net_std": float(nets.std(ddof=0)),
+        "net_ci95_lo": float(np.percentile(nets, 2.5)),
+        "net_ci95_hi": float(np.percentile(nets, 97.5)),
+        "utility_per_call": float(nets.mean() / k),
+    }
+
+
+def compute_qini_auuc(score: np.ndarray, outcome: np.ndarray) -> float:
+    """Exact tie-invariant normalized Area Under Net Utility Curve (uplift above random diagonal)."""
+    s = np.asarray(score, dtype=np.float64)
+    o = np.asarray(outcome, dtype=np.float64)
+    n = len(s)
+    if n == 0:
+        return float("nan")
+    uniq_desc = np.sort(np.unique(s))[::-1]
+    exp_u = np.empty(n, dtype=np.float64)
+    pos = 0
+    for val in uniq_desc:
+        m = (s == val)
+        cnt = int(m.sum())
+        exp_u[pos:pos + cnt] = o[m].sum() / cnt
+        pos += cnt
+    cum_u = np.cumsum(exp_u)
+    rand_u = (np.arange(1, n + 1, dtype=np.float64) / n) * o.sum()
+    return float(np.mean(cum_u - rand_u) / max(n, 1))
+
+
+def compute_trinary_c_index(score: np.ndarray, outcome: np.ndarray) -> float:
+    """Exact pairwise concordance over all pairs (i, j) with outcome[i] > outcome[j] in {-1, 0, +1}."""
+    s = np.asarray(score, dtype=np.float64)
+    o = np.asarray(outcome, dtype=int)
+    concord = 0.0
+    total = 0.0
+    for hi_val, lo_val in [(1, 0), (1, -1), (0, -1)]:
+        sh = s[o == hi_val]
+        sl = s[o == lo_val]
+        if len(sh) == 0 or len(sl) == 0:
+            continue
+        diff = sh[:, None] - sl[None, :]
+        concord += float((diff > 0).sum() + 0.5 * (diff == 0).sum())
+        total += float(len(sh) * len(sl))
+    return float(concord / total) if total > 0 else float("nan")
+
+
+def compute_net_utility_metrics(
+    score: np.ndarray,
+    outcome: np.ndarray,
+    n_trials: int = 1000,
+    seed: int = 2026,
+    pcts: tuple[int, ...] = (10, 25, 50),
+) -> dict:
+    """Compute full Expected Net Utility U(x) = P(rescue|x) - P(harm|x) diagnostics."""
+    from scipy.stats import spearmanr
+    from sklearn.metrics import roc_auc_score
+
+    valid = np.isfinite(score)
+    s = np.asarray(score, dtype=np.float64)[valid]
+    o = np.asarray(outcome, dtype=int)[valid]
+    n = len(o)
+    is_resc = (o == 1).astype(int)
+    is_reg = (o == -1).astype(int)
+    has_var_s = len(np.unique(s)) > 1
+
+    r_auc = float(roc_auc_score(is_resc, s)) if (len(np.unique(is_resc)) > 1 and has_var_s) else float("nan")
+    h_auc = float(roc_auc_score(is_reg, s)) if (len(np.unique(is_reg)) > 1 and has_var_s) else float("nan")
+    u_gap = (r_auc - h_auc) if (np.isfinite(r_auc) and np.isfinite(h_auc)) else float("nan")
+
+    nz = o != 0
+    if nz.sum() > 0 and len(np.unique(o[nz])) > 1 and len(np.unique(s[nz])) > 1:
+        rvh_auc = float(roc_auc_score((o[nz] == 1).astype(int), s[nz]))
+    else:
+        rvh_auc = float("nan")
+
+    c_idx = compute_trinary_c_index(s, o) if n > 1 else float("nan")
+    rho = float(spearmanr(s, o).statistic) if (has_var_s and len(np.unique(o)) > 1) else float("nan")
+    qini = compute_qini_auuc(s, o)
+
+    rec = {
+        "n": n,
+        "rescue_auroc": round(r_auc, 4) if np.isfinite(r_auc) else np.nan,
+        "regression_auroc": round(h_auc, 4) if np.isfinite(h_auc) else np.nan,
+        "utility_auroc_gap": round(u_gap, 4) if np.isfinite(u_gap) else np.nan,
+        "rescue_vs_harm_auroc": round(rvh_auc, 4) if np.isfinite(rvh_auc) else np.nan,
+        "trinary_c_index": round(c_idx, 4) if np.isfinite(c_idx) else np.nan,
+        "net_outcome_spearman": round(rho, 4) if np.isfinite(rho) else np.nan,
+        "qini_auuc": round(qini, 4) if np.isfinite(qini) else np.nan,
+        "base_rescue_rate": round(float(is_resc.mean()), 4),
+        "base_reg_rate": round(float(is_reg.mean()), 4),
+        "base_net_rate": round(float(o.mean()), 4),
+    }
+    for pct in pcts:
+        k = max(1, int(round(n * pct / 100.0)))
+        tk = eval_topk_tie_aware(s, o, k=k, n_trials=n_trials, seed=seed)
+        rec[f"top{pct}_k"] = tk["k"]
+        rec[f"top{pct}_n_tied"] = tk["n_tied_at_cut"]
+        rec[f"top{pct}_has_tie"] = tk["has_tie_ambiguity"]
+        rec[f"top{pct}_rescue_mean"] = round(tk["rescue_mean"], 4)
+        rec[f"top{pct}_reg_mean"] = round(tk["reg_mean"], 4)
+        rec[f"top{pct}_net_mean"] = round(tk["net_mean"], 4)
+        rec[f"top{pct}_net_ci95_lo"] = round(tk["net_ci95_lo"], 4)
+        rec[f"top{pct}_net_ci95_hi"] = round(tk["net_ci95_hi"], 4)
+        rec[f"top{pct}_utility_per_call"] = round(tk["utility_per_call"], 4)
+    return rec
+
+
+def eval_routing_row_tie_aware(
+    score: np.ndarray,
+    y: np.ndarray,
+    p_int: np.ndarray,
+    p_llm: np.ndarray,
+    df_tmp: pd.DataFrame,
+    dv_df: pd.DataFrame,
+    k: int,
+    n_trials: int = 1000,
+    seed: int = 2026,
+    prompt_overhead_tok: int = 220,
+) -> dict:
+    """Evaluate row-level top-k routing with the exact same RNG tie-break loop as eval_topk_tie_aware."""
+    s = np.asarray(score, dtype=np.float64)
+    y = np.asarray(y, dtype=int)
+    p_int = np.asarray(p_int, dtype=int)
+    p_llm = np.asarray(p_llm, dtype=int)
+    n = len(y)
+
+    # Precompute row token counts
+    q_words = dv_df["question"].astype(str).map(lambda t: len(t.split())).to_numpy(dtype=np.float64)
+    a_words = dv_df["interview_answer"].astype(str).map(lambda t: len(t.split())).to_numpy(dtype=np.float64)
+    row_tok_cost = (q_words + a_words) * 1.33 + prompt_overhead_tok
+
+    turn_ids = dv_df["turn_id"].to_numpy()
+    uniq_turns, turn_inv = np.unique(turn_ids, return_inverse=True)
+    turn_aw = np.zeros(len(uniq_turns), dtype=np.float64)
+    turn_qw = np.zeros(len(uniq_turns), dtype=np.float64)
+    np.add.at(turn_qw, turn_inv, q_words)
+    # answer is identical within a turn
+    _, first_idx = np.unique(turn_ids, return_index=True)
+    turn_aw = a_words[first_idx]
+    turn_tok_cost = (turn_aw + turn_qw) * 1.33 + prompt_overhead_tok
+
+    def _turn_tok_and_calls(mask: np.ndarray) -> tuple[float, float]:
+        if not mask.any():
+            return 0.0, 0.0
+        active_t = np.unique(turn_inv[mask])
+        return float(len(active_t)), float(turn_tok_cost[active_t].sum())
+
+    def _macro_f1_from_cm(cm: np.ndarray) -> tuple[float, float, float, float]:
+        tp = np.diagonal(cm)
+        fp = cm.sum(axis=0) - tp
+        fn = cm.sum(axis=1) - tp
+        den = 2.0 * tp + fp + fn
+        f1s = np.where(den > 0, 2.0 * tp / np.maximum(den, 1.0), 0.0)
+        return float(f1s.mean()), float(f1s[0]), float(f1s[1]), float(f1s[2])
+
+    c_int = (p_int == y)
+    c_llm = (p_llm == y)
+    is_resc = (~c_int) & c_llm
+    is_reg = c_int & (~c_llm)
+
+    if k <= 0:
+        pred = p_int
+        mb = mixed_turn_breakdown(df_tmp, pred, "strict_mixed")
+        sb = same_turn_breakdown(df_tmp, pred)
+        cm = np.zeros((3, 3), dtype=np.float64)
+        np.add.at(cm, (y, pred), 1.0)
+        mf1, f0, f1, f2 = _macro_f1_from_cm(cm)
+        return {
+            "routed_rows": 0, "actual_budget": 0.0,
+            "turn_joint_calls": 0.0, "est_tokens_row": 0.0, "est_tokens_turn_joint": 0.0,
+            "n_tied_at_cut": 0, "has_tie_ambiguity": False,
+            "macro_f1": mf1, "macro_f1_ci95_lo": mf1, "macro_f1_ci95_hi": mf1,
+            "accuracy": float(c_int.mean()), "f1_cr": f0, "f1_amb": f1, "f1_cnr": f2,
+            "mixed_exact": float(mb["exact"]), "same_exact": float(sb["same_exact"]),
+            "same_false_div": float(sb["same_false_div"]), "same_const_wrong": float(sb["same_const_wrong"]),
+            "rescue_count": 0.0, "regression_count": 0.0,
+            "net_benefit": 0.0, "net_benefit_ci95_lo": 0.0, "net_benefit_ci95_hi": 0.0,
+        }
+
+    k = min(int(k), n)
+    above_idx, tie_idx, need_from_tie, has_tie_ambiguity = _tie_split_indices(s, k)
+
+    # Precompute base confusion matrix (all internal) and per-row delta when switched to LLM
+    cm_base = np.zeros((3, 3), dtype=np.float64)
+    np.add.at(cm_base, (y, p_int), 1.0)
+
+    def _eval_single(sel: np.ndarray) -> tuple[float, float, float, float, float, float, float, float, float, float, float, float, float]:
+        mask = np.zeros(n, dtype=bool)
+        mask[sel] = True
+        pred = np.where(mask, p_llm, p_int)
+        cm = cm_base.copy()
+        np.add.at(cm, (y[sel], p_int[sel]), -1.0)
+        np.add.at(cm, (y[sel], p_llm[sel]), 1.0)
+        mf1, f0, f1, f2 = _macro_f1_from_cm(cm)
+        r = float(is_resc[sel].sum())
+        h = float(is_reg[sel].sum())
+        acc = float((c_int.sum() + r - h) / n)
+        mb = mixed_turn_breakdown(df_tmp, pred, "strict_mixed")
+        sb = same_turn_breakdown(df_tmp, pred)
+        t_calls, t_toks = _turn_tok_and_calls(mask)
+        r_toks = float(row_tok_cost[sel].sum())
+        return (mf1, f0, f1, f2, acc, r, h, float(mb["exact"]), float(sb["same_exact"]),
+                float(sb["same_false_div"]), float(sb["same_const_wrong"]), t_calls, t_toks + 0.0 * r_toks)
+
+    if not has_tie_ambiguity:
+        sel = np.concatenate([above_idx, tie_idx[:need_from_tie]]) if need_from_tie > 0 else above_idx[:k]
+        mask = np.zeros(n, dtype=bool)
+        mask[sel] = True
+        pred = np.where(mask, p_llm, p_int)
+        cm = cm_base.copy()
+        np.add.at(cm, (y[sel], p_int[sel]), -1.0)
+        np.add.at(cm, (y[sel], p_llm[sel]), 1.0)
+        mf1, f0, f1, f2 = _macro_f1_from_cm(cm)
+        r = float(is_resc[sel].sum())
+        h = float(is_reg[sel].sum())
+        net = r - h
+        acc = float((c_int.sum() + net) / n)
+        mb = mixed_turn_breakdown(df_tmp, pred, "strict_mixed")
+        sb = same_turn_breakdown(df_tmp, pred)
+        t_calls, t_toks = _turn_tok_and_calls(mask)
+        return {
+            "routed_rows": k, "actual_budget": k / n,
+            "turn_joint_calls": t_calls,
+            "est_tokens_row": float(row_tok_cost[sel].sum()),
+            "est_tokens_turn_joint": t_toks,
+            "n_tied_at_cut": int(len(tie_idx)), "has_tie_ambiguity": False,
+            "macro_f1": mf1, "macro_f1_ci95_lo": mf1, "macro_f1_ci95_hi": mf1,
+            "accuracy": acc, "f1_cr": f0, "f1_amb": f1, "f1_cnr": f2,
+            "mixed_exact": float(mb["exact"]), "same_exact": float(sb["same_exact"]),
+            "same_false_div": float(sb["same_false_div"]), "same_const_wrong": float(sb["same_const_wrong"]),
+            "rescue_count": r, "regression_count": h,
+            "net_benefit": net, "net_benefit_ci95_lo": net, "net_benefit_ci95_hi": net,
+        }
+
+    # Exact same RNG draw sequence as eval_topk_tie_aware!
+    rng = np.random.default_rng(seed)
+    cm_above = cm_base.copy()
+    np.add.at(cm_above, (y[above_idx], p_int[above_idx]), -1.0)
+    np.add.at(cm_above, (y[above_idx], p_llm[above_idx]), 1.0)
+    base_r = int(is_resc[above_idx].sum())
+    base_h = int(is_reg[above_idx].sum())
+    base_rtok = float(row_tok_cost[above_idx].sum())
+
+    mf1s = np.empty(n_trials, dtype=np.float64)
+    f0s = np.empty(n_trials, dtype=np.float64)
+    f1s = np.empty(n_trials, dtype=np.float64)
+    f2s = np.empty(n_trials, dtype=np.float64)
+    rescs = np.empty(n_trials, dtype=np.float64)
+    regs = np.empty(n_trials, dtype=np.float64)
+    rtoks = np.empty(n_trials, dtype=np.float64)
+    m_ex = np.empty(n_trials, dtype=np.float64)
+    s_ex = np.empty(n_trials, dtype=np.float64)
+    s_fd = np.empty(n_trials, dtype=np.float64)
+    s_cw = np.empty(n_trials, dtype=np.float64)
+    t_calls_arr = np.empty(n_trials, dtype=np.float64)
+    t_toks_arr = np.empty(n_trials, dtype=np.float64)
+
+    # Precompute turn membership arrays for fast mixed/same evaluation
+    mask_buf = np.zeros(n, dtype=bool)
+    mask_buf[above_idx] = True
+    # Only compute turn breakdowns for every trial (308 rows is fast; 1000 trials ~0.4s)
+    sm_mask = df_tmp["strict_mixed"].to_numpy(bool)
+    ss_mask = df_tmp["strict_same"].to_numpy(bool)
+    tkeys = df_tmp["turn_key"].to_numpy()
+    _, sm_groups = np.unique(tkeys[sm_mask], return_inverse=True) if sm_mask.any() else (np.array([]), np.array([]))
+    sm_indices = [np.flatnonzero(sm_mask)[sm_groups == g] for g in range(len(np.unique(sm_groups)))] if sm_mask.any() else []
+    _, ss_groups = np.unique(tkeys[ss_mask], return_inverse=True) if ss_mask.any() else (np.array([]), np.array([]))
+    ss_indices = [np.flatnonzero(ss_mask)[ss_groups == g] for g in range(len(np.unique(ss_groups)))] if ss_mask.any() else []
+
+    for t in range(n_trials):
+        picked = rng.choice(tie_idx, size=need_from_tie, replace=False)
+        cm = cm_above.copy()
+        np.add.at(cm, (y[picked], p_int[picked]), -1.0)
+        np.add.at(cm, (y[picked], p_llm[picked]), 1.0)
+        mf1, f0, f1, f2 = _macro_f1_from_cm(cm)
+        mf1s[t] = mf1; f0s[t] = f0; f1s[t] = f1; f2s[t] = f2
+        rescs[t] = base_r + int(is_resc[picked].sum())
+        regs[t] = base_h + int(is_reg[picked].sum())
+        rtoks[t] = base_rtok + float(row_tok_cost[picked].sum())
+
+        mask_buf[picked] = True
+        pred = np.where(mask_buf, p_llm, p_int)
+        m_ex[t] = sum(1 for gidx in sm_indices if np.all(pred[gidx] == y[gidx]))
+        se = 0; sfd = 0; scw = 0
+        for gidx in ss_indices:
+            pg = pred[gidx]
+            if len(np.unique(pg)) > 1:
+                sfd += 1
+            elif np.all(pg == y[gidx]):
+                se += 1
+            else:
+                scw += 1
+        s_ex[t] = se; s_fd[t] = sfd; s_cw[t] = scw
+        tc, tt = _turn_tok_and_calls(mask_buf)
+        t_calls_arr[t] = tc; t_toks_arr[t] = tt
+        mask_buf[picked] = False
+
+    nets = rescs - regs
+    accs = (c_int.sum() + nets) / n
+    return {
+        "routed_rows": k, "actual_budget": k / n,
+        "turn_joint_calls": float(t_calls_arr.mean()),
+        "est_tokens_row": float(rtoks.mean()),
+        "est_tokens_turn_joint": float(t_toks_arr.mean()),
+        "n_tied_at_cut": int(len(tie_idx)), "has_tie_ambiguity": True,
+        "macro_f1": float(mf1s.mean()),
+        "macro_f1_ci95_lo": float(np.percentile(mf1s, 2.5)),
+        "macro_f1_ci95_hi": float(np.percentile(mf1s, 97.5)),
+        "accuracy": float(accs.mean()),
+        "f1_cr": float(f0s.mean()), "f1_amb": float(f1s.mean()), "f1_cnr": float(f2s.mean()),
+        "mixed_exact": float(m_ex.mean()), "same_exact": float(s_ex.mean()),
+        "same_false_div": float(s_fd.mean()), "same_const_wrong": float(s_cw.mean()),
+        "rescue_count": float(rescs.mean()), "regression_count": float(regs.mean()),
+        "net_benefit": float(nets.mean()),
+        "net_benefit_ci95_lo": float(np.percentile(nets, 2.5)),
+        "net_benefit_ci95_hi": float(np.percentile(nets, 97.5)),
+    }

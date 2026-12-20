@@ -96,7 +96,7 @@ def test_external_rescue_and_routing_reconcile() -> None:
     rc = pd.read_csv(OUT / "routing_budget_curves.csv")
     non_rand = rc[rc["policy"] != "random_200seed"]
     for _, r in non_rand.iterrows():
-        assert r["rescue_count"] - r["regression_count"] == r["net_benefit"]
+        assert abs((r["rescue_count"] - r["regression_count"]) - r["net_benefit"]) < 1e-4
         if r["budget_target"] == 0.0:
             assert r["routed_rows"] == 0
             assert r["net_benefit"] == 0
@@ -109,10 +109,85 @@ def test_external_rescue_and_routing_reconcile() -> None:
     assert ann_s["std_rows"] == 296
 
 
+def test_issue1_unanimous_wrong_breakdown_reconciles() -> None:
+    uw = pd.read_csv(OUT / "oracle_unanimous_wrong_breakdown.csv")
+    d308 = uw[uw["eval_subset"] == "dev_all_308"].set_index("metric")
+    assert int(d308.loc["unanimous_wrong_base9_total", "count"]) == 21
+    assert int(d308.loc["cse_uoi_s2_alone", "count"]) == 14
+    assert int(d308.loc["clac_prompt_ens_alone", "count"]) == 14
+    assert int(d308.loc["cse_s2_or_clac_p_all", "count"]) == 16
+    assert int(d308.loc["cse_s2_or_clac_p_excl_clac_enc", "count"]) == 15
+    assert int(d308.loc["clac_encoder_ens", "count"]) == 1
+    assert int(d308.loc["ext_all8_llms_excl_clac_enc", "count"]) == 16
+    assert int(d308.loc["unresolved_by_all_systems", "count"]) == 4
+    # CSE-UOI S2 rescue roles vs ensemble_raw
+    assert int(d308.loc["cse_uoi_s2_total_rescues", "count"]) == 77
+    assert int(d308.loc["cse_uoi_s2_rescues_covered_by_base9", "count"]) == 63
+    assert int(d308.loc["cse_uoi_s2_rescues_outside_base9", "count"]) == 14
+
+
+def test_issue2_cross_csv_tie_aware_reconciliation() -> None:
+    rp = pd.read_csv(OUT / "rescue_predictability.csv")
+    rc = pd.read_csv(OUT / "routing_budget_curves.csv")
+    rp_sub = rp[
+        (rp["eval_subset"] == "dev_all_308")
+        & (rp["anchor"] == "ensemble_raw")
+        & (rp["llm"] == "cse_uoi_s2")
+    ].set_index("signal")
+    rc_sub = rc[
+        (rc["anchor"] == "ensemble_raw")
+        & (rc["llm"] == "cse_uoi_s2")
+        & (rc["level"] == "row")
+        & (rc["budget_target"] == 0.25)
+    ].set_index("policy")
+
+    sig_to_pol = {
+        "turn_best_sent_collision": "semantic_collision",
+        "entropy": "high_entropy",
+        "inv_max_prob": "low_confidence",
+        "inv_margin": "inv_margin",
+        "b9_jsd": "b9_jsd_disagree",
+        "b9_vote_entropy": "b9_vote_entropy",
+        "b9_disagreement_rate": "b9_disagreement_rate",
+        "is_strict_multi": "multi_question",
+        "is_hard_qtype": "hard_qtype",
+        "answer_words": "long_answer",
+    }
+    for sig, pol in sig_to_pol.items():
+        r_rp = rp_sub.loc[sig]
+        r_rc = rc_sub.loc[pol]
+        assert abs(float(r_rp["top25_rescue_mean"]) - float(r_rc["rescue_count"])) < 1e-3, f"Rescue mismatch {sig}/{pol}"
+        assert abs(float(r_rp["top25_reg_mean"]) - float(r_rc["regression_count"])) < 1e-3, f"Reg mismatch {sig}/{pol}"
+        assert abs(float(r_rp["top25_net_mean"]) - float(r_rc["net_benefit"])) < 1e-3, f"Net mismatch {sig}/{pol}"
+
+
+def test_issue3_net_utility_bounds_and_disjoint190() -> None:
+    rp = pd.read_csv(OUT / "rescue_predictability.csv")
+    assert set(rp["eval_subset"]) == {"dev_all_308", "dev_disjoint_190"}
+    assert (rp.loc[rp["eval_subset"] == "dev_disjoint_190", "n"] == 190).all()
+    for col in ["rescue_auroc", "regression_auroc"]:
+        v = rp[col].dropna()
+        assert ((v >= 0.0) & (v <= 1.0)).all(), f"Out-of-bounds {col}"
+    both = rp.dropna(subset=["rescue_auroc", "regression_auroc", "utility_auroc_gap"])
+    assert np.allclose(both["utility_auroc_gap"], both["rescue_auroc"] - both["regression_auroc"], atol=1e-3)
+    for pct in [10, 25, 50]:
+        assert (rp[f"top{pct}_net_ci95_lo"] <= rp[f"top{pct}_net_mean"] + 1e-4).all()
+        assert (rp[f"top{pct}_net_mean"] <= rp[f"top{pct}_net_ci95_hi"] + 1e-4).all()
+
+    hd = pd.read_csv(OUT / "oracle_headroom_decomposition.csv")
+    d190_hd = hd[(hd["split"] == "dev_disjoint_190") & (hd["anchor"] == "ensemble_raw")]
+    assert int(d190_hd["count"].sum()) == 190
+    d190_rt = pd.read_csv(OUT / "disjoint190_routing_summary.csv")
+    assert (d190_rt["n_rows"] == 190).all()
+
+
 if __name__ == "__main__":
     test_master_matrix_alignment_and_probs()
     test_schema_strict_gt_separation_and_no_eval_gold()
     test_profiles_and_pairwise_identities()
     test_oracle_and_turn_ab_identities()
     test_external_rescue_and_routing_reconcile()
+    test_issue1_unanimous_wrong_breakdown_reconciles()
+    test_issue2_cross_csv_tie_aware_reconciliation()
+    test_issue3_net_utility_bounds_and_disjoint190()
     print("ALL PHASE 4 INTEGRITY TESTS PASSED!")

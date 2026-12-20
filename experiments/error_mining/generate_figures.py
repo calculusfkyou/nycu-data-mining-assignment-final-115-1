@@ -166,7 +166,7 @@ def fig05_error_taxonomy(tax: pd.DataFrame) -> None:
     axes[1].barh(short_names, t["dev_llm_rescued_allwrong_n"], color="#dc2626", alpha=0.85, label="All-9 Wrong → LLM Rescued (Dev)")
     axes[1].barh(short_names, -t["dev_all_systems_wrong_n"], color="#334155", alpha=0.85, label="All Systems Wrong (Dev, −)")
     axes[1].axvline(0, color="black", lw=1)
-    axes[1].set_xlabel("← All Systems Wrong (n=4)  |  Count (Dev)  |  LLM Rescued All-9 Wrong (n=16) →")
+    axes[1].set_xlabel("← All Systems Wrong (n=4)  |  Count (Dev)  |  Ext 8-LLM Pool Rescued All-9 Wrong (n=16 excl. CLaC-Enc) →")
     axes[1].set_title("Hardest Dev Failure Modes:\nExternal LLM Rescues vs Shared Blind Spots")
     axes[1].legend(loc="lower right", fontsize=8)
 
@@ -288,12 +288,12 @@ def fig09_routing_budget_curve(rc: pd.DataFrame) -> None:
         sub = rc[(rc["anchor"] == "ensemble_raw") & (rc["llm"] == llm)]
         specs = [
             ("random_200seed", "row", "Random (200-seed avg)", "#94a3b8", "--", 1.8),
-            ("low_confidence", "row", "Low Confidence (row)", "#2563eb", "-", 2.0),
-            ("inv_margin", "row", "Small Margin (row)", "#0d9488", "-", 2.0),
-            ("b9_jsd_disagree", "row", "Base-9 JSD Disagree (row)", "#f59e0b", "-", 2.0),
-            ("interpretable_combo", "row", "Interpretable Combo (row)", "#7c3aed", "-", 2.2),
+            ("long_answer", "row", "Longest Answer (row)", "#a16207", ":", 1.6),
+            ("low_confidence", "row", "Low Confidence (row)", "#2563eb", "-", 1.9),
+            ("high_entropy", "row", "High Entropy (row)", "#dc2626", "-", 2.3),
+            ("semantic_collision", "row", "Semantic Collision* (tie-avg)", "#0d9488", "-.", 2.0),
+            ("b9_vote_entropy", "row", "Base-9 Vote Entropy* (tie-avg)", "#f59e0b", "-", 1.8),
             ("url_crossfit_selector", "row", "URL Cross-Fit Selector", "#db2777", "-.", 1.9),
-            ("inv_margin", "turn", "Small Margin (turn-level)", "#065f46", ":", 2.0),
             ("oracle_perfect_llm_rescue", "row", "Oracle Rescue (non-deployable)", "#111827", "--", 1.6),
         ]
         for pol, lvl, lbl, col, ls, lw in specs:
@@ -424,6 +424,94 @@ def fig12_sibling_question_case(dv: pd.DataFrame) -> None:
     plt.close(fig)
 
 
+def fig13_net_utility_tie_stability(resc: pd.DataFrame) -> None:
+    """Fig 13: Expected Net Utility U(x) diagnostics — Rescue vs Harm AUROC & 1,000-trial tie-breaking CI at 25%."""
+    sub = resc[
+        (resc["eval_subset"] == "dev_all_308")
+        & (resc["anchor"] == "ensemble_raw")
+        & (resc["llm"] == "cse_uoi_s2")
+    ].copy()
+    keep = [
+        "entropy", "b9_vote_entropy", "turn_best_sent_collision", "inv_max_prob",
+        "b9_disagreement_rate", "inv_margin", "b9_jsd", "trad_vs_neural_disagree",
+        "is_strict_multi", "is_hard_qtype", "answer_words", "neg_sem_exclusive_gap",
+    ]
+    sub = sub[sub["signal"].isin(keep)].copy()
+    pretty = {
+        "entropy": "Entropy",
+        "b9_vote_entropy": "Base-9 Vote Ent.",
+        "turn_best_sent_collision": "Sem. Collision",
+        "inv_max_prob": "Inv. Max Prob",
+        "b9_disagreement_rate": "Base-9 Disagree",
+        "inv_margin": "Inv. Margin",
+        "b9_jsd": "Base-9 JSD",
+        "trad_vs_neural_disagree": "Trad vs Neural",
+        "is_strict_multi": "Strict Multi-Q",
+        "is_hard_qtype": "Hard Q-Type",
+        "answer_words": "Answer Length",
+        "neg_sem_exclusive_gap": "Neg. Excl. Gap",
+    }
+    sub["label"] = sub["signal"].map(lambda s: pretty.get(s, s))
+
+    fig, axes = plt.subplots(1, 2, figsize=(14.4, 5.8))
+
+    # Panel A: Rescue AUROC vs Regression (Harm) AUROC
+    x = sub["regression_auroc"].to_numpy(float)
+    y = sub["rescue_auroc"].to_numpy(float)
+    gap = sub["utility_auroc_gap"].to_numpy(float)
+    sc = axes[0].scatter(x, y, c=gap, cmap="RdYlGn", vmin=-0.10, vmax=0.20, s=110, edgecolors="#1e293b", lw=0.8, zorder=3)
+    axes[0].plot([0.35, 0.72], [0.35, 0.72], ls="--", color="#64748b", lw=1.2, label="Zero Net Gap (Rescue = Harm)")
+    for _, r in sub.iterrows():
+        dx, dy = 0.005, 0.005
+        if r["signal"] == "b9_disagreement_rate":
+            dx, dy = -0.048, -0.018
+        elif r["signal"] == "inv_max_prob":
+            dx, dy = 0.005, -0.014
+        elif r["signal"] == "entropy":
+            dx, dy = 0.005, 0.008
+        elif r["signal"] == "turn_best_sent_collision":
+            dx, dy = 0.006, 0.004
+        elif r["signal"] == "answer_words":
+            dx, dy = -0.025, 0.012
+        axes[0].text(r["regression_auroc"] + dx, r["rescue_auroc"] + dy, r["label"], fontsize=7.6, color="#0f172a")
+    axes[0].set_xlim(0.35, 0.68)
+    axes[0].set_ylim(0.34, 0.71)
+    axes[0].set_xlabel("Regression Risk AUROC (predicting LLM harm, y = −1)")
+    axes[0].set_ylabel("Rescue AUROC (predicting LLM rescue, y = +1)")
+    axes[0].set_title("Expected Net Utility Trade-off: Rescue vs Harm\n(Dev 308, Ensemble Raw → CSE-UOI S2)")
+    cbar = fig.colorbar(sc, ax=axes[0], shrink=0.82)
+    cbar.set_label("Utility AUROC Gap (Rescue − Harm)")
+    axes[0].legend(loc="lower right", fontsize=8)
+
+    # Panel B: Top-25% (k=77) Net Benefit with 1,000-trial random tie-breaking 95% CI
+    sub_b = sub.sort_values("top25_net_mean", ascending=True).reset_index(drop=True)
+    y_pos = np.arange(len(sub_b))
+    net_m = sub_b["top25_net_mean"].to_numpy(float)
+    lo_err = net_m - sub_b["top25_net_ci95_lo"].to_numpy(float)
+    hi_err = sub_b["top25_net_ci95_hi"].to_numpy(float) - net_m
+    is_tied = sub_b["top25_has_tie"].to_numpy(bool)
+    colors = ["#f59e0b" if t else "#2563eb" for t in is_tied]
+    axes[1].barh(y_pos, net_m, color=colors, alpha=0.85, edgecolor="#1e293b", lw=0.5)
+    axes[1].errorbar(net_m, y_pos, xerr=[lo_err, hi_err], fmt="none", ecolor="#0f172a", elinewidth=1.4, capsize=3.5)
+    # Random baseline expectation: 77/308 * (77-22) = 13.75
+    rand_net = 77.0 / 308.0 * 55.0
+    axes[1].axvline(rand_net, ls="--", color="#dc2626", lw=1.4, label=f"Random Expected Net ({rand_net:.2f})")
+    ylabels = [f"{r['label']}*" if r["top25_has_tie"] else r["label"] for _, r in sub_b.iterrows()]
+    axes[1].set_yticks(y_pos)
+    axes[1].set_yticklabels(ylabels, fontsize=8.5)
+    for i, (_, r) in enumerate(sub_b.iterrows()):
+        txt = f"{r['top25_net_mean']:.1f} ({r['top25_rescue_mean']:.1f}R / {r['top25_reg_mean']:.1f}H)"
+        axes[1].text(max(r["top25_net_ci95_hi"], r["top25_net_mean"]) + 0.5, i, txt, va="center", fontsize=7.6)
+    axes[1].set_xlim(0, 38)
+    axes[1].set_xlabel("Top-25% (k = 77) Net Benefit (Rescues − Harm)\nBars: 1,000-trial random tie-breaking 95% CI")
+    axes[1].set_title("Top-25% Tie-Aware Net Benefit Stability\n(Blue = tie-free, Orange* = tied at cutoff k=77)")
+    axes[1].legend(loc="lower right", fontsize=8)
+
+    fig.tight_layout()
+    fig.savefig(FIG_DIR / "fig13_net_utility_tie_stability.png")
+    plt.close(fig)
+
+
 def main() -> None:
     ensure_dirs()
     setup_plot_style()
@@ -438,6 +526,7 @@ def main() -> None:
     rc = pd.read_csv(OUT_DIR / "routing_budget_curves.csv")
     ann = pd.read_csv(OUT_DIR / "annotation_analysis.csv")
     arch = pd.read_csv(OUT_DIR / "architecture_evidence.csv")
+    resc = pd.read_csv(OUT_DIR / "rescue_predictability.csv")
 
     fig01_model_sample_correctness(tr, dv)
     fig02_pairwise_rescue_regression(pw)
@@ -451,7 +540,8 @@ def main() -> None:
     fig10_failure_architecture_matrix(arch)
     fig11_human_disagreement_vs_failure(ann)
     fig12_sibling_question_case(dv)
-    print(f"Generated all 12 figures in {FIG_DIR}")
+    fig13_net_utility_tie_stability(resc)
+    print(f"Generated all 13 figures in {FIG_DIR}")
 
 
 if __name__ == "__main__":

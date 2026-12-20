@@ -18,6 +18,7 @@ from common_em import (
     OUT_DIR,
     SUBQ_OUT_DIR,
     ensure_dirs,
+    eval_routing_row_tie_aware,
     macro_f1_idx,
     mixed_turn_breakdown,
     same_turn_breakdown,
@@ -187,6 +188,8 @@ def main() -> None:
             ("high_entropy", "entropy", "inference_rule"),
             ("inv_margin", "inv_margin", "inference_rule"),
             ("b9_jsd_disagree", "b9_jsd", "inference_rule"),
+            ("b9_vote_entropy", "b9_vote_entropy", "inference_rule"),
+            ("b9_disagreement_rate", "b9_disagreement_rate", "inference_rule"),
             ("trad_vs_neural", "trad_vs_neural_disagree", "inference_rule"),
             ("multi_question", "is_strict_multi", "inference_rule"),
             ("long_answer", "answer_words", "inference_rule"),
@@ -232,24 +235,65 @@ def main() -> None:
                     "gain_per_100_calls": round(float(np.mean(nets) / max(k_rand, 1) * 100), 2) if k_rand > 0 else 0.0,
                 })
 
-                # J2: Deterministic inference-time policies (Row-level & Turn-level for key policies)
+                # J2: Inference-time policies (Row-level with 1,000-trial tie-breaking matching rescue_predictability.csv!)
+                k_row = 0 if b <= 0.0 else (len(y) if b >= 1.0 else max(1, int(round(len(y) * b))))
                 for pname, skey, val_tag in policies:
                     levels = ["row", "turn"] if pname in ["low_confidence", "inv_margin", "b9_jsd_disagree", "interpretable_combo"] else ["row"]
                     for lvl in levels:
-                        rm = route_top_budget(sigs[skey], b, dv, level=lvl)
-                        pred = np.where(rm, p_llm, p_int)
-                        ev = eval_preds(df_tmp, y, pred, p_int)
-                        n_tcalls, tok_t = est_tokens_turn_joint(dv, rm)
-                        n_rows = int(rm.sum())
-                        curve_rows.append({
-                            "anchor": anchor, "llm": llm, "level": lvl, "policy": pname,
-                            "validity": val_tag, "budget_target": b,
-                            "routed_rows": n_rows, "actual_budget": round(n_rows / len(y), 4),
-                            "turn_joint_calls": n_tcalls, "est_tokens_row": est_tokens_row(dv, rm),
-                            "est_tokens_turn_joint": tok_t,
-                            **{k: (round(v, 4) if isinstance(v, float) else v) for k, v in ev.items()},
-                            "gain_per_100_calls": round(ev["net_benefit"] / max(n_rows, 1) * 100, 2) if n_rows > 0 else 0.0,
-                        })
+                        if lvl == "row":
+                            ev = eval_routing_row_tie_aware(
+                                sigs[skey], y, p_int, p_llm, df_tmp, dv,
+                                k=k_row, n_trials=1000, seed=2026, prompt_overhead_tok=PROMPT_OVERHEAD_TOK,
+                            )
+                            n_rows = int(ev["routed_rows"])
+                            curve_rows.append({
+                                "anchor": anchor, "llm": llm, "level": lvl, "policy": pname,
+                                "validity": val_tag, "budget_target": b,
+                                "routed_rows": n_rows, "actual_budget": round(float(ev["actual_budget"]), 4),
+                                "turn_joint_calls": round(float(ev["turn_joint_calls"]), 2),
+                                "est_tokens_row": round(float(ev["est_tokens_row"])),
+                                "est_tokens_turn_joint": round(float(ev["est_tokens_turn_joint"])),
+                                "n_tied_at_cut": int(ev["n_tied_at_cut"]),
+                                "has_tie_ambiguity": bool(ev["has_tie_ambiguity"]),
+                                "macro_f1": round(float(ev["macro_f1"]), 4),
+                                "macro_f1_ci95_lo": round(float(ev["macro_f1_ci95_lo"]), 4),
+                                "macro_f1_ci95_hi": round(float(ev["macro_f1_ci95_hi"]), 4),
+                                "accuracy": round(float(ev["accuracy"]), 4),
+                                "f1_cr": round(float(ev["f1_cr"]), 4),
+                                "f1_amb": round(float(ev["f1_amb"]), 4),
+                                "f1_cnr": round(float(ev["f1_cnr"]), 4),
+                                "mixed_exact": round(float(ev["mixed_exact"]), 2),
+                                "same_exact": round(float(ev["same_exact"]), 2),
+                                "same_false_div": round(float(ev["same_false_div"]), 2),
+                                "same_const_wrong": round(float(ev["same_const_wrong"]), 2),
+                                "rescue_count": round(float(ev["rescue_count"]), 4),
+                                "regression_count": round(float(ev["regression_count"]), 4),
+                                "net_benefit": round(float(ev["net_benefit"]), 4),
+                                "net_benefit_ci95_lo": round(float(ev["net_benefit_ci95_lo"]), 4),
+                                "net_benefit_ci95_hi": round(float(ev["net_benefit_ci95_hi"]), 4),
+                                "gain_per_100_calls": round(float(ev["net_benefit"]) / max(n_rows, 1) * 100, 2) if n_rows > 0 else 0.0,
+                            })
+                        else:
+                            rm = route_top_budget(sigs[skey], b, dv, level=lvl)
+                            pred = np.where(rm, p_llm, p_int)
+                            ev = eval_preds(df_tmp, y, pred, p_int)
+                            n_tcalls, tok_t = est_tokens_turn_joint(dv, rm)
+                            n_rows = int(rm.sum())
+                            curve_rows.append({
+                                "anchor": anchor, "llm": llm, "level": lvl, "policy": pname,
+                                "validity": val_tag, "budget_target": b,
+                                "routed_rows": n_rows, "actual_budget": round(n_rows / len(y), 4),
+                                "turn_joint_calls": n_tcalls, "est_tokens_row": est_tokens_row(dv, rm),
+                                "est_tokens_turn_joint": tok_t,
+                                "n_tied_at_cut": np.nan, "has_tie_ambiguity": np.nan,
+                                "macro_f1": round(ev["macro_f1"], 4),
+                                "macro_f1_ci95_lo": round(ev["macro_f1"], 4),
+                                "macro_f1_ci95_hi": round(ev["macro_f1"], 4),
+                                **{k: (round(v, 4) if isinstance(v, float) else v) for k, v in ev.items() if k != "macro_f1"},
+                                "net_benefit_ci95_lo": float(ev["net_benefit"]),
+                                "net_benefit_ci95_hi": float(ev["net_benefit"]),
+                                "gain_per_100_calls": round(ev["net_benefit"] / max(n_rows, 1) * 100, 2) if n_rows > 0 else 0.0,
+                            })
 
                 # Cross-fitted policy selection across URL folds (guards against Dev rule overfitting!)
                 cands = ["inv_max_prob", "entropy", "inv_margin", "b9_jsd", "is_strict_multi", "is_hard_qtype", "interpretable_combo_rule"]
@@ -344,15 +388,94 @@ def main() -> None:
     par_df = pd.DataFrame(par_rows)
     par_df.to_csv(OUT_DIR / "parallel_interaction_summary.csv", index=False)
 
-    print("=== J4: BUDGET CURVE SNAPSHOT (DEV, ENSEMBLE_RAW -> CSE_UOI_S2, ROW-LEVEL) ===")
-    snap = curves_df[
+    # Disjoint-URL Dev (n=190) routing & parallel baseline summary
+    tr_df = pd.read_parquet(LOCAL_CACHE_DIR / "master_error_matrix_train_oof.parquet")
+    tr_urls = set(tr_df["url_key"].unique())
+    disj_idx = np.flatnonzero(~dv["url_key"].isin(tr_urls).to_numpy(bool))
+    dv_d = dv.iloc[disj_idx].reset_index(drop=True)
+    sem_d = sem_dv.iloc[disj_idx].reset_index(drop=True)
+    qt_d = qt_dv.iloc[disj_idx].reset_index(drop=True)
+    y_d = dv_d["gold_3class_idx"].to_numpy(int)
+    p_ens_d = dv_d["pred__ensemble_raw"].to_numpy(int)
+    p_sr3_d = dv_d["pred__struct_routed_3route"].to_numpy(int)
+    p_cse2_d = dv_d["pred__cse_uoi_s2"].to_numpy(int)
+    p_clac_d = dv_d["pred__clac_prompt_ens"].to_numpy(int)
+    df_tmp_d = pd.DataFrame({
+        "turn_key": dv_d["turn_key"].to_numpy(),
+        "clarity_label": dv_d["gold_3class"].to_numpy(),
+        "strict_same": dv_d["strict_same"].to_numpy(),
+        "strict_mixed": dv_d["strict_mixed"].to_numpy(),
+        "strict_mixed_two": dv_d["strict_mixed_two"].to_numpy(),
+    }, index=dv_d.index)
+    sigs_d = build_inference_signals(dv_d, sem_d, qt_d, "ensemble_raw")
+
+    d190_rows = []
+    # Baselines & parallel policies on Disjoint-190
+    d_par = [
+        ("Internal_Ensemble_Raw_only", p_ens_d, 0),
+        ("Internal_StructRouted_3Route_only", p_sr3_d, 0),
+        ("External_CLaC_Prompt_only", p_clac_d, len(dv_d)),
+        ("External_CSE_UOI_S2_only", p_cse2_d, len(dv_d)),
+        ("Majority_Vote_EnsRaw_CSE2_CLaCPrompt", hard_majority([p_ens_d, p_cse2_d, p_clac_d], tie_break=p_cse2_d), 2 * len(dv_d)),
+        ("External5LLM_Majority_TieBreak_EnsRaw", hard_majority([
+            dv_d["pred__ext_grok"].to_numpy(int),
+            dv_d["pred__ext_gemini_cse"].to_numpy(int),
+            dv_d["pred__ext_gpt5"].to_numpy(int),
+            dv_d["pred__ext_gemini3_flash"].to_numpy(int),
+            dv_d["pred__ext_qwen3_235b"].to_numpy(int),
+        ], tie_break=p_ens_d), 5 * len(dv_d)),
+    ]
+    for pname, pred, calls in d_par:
+        ev = eval_preds(df_tmp_d, y_d, pred, p_ens_d)
+        d190_rows.append({
+            "kind": "parallel_or_baseline", "policy": pname, "budget_target": round(calls / len(dv_d), 2),
+            "routed_rows": calls, "n_rows": len(dv_d), "n_tied_at_cut": 0, "has_tie_ambiguity": False,
+            **{k: (round(v, 4) if isinstance(v, float) else v) for k, v in ev.items()},
+            "net_benefit_ci95_lo": float(ev["net_benefit"]), "net_benefit_ci95_hi": float(ev["net_benefit"]),
+        })
+    # Key routing rules at 10%, 25%, 50% on Disjoint-190 (ensemble_raw -> cse_uoi_s2)
+    for b in [0.10, 0.25, 0.50]:
+        k_d = max(1, int(round(len(dv_d) * b)))
+        for pname, skey in [
+            ("low_confidence", "inv_max_prob"),
+            ("high_entropy", "entropy"),
+            ("inv_margin", "inv_margin"),
+            ("b9_vote_entropy", "b9_vote_entropy"),
+            ("b9_disagreement_rate", "b9_disagreement_rate"),
+            ("semantic_collision", "turn_best_sent_collision"),
+            ("answer_words", "answer_words"),
+        ]:
+            ev = eval_routing_row_tie_aware(
+                sigs_d[skey], y_d, p_ens_d, p_cse2_d, df_tmp_d, dv_d,
+                k=k_d, n_trials=1000, seed=2026, prompt_overhead_tok=PROMPT_OVERHEAD_TOK,
+            )
+            d190_rows.append({
+                "kind": "selective_routing_to_cse_s2", "policy": pname, "budget_target": b,
+                "routed_rows": k_d, "n_rows": len(dv_d),
+                "n_tied_at_cut": int(ev["n_tied_at_cut"]), "has_tie_ambiguity": bool(ev["has_tie_ambiguity"]),
+                "macro_f1": round(float(ev["macro_f1"]), 4),
+                "accuracy": round(float(ev["accuracy"]), 4),
+                "f1_cr": round(float(ev["f1_cr"]), 4), "f1_amb": round(float(ev["f1_amb"]), 4), "f1_cnr": round(float(ev["f1_cnr"]), 4),
+                "mixed_exact": round(float(ev["mixed_exact"]), 2), "same_exact": round(float(ev["same_exact"]), 2),
+                "same_false_div": round(float(ev["same_false_div"]), 2), "same_const_wrong": round(float(ev["same_const_wrong"]), 2),
+                "rescue_count": round(float(ev["rescue_count"]), 4), "regression_count": round(float(ev["regression_count"]), 4),
+                "net_benefit": round(float(ev["net_benefit"]), 4),
+                "net_benefit_ci95_lo": round(float(ev["net_benefit_ci95_lo"]), 4),
+                "net_benefit_ci95_hi": round(float(ev["net_benefit_ci95_hi"]), 4),
+            })
+    d190_df = pd.DataFrame(d190_rows)
+    d190_df.to_csv(OUT_DIR / "disjoint190_routing_summary.csv", index=False)
+
+    print("=== J4: BUDGET CURVE SNAPSHOT (DEV, ENSEMBLE_RAW -> CSE_UOI_S2, ROW-LEVEL, 25% BUDGET) ===")
+    snap25 = curves_df[
         (curves_df["anchor"] == "ensemble_raw")
         & (curves_df["llm"] == "cse_uoi_s2")
         & (curves_df["level"] == "row")
-        & (curves_df["budget_target"].isin([0.0, 0.10, 0.25, 0.50, 1.0]))
-        & (curves_df["policy"].isin(["random_200seed", "low_confidence", "inv_margin", "b9_jsd_disagree", "interpretable_combo", "url_crossfit_selector", "oracle_perfect_llm_rescue"]))
-    ]
-    print(snap[["policy", "budget_target", "routed_rows", "macro_f1", "mixed_exact", "net_benefit", "gain_per_100_calls"]].to_string(index=False))
+        & (curves_df["budget_target"] == 0.25)
+    ].sort_values("net_benefit", ascending=False)
+    print(snap25[["policy", "routed_rows", "n_tied_at_cut", "macro_f1", "rescue_count", "regression_count", "net_benefit", "net_benefit_ci95_lo", "net_benefit_ci95_hi"]].to_string(index=False))
+    print("\n=== DISJOINT-URL DEV (n=190) SNAPSHOT ===")
+    print(d190_df[d190_df["budget_target"].isin([0.0, 0.25, 1.0, 2.0])][["kind", "policy", "budget_target", "macro_f1", "mixed_exact", "same_false_div", "rescue_count", "regression_count", "net_benefit"]].to_string(index=False))
     print("\n=== J3: PARALLEL INTERACTION SUMMARY ===")
     print(par_df[["policy", "est_llm_calls", "macro_f1", "accuracy", "mixed_exact", "same_false_div", "net_benefit"]].to_string(index=False))
 
