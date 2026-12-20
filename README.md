@@ -1,68 +1,146 @@
-# NYCU Data Mining Final Project — CLARITY Deep EDA (`EDA` Branch)
+# NYCU Data Mining Final Project: CLARITY Task 1 實驗分支
 
-> **Task**: SemEval-2026 Task 6 — CLARITY (Political Question-Answering Evasion Detection)  
-> **Dataset**: [`ailsntua/QEvasion`](https://huggingface.co/datasets/ailsntua/QEvasion) (`Train = 3,448`, `Dev = 308`, `Eval = 237`; total `3,993` rows)  
-> **Official Eval Leaderboard Background** (different split from Dev 308): `Llama 70B` (`0.82` / `0.57`), `TeleAI` (`0.89` / `0.68`), `CSE-UOI` (`0.85`), `SG-UniBuc-NLP` (`0.80`)  
-> **Note**: `main` branch stays empty; all EDA code, aggregated tables, figures, PDF/MD reports, integrity tests, and modeling handoff artifacts live on branch `EDA`.  
-> **Reports**: [`CLARITY_EDA_Report.md`](reports/CLARITY_EDA_Report.md) (Main Report) · [`CLARITY_EDA_Report_Extended.md`](reports/CLARITY_EDA_Report_Extended.md) (Extended 15-Hypothesis & L0–L4 Ladder) · [`CLARITY_EDA_Summary_1Page.md`](reports/CLARITY_EDA_Summary_1Page.md) (1-Page Summary) · [`CLARITY_EDA_Report.pdf`](reports/CLARITY_EDA_Report.pdf)
-
----
-
-## 1. Key Findings (Round 1 + Round 2)
-
-1. **Data Provenance & P0 Format Audit**:
-   - HF `ailsntua/QEvasion` (`train` 3,448 / `test` 308) matches pinned GitHub CSVs **100% row-for-row**; Train & Dev share `39` URLs but `0` turns and `0` QA pairs.
-   - Updated `SPEAKER_PREFIX_RE` matches **237/237 (100%)** of Eval rows (including `PRESIDENT:` and accented names like `President Peña Nieto.`, `President Niinistö.`); cleaned Eval median length = **57** words (mean `1.99` words removed, coverage `0.3289`).
-2. **Dev (n=308) Unified Benchmark (Local Baselines vs 4 Public External Systems)**:
-   - Local baselines fit on full Train (`3,448`): `Local TF-IDF+basic` = **0.4849** (`8/37` `strict_mixed` exact turns, `20/49` `strict_same` false divergence); `Local TF-IDF+adapted` = **0.4952**.
-   - Public Dev predictions (100% index & text verified): `CLaC Encoder` = **0.7051** (`7/37` exact, `5/49` div), `CLaC Prompt` = **0.7815** (`14/37`, `8/49`), `CSE-UOI Stage 1` = **0.7941** (`19/37`, `13/49`), `CSE-UOI Stage 2` = **0.8100** (`18/37`, `7/49`).
-3. **CSE-UOI Stage 1 → Stage 2 Audit (`code/dcg_stage2.py`)**:
-   - `_DCG` triggered on `100` rows (using Gemini output length + Grok consensus, *not* president answer length), changing **33 predictions — all to `Ambivalent`** (`20` fixed, `13` broken, net `+7`).
-   - It halved `strict_same` false divergence (`13/49 → 7/49`, 5,000-URL bootstrap `-12.2 pp`, 95% CI `[-24.2%, 0.0%]`), but `strict_mixed` exact turns slipped (`19/37 → 18/37`; rescued `5`, lost `6`, 95% CI `[-20.5%, +12.2%]`).
-   - Crucially, **15/19 (78.9%)** of Stage 2's failed `strict_mixed` turns and **11/11 (100%)** of its failed two-question `strict_mixed_two` turns (`8/11` with human annotator disagreement) predicted the **same class for every sub-question**.
-4. **RTX 3090 GPU `RoBERTa-base` Cross-Encoder & Question Info-Type Analysis**:
-   - Fine-tuned `roberta-base` (`truncation="only_second", max_length=512`, balanced CE) achieves **0.5346** Train URL 5-Fold OOF (`+0.0273` vs `direct3`, 95% CI `[-0.0002, +0.0539]`, crossing zero so not statistically significant) and **0.5641** on Dev (`5-fold ensemble`), with low `strict_same` false divergence (`38/480 = 7.9%` Train, `2/49 = 4.1%` Dev) — yet **370/400 (92.5%)** of failed Train mixed turns and **33/34 (97.1%)** of failed Dev mixed turns collapse to constant predictions, showing limited sensitivity to the target sub-question!
-   - By question info-type on Dev, `CSE-UOI Stage 2` errors are lowest on `Yes/No` (`12.0%`) and ~1.6–2× higher on `Method/How` (`23.5%`), `Reason/Why` (`22.2%`), `Entity/Fact` (`19.6%`), and `Time/When` (`19.1%`).
-5. **Truncation (`only_second`, 512) & 9→3 Parent-Class Weight Fix**:
-   - **28.57%** of Train (`985/3,448`) and **32.47%** of Dev (`100/308`) exceed 512 RoBERTa tokens; **218/985 (22.13%)** Train candidate evidence sentences are `fully_truncated` under `truncation="only_second"`.
-   - Fixing 9-class `class_weight="balanced"` (implicit `1:5:3` coarse weights, `0.4127`) to equal 3-parent-class sample weights (`balanced3_weights_on9`) jumps Macro-F1 to **0.5112** (`+0.0985`, 95% CI `[+0.0769, +0.1197]`; `+0.0039` vs `direct3`, 95% CI `[-0.0071, +0.0139]`).
-6. **Extended 15-Hypothesis Audit & Feature Ladder (L0–L4)**:
-   - Audited non-standard cues under strict whitelist (`H2` dash density `p=2.17e-12`, `H5` first-3-words `Yes/No` `1.81×` Clear & `I don't/What` `3.27×` Non-Reply, `H10` gzip `H=202.72`, `H12` sibling subquestion lexical competition `51.54%` vs `32.26%`, `H14` filibuster ratio `H=148.54`, `H15` Dev 9-class disagreement length `270.6` vs `377.4` words), with `H1` Dev reversal, `H6` descriptive-only, `H11` unconfirmed after tie-breaking fix, and `H13` diagnostic-only caveats explicitly documented.
-   - Feature-only `L2_NowDongZoo_LGBM` (no TF-IDF) reaches **0.5356** Train URL 5-Fold OOF (`0.4956` Dev); multi-view TF-IDF + features + `9→3` projection (`L3b_MultiViewTFIDF+Zoo_LR9to3`) reaches **0.5509** OOF (`+0.0416`, 95% CI `[+0.0196, +0.0634]`, Dev `0.5225`), while nested sibling stacking (`L4`) reveals the precision/divergence tradeoff motivating separate Divergence Gating and Pairwise Ranking.
+- **任務**：SemEval-2026 Task 6 CLARITY Task 1，判斷政治訪談的回答屬於 Clear Reply、Ambivalent 還是 Clear Non-Reply，評估指標是 macro-F1。
+- **資料**：[`ailsntua/QEvasion`](https://huggingface.co/datasets/ailsntua/QEvasion)。Train 3,448 列、Dev（HF test）308 列；比賽 Eval 237 列，標籤來自 CSE-UOI 公開的 `task1_eval_labels.txt`。
+- **本分支內容**：
+  - 論文重現與 baseline 遷移（P2–P3）。
+  - 新方法 **CPoE**（P5），以及補充實驗與 Eval 評估（P6）。
+  - 對抗式討論的決策紀錄（D01–D08）。
+  - 實驗程式和結果都放在 [`experiments/`](experiments/)。
+- **EDA 來源**：隊友的 EDA（15 個假說、L0–L4 baseline 階梯）來自 `EDA` 分支並已合併進來，見 [`reports/CLARITY_EDA_Report.md`](reports/CLARITY_EDA_Report.md)、[`reports/CLARITY_EDA_Report_Extended.md`](reports/CLARITY_EDA_Report_Extended.md)。
+- **共同切分**：所有實驗都使用同一份 URL 5-fold 切分 [`outputs/handoff/folds_url_5fold.csv`](outputs/handoff/folds_url_5fold.csv)（sha256 開頭 `8fe78e50`）。
 
 ---
 
-## 2. Reproduction & Integrity Commands
+## 1. 方法：CPoE（Concept Product-of-Experts）
+
+1. **概念分數**：用 Llama-3.1-8B-Instruct 回答 16 題是／否概念問題，每題取 logit(Yes) − logit(No) 當分數。題目見 [`experiments/configs/p5_concepts.yaml`](experiments/configs/p5_concepts.yaml)，分三組：
+   - R1–R6：是否回應了問題。
+   - C1–C6：是否給出承諾或具體內容。
+   - N1–N4：拒答或不回答的訊號。
+2. **概念專家**：StandardScaler 加上 Logistic Regression（C=0.1、class_weight=balanced），只用這 16 個分數做 3 類分類。
+3. **融合**：預測類別 = argmax( log p_encoder + log p_concept )，融合權重固定為 1。encoder 是 SG-UniBuc 架構（roberta-large、max-pool、雙頭）。
+4. **設定與驗證順序**：上述設定是在看過 SG42 和 D0 的 OOF 之後選定的，12-20 凍結。之後才訓練 SG43，因此 SG43 是確認性的驗證。
+
+## 2. 主要結果（Task 1 macro-F1）
+
+- 依專題設定，**比賽 Eval 是主要測試集**，Dev 只當參考。
+- OOF 是 train 的 URL 5-fold，格式為各 fold mean ± std。
+- Eval 只評估一次，比較方法事先登錄在 [`experiments/docs/plans/P6_report.md`](experiments/docs/plans/P6_report.md) §1.6。
+
+| 系統 | OOF | Dev | **Eval** |
+|---|---|---|---|
+| trivial：全部預測 Ambivalent | .248 ± .001 | .267 | .220 |
+| 回答長度 + LR | .378 ± .023 | .371 | .371 |
+| TF-IDF + LR | .501 ± .019 | .437 | .527 |
+| 隊友 L3b（多視角 TF-IDF + 特徵，9 類轉 3 類） | .551 | .523 | – |
+| 只用 16 個 LLM 概念 + LR | .587 ± .019 | .636 | .654 |
+| SG42（val 選 epoch） | .663 ± .011 | .696 | .758 |
+| SG43（epoch 4–8 機率平均） | .655 ± .024 | .687 | **.795** |
+| D0：deberta-v3-large（val 選 epoch） | .673 ± .018 | .677 | .717 |
+| **CPoE(SG43)**（主要系統） | .673 ± .023 | .692 | .772 |
+| CPoE(SG42) / CPoE(D0) | .677 / .677 | .700 / .690 | .785 / .759 |
+
+**CPoE(SG43) 相對 SG43 的差距**（URL-cluster paired bootstrap 1000 次，95% CI）：
+
+| 資料 | Δ | 95% CI | 解讀 |
+|---|---|---|---|
+| OOF | +.018 | [+.002, +.035] | 顯著 |
+| Dev | +.004 | [−.053, +.059] | 不顯著 |
+| Eval | −.023 | [−.068, +.014] | 依事先登錄的規則：**Eval 不支持** |
+
+另外，CPoE 疊在 SG42 上是 +.027、疊在 D0 上是 +.042，但都是 Eval 上的次要比較。
+
+### 分析結果摘要
+
+詳細數字見 [`experiments/docs/plans/P6_report.md`](experiments/docs/plans/P6_report.md) §4，圖在 [`experiments/results/runs/20261220_p6/figures/`](experiments/results/runs/20261220_p6/figures/)。
+
+- **概念特徵具體說明了模型的判斷依據**：
+  - N1（拒答）區分 Clear Non-Reply 的 AUC 是 .874，regex 特徵只有 .55。
+  - R6、R1 區分 Clear Reply 和 Ambivalent 的 AUC 是 .70–.72。
+  - 只用概念特徵時，Set C 明顯優於 regex 的 Set A（+.066 到 +.110）。
+  - 重要度方面，N 組、R 組顯著，C 組不顯著。
+- **錯誤分析**：在 Eval 上，CPoE 把 11 列 Ambivalent 改成 Clear Reply，其中 4 列改對、7 列改錯，是 Eval 分數下降的主因。
+- **D08：隊友 EDA 訊號的檢驗**：把隊友 EDA 的 style 特徵和回合結構方法疊在強 encoder 上，增益都是 0 或負的。這些實驗都用 OOF 判斷，沒有回頭看 Eval。詳見 [`experiments/docs/decisions/D08_teammate_eda.md`](experiments/docs/decisions/D08_teammate_eda.md)。
+
+### 限制
+
+- 所有 κ 比值都是相對 Dev 標註者 Fleiss κ（0.636）算的，兩者不是同一種量，比較會偏向模型。
+- Eval 的回答有 97.9% 含單獨的 `\n`，train 和 Dev 都是 0%。前處理只清掉了 `\r\n`。
+- Dev 和 train 有 39 個 URL 重疊。
+- CPoE 和 D0 都只跑了一個 seed。
+
+---
+
+## 3. 如何重現
+
+### 3.1 環境
+
+- Python 3.10，單張 GPU（我們用 RTX A6000 48GB）。
+- 套件：先安裝 `experiments/requirements.txt`，再安裝 GPU 套件。我們使用的版本是 `torch 2.14.1+cu126`、`transformers 5.20.2`、`accelerate 1.15.0`、`datasets 5.2.0`。
 
 ```bash
-conda create -n clarity-eda python=3.12 -y
-conda activate clarity-eda
-pip install -r requirements.txt
-pip install -r requirements-gpu.txt
-
-# 1. Prior baseline & audit
-python reproduce/eda.py --data data --out outputs/eda
-python reproduce/turn_diagnostics.py --data data --out outputs/turns
-python reproduce/clarity_baseline.py data/train.csv --out outputs/lr
-python reproduce/turn_diagnostics.py --data data --oof outputs/lr/oof.csv --out outputs/turns
-
-# 2. Deep local EDA (CPU + RTX 3090 GPU + Dev benchmark + 9->3 experiment)
-python src/verify_hf_and_format_audit.py
-python src/ablation_and_splits.py
-python src/tokenizer_and_truncation.py
-python src/gpu_embedding_eda.py
-python src/dev_benchmark_and_stage2_audit.py
-python src/hierarchical_9to3_experiment.py
-python src/cross_encoder_baseline.py
-python src/question_info_type_analysis.py
-
-# 3. Integrity tests, figures, and PDF/MD reports
-python tests/test_eda_integrity.py
-python src/generate_figures.py
-python src/build_pdf_report.py
-
-# 4. Extended hypothesis lab & feature ladder
-python src/now_dong/hypothesis_lab.py
-python src/now_dong/experiment_ladder.py
-python src/now_dong/generate_now_dong_figures.py
+python3.10 -m venv .venv && source .venv/bin/activate
+pip install -r experiments/requirements.txt pyyaml numpy scipy
+pip install torch==2.14.1 transformers==5.20.2 accelerate==1.15.0 datasets==5.2.0
 ```
+
+### 3.2 目錄配置
+
+程式的路徑都以**工作根目錄**為準。請把 `experiments/` 的內容複製成工作根目錄，再補上資料與模型：
+
+```bash
+WORK=../clarity_work && mkdir -p $WORK && cp -r experiments/* $WORK/
+mkdir -p $WORK/repo/outputs/handoff && cp outputs/handoff/folds_url_5fold.csv $WORK/repo/outputs/handoff/
+cd $WORK
+```
+
+| 需要的檔案 | 放置位置 | 來源 |
+|---|---|---|
+| HF train / test | `data/raw/{train,test}.parquet` | `ailsntua/QEvasion` |
+| Eval 資料與標籤 | `third_party/CSE-UOI/files/{clarity_task_evaluation_dataset.csv,task1_eval_labels.txt,task2_eval_labels.txt}` | CSE-UOI 公開 repo |
+| roberta-large | 從 HF 自動下載（設定 `HF_HOME=model/hf`） | HF |
+| deberta-v3-large（只有 D0 需要） | `model/pretrained/deberta-v3-large` | HF |
+| Llama-3.1-8B-Instruct（gated） | 修改 `configs/p5_pilot.yaml` 的 `models.llama31_8b` 路徑 | HF |
+
+### 3.3 執行步驟
+
+| 步驟 | 指令 | 輸出 | 時間（單張 A6000） |
+|---|---|---|---|
+| 1 資料 | `python scripts/prepare_data.py` | `data/processed/{train,test,eval}.parquet` | < 1 分 |
+| 2 SG43 encoder | `CUDA_VISIBLE_DEVICES=0 python -m src.enc.train --backbone roberta --seed 43 --name 20261220_sg_s43` | `runs/20261220_sg_s43/fold*.npz`（每個 epoch 的 OOF、Dev、Eval 機率） | 約 3.5 小時 |
+| 2' SG42（選用） | `GPU=0 bash scripts/run_p3_sgunibuc.sh` | `runs/20261218_sgunibuc_urlfold_task1_kfold/` | 約 3 小時 |
+| 2'' D0（選用） | `CUDA_VISIBLE_DEVICES=0 python -m src.enc.train --backbone deberta --name 20261219_enc_d0` | `runs/20261219_enc_d0/` | 約 7 小時 |
+| 3 概念分數 | `CUDA_VISIBLE_DEVICES=0 python -m src.pcq.infer --config configs/p5_pilot.yaml --model llama31_8b --out runs/20261219_p5_concepts_llama31_8b` | `runs/20261219_p5_concepts_llama31_8b/{train,dev,eval}.parquet` | 約 42 分 |
+| 4 CPoE OOF 和對照組 | `python -m src.enc.cpoe --enc SG42=runs/20261218_sgunibuc_urlfold_task1_kfold D0=runs/20261219_enc_d0 SG43=runs/20261220_sg_s43` | `runs/20261220_cpoe/cpoe.json` | CPU 數分鐘 |
+| 5 P6 主表、消融、重要度 | `python -m src.p6.run eda && python -m src.p6.run main` | `runs/20261220_p6/{eda,main}/` | CPU 約 20 分 |
+| 6 Eval（只評估一次） | `python -m src.p6.run eval && python -m src.p6.run errors` | `runs/20261220_p6/{eval,errors}/` | CPU 數分鐘 |
+| 7 圖 | `python -m src.p6.figures` | `runs/20261220_p6/figures/*.png` | < 1 分 |
+
+注意事項：
+
+- `src.p6.run` 讀取 SG42、SG43、D0 三組 encoder 的輸出。只跑步驟 2 的話，請只看 SG43 相關的欄位。
+- `src.p6.run eval` 執行前會檢查 `eval.json` 是否已存在，已存在就不會重跑。這是為了確保 Eval 只評估一次。
+- 每個 fold 的 `.npz`、checkpoint、hidden state 檔案太大，沒有放進 repo。不想重訓的話，可以直接用 [`experiments/results/runs/`](experiments/results/runs/) 裡的 OOF、Dev、Eval 機率 parquet 和概念分數核對數字。
+
+### 3.4 只核對數字（不重訓）
+
+- 主結果表：[`experiments/results/runs/20261220_p6/main/main.json`](experiments/results/runs/20261220_p6/main/main.json)、[`eval/eval.json`](experiments/results/runs/20261220_p6/eval/eval.json)
+- CPoE 和對照組：[`experiments/results/runs/20261220_cpoe/`](experiments/results/runs/20261220_cpoe/)
+- 彙整表（每列都註明 run 路徑）：[`experiments/results/results.md`](experiments/results/results.md)
+
+---
+
+## 4. 目錄
+
+| 路徑 | 內容 |
+|---|---|
+| `experiments/src/aiums/` | P2：AI@UMS 重現（RoBERTa sliding window） |
+| `experiments/src/sgunibuc/` | P2b/P3：SG-UniBuc 移植，修改處標註 `# MODIFIED` |
+| `experiments/src/pcq/` | P5：LLM 概念問卷計分、regex 特徵 |
+| `experiments/src/enc/` | encoder 訓練（`train.py`）、CPoE 評估（`cpoe.py`） |
+| `experiments/src/p6/` | P6 補充實驗（`run.py`）和圖（`figures.py`） |
+| `experiments/docs/plans/` | 各階段計畫，包含驗收標準、checklist、結果與 Review |
+| `experiments/docs/decisions/` | 對抗式討論 D01–D08 的證據與裁決 |
+| `experiments/results/` | 結果表和各實驗輸出（機率、概念分數、json、圖） |
+| `reports/`、`src/`、`src/now_dong/`、`outputs/`、`reproduce/` | 隊友的 EDA 與 baseline 階梯（原 `EDA` 分支，重現方式見各報告） |

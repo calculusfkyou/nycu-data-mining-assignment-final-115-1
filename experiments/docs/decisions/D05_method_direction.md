@@ -4,7 +4,7 @@
 - 證據包：`D05_evidence.md`。前情：`D04_method_direction.md`。
 - 使用者在 12-19 同意試做，要求先做對抗式驗證；用來微調的模型必須先複製到專案資料夾。
 - 模型已複製到 `model/pretrained/deberta-v3-large/`（來源和 sha256 記在 SOURCE.md）。經使用者同意，`.venv` 安裝了 pip、sentencepiece、protobuf，tokenizer 和權重載入都驗證過。
-- agent 的腳本都在 `/home/tcyang/.cache/claude-tmp/claude-1000032/s/603415528257/scratchpad/`：A 在 `d05a/`（spm2tok.py、fusion_diag.py、fusion_groups.py），B 在 `d05b/`（e1–e4.py、r2.py 和對應的 log）。
+- agent 的腳本都在 `<scratchpad>/`：A 在 `d05a/`（spm2tok.py、fusion_diag.py、fusion_groups.py），B 在 `d05b/`（e1–e4.py、r2.py 和對應的 log）。
 
 ## 主 agent 重算的關鍵數字
 

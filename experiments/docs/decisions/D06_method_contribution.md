@@ -3,7 +3,7 @@
 ## 背景與證據
 - 證據包：`D06_evidence.md`。
 - 起因：12-20 使用者指出，D0 勝過 SG 的部分來自更強的骨幹，不是我們的方法。
-- 腳本位置：A 在 `scratchpad/d06a/`（x2–x10.py），B 在 `scratchpad/d06b/`（a_feats_only.py、bc.py、r2.py 及對應 log）。scratchpad 的完整路徑是 `/home/tcyang/.cache/claude-tmp/claude-1000032/s/603415528257/scratchpad/`。
+- 腳本位置：A 在 `scratchpad/d06a/`（x2–x10.py），B 在 `scratchpad/d06b/`（a_feats_only.py、bc.py、r2.py 及對應 log）。scratchpad 的完整路徑是 `<scratchpad>/`。
 
 ## 主 agent 重算的關鍵數字
 

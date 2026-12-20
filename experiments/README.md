@@ -14,7 +14,7 @@
 | `src/p6/` | P6 補實驗（`run.py`：eda / main / eval / errors）與圖（`figures.py`） |
 | `configs/`、`scripts/` | 設定檔與執行腳本 |
 | `docs/plans/` | 各階段計畫（含驗收標準、checklist、結果與 Review） |
-| `docs/decisions/` | 對抗式討論 D01–D07 的證據包與裁決 |
+| `docs/decisions/` | 對抗式討論 D01–D08 的證據包與裁決 |
 | `results/` | 結果表、P2 / P2b 的 json |
 | `results/runs/` | OOF / Dev / Eval 的預測機率（parquet）、S2 結果（`s2_stack.json`）、LLM 概念分數、先導試跑的逐題檢查、SG seed 43、CPoE 結果（`20261220_cpoe/`） |
 

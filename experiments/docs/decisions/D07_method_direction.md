@@ -3,7 +3,7 @@
 ## 背景與證據
 - 證據包：`D07_evidence.md`。
 - 起因：使用者 12-20 表示，目前的結果只是換模型，要求提出真正的新方法；可以重新處理自訂特徵；這一輪要上網搜尋文獻。
-- 腳本放在 `/home/tcyang/.cache/claude-tmp/claude-1000032/s/603415528257/scratchpad/`：A 的在 `d07a/`（e1–e7.py），B 的在 `d07b/`（a1–a6.py）。
+- 腳本放在 `<scratchpad>/`：A 的在 `d07a/`（e1–e7.py），B 的在 `d07b/`（a1–a6.py）。
 
 ## 主 agent 重算的數字（全部只用 train 的 URL 5-fold OOF，CI 用 URL cluster bootstrap 1000 次）
 

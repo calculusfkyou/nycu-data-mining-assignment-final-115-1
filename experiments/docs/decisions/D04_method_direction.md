@@ -4,7 +4,7 @@
 - 證據包：`D04_evidence.md`
 - 前情：D03 裁決，以及 P5 先導試跑（`docs/plans/P5_construct_tool.md` 第 4 節）
 - 使用者的要求（12-19）：修改特徵設計和方法，去挑戰 SG-UniBuc（OOF 0.6645）。12-18 的要求仍然有效：不要把特徵疊在強 baseline 上。
-- 腳本位置：A 的在 `scratchpad/d04a/`（a1–a4.py、b1–b2.py），B 的在 `scratchpad/d04b/`（a1–a7.py、r2–r3.py）。scratchpad 的完整路徑是 `/home/tcyang/.cache/claude-tmp/claude-1000032/s/603415528257/scratchpad/`。
+- 腳本位置：A 的在 `scratchpad/d04a/`（a1–a4.py、b1–b2.py），B 的在 `scratchpad/d04b/`（a1–a7.py、r2–r3.py）。scratchpad 的完整路徑是 `<scratchpad>/`。
 
 ## 主 agent 自己重算過的關鍵數字（全部只用 train 和 SG 的 train OOF）
 
