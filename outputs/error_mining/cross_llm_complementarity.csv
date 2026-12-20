@@ -1,0 +1,6 @@
+model,solo_correct,solo_acc,unique_rescues_vs_other_4_llms,disagree_with_cse2_n,rescues_when_ens_raw_wrong,harms_when_ens_raw_right
+ext_grok,246,0.7987,1,23,76,30
+ext_gemini_cse,239,0.776,3,58,76,37
+ext_gpt5,233,0.7565,0,54,76,43
+ext_gemini3_flash,223,0.724,2,76,71,48
+ext_qwen3_235b,232,0.7532,10,74,61,29

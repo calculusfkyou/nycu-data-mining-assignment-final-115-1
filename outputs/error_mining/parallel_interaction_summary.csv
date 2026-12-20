@@ -1,0 +1,17 @@
+policy,est_llm_calls,validity,macro_f1,accuracy,f1_cr,f1_amb,f1_cnr,mixed_exact,same_exact,same_false_div,same_const_wrong,rescue_count,regression_count,net_benefit
+Internal_Ensemble_Raw_only,0,hard_label_simulation,0.5903,0.6494,0.5029,0.7325,0.5357,5,31,11,7,0,0,0
+Internal_StructRouted_3Route_only,0,hard_label_simulation,0.582,0.6461,0.4596,0.7379,0.5484,4,30,12,7,26,27,-1
+External_CSE_UOI_S2_only,308,hard_label_simulation,0.81,0.8279,0.7013,0.8717,0.8571,18,41,7,1,77,22,55
+External_CLaC_Prompt_only,308,hard_label_simulation,0.7815,0.8084,0.7073,0.8529,0.7843,14,39,8,2,77,28,49
+External_CLaC_Encoder_only,0,hard_label_simulation,0.7051,0.7597,0.6104,0.8241,0.6809,7,41,5,3,42,8,34
+Majority_Vote_EnsRaw_CSE2_CLaCPrompt,616,hard_label_simulation,0.8145,0.8279,0.6968,0.8717,0.875,12,44,5,0,67,12,55
+Majority_Vote_FamilyBalanced_L3b_Rob_CLaCEnc_CSE2_CLaCP,616,hard_label_simulation,0.7718,0.7987,0.6667,0.8488,0.8,11,43,5,1,55,9,46
+TwoLLM_Agree_Else_EnsRaw,616,hard_label_simulation,0.8057,0.8247,0.6883,0.8717,0.8571,12,44,5,0,66,12,54
+TwoLLM_Agree_Else_SR3,616,hard_label_simulation,0.7926,0.8117,0.6579,0.8627,0.8571,12,43,6,0,67,17,50
+InternalUnanimous_Keep_Else_CSE2,235,hard_label_simulation,0.7708,0.8019,0.6752,0.8529,0.7843,14,40,8,1,67,20,47
+InternalUnanimous_Keep_Else_TwoLLMAgreeOrEns,470,hard_label_simulation,0.7629,0.7987,0.6667,0.8529,0.7692,9,43,5,1,58,12,46
+External5LLM_Majority_TieBreak_EnsRaw,1540,hard_label_simulation,0.7843,0.8052,0.7135,0.8469,0.7925,17,39,8,2,78,30,48
+External5LLM_Unanimous_Else_EnsRaw,1540,hard_label_simulation,0.7085,0.7435,0.6061,0.8051,0.7143,7,40,7,2,32,3,29
+TwoLLM_Disagree_Rule_Keep_ClearNonReply_Veto,616,hard_label_simulation,0.81,0.8279,0.7013,0.8717,0.8571,18,41,7,1,77,22,55
+Always_Trust_CSE2_Except_Internal_HighConf085,294,hard_label_simulation,0.7884,0.8149,0.6968,0.8606,0.8077,17,40,7,2,73,22,51
+ORACLE_Best_of_EnsRaw_CSE2_CLaCPrompt,616,NON_DEPLOYABLE_ORACLE,0.9312,0.9351,0.8875,0.9515,0.9545,26,49,0,0,88,0,88

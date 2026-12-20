@@ -1,0 +1,18 @@
+{
+  "excluded_non_standard_rows": 12,
+  "std_rows": 296,
+  "spearman_clarity_disagree_vs_ens_entropy": 0.1466,
+  "spearman_clarity_disagree_vs_b9_disagree": 0.1676,
+  "spearman_evasion9_nunique_vs_ens_entropy": 0.1796,
+  "spearman_evasion9_nunique_vs_b9_disagree": 0.1795,
+  "all_systems_wrong_total_308": 4,
+  "all_systems_wrong_in_std296": 4,
+  "all_systems_wrong_human_disagree_in_std": 2,
+  "all_systems_wrong_human_unanimous_in_std": 2,
+  "annotator_clear_reply_pct": {
+    "a1": 0.3412,
+    "a2": 0.1791,
+    "a3": 0.2601
+  },
+  "gold_clear_reply_pct_std296": 0.2568
+}

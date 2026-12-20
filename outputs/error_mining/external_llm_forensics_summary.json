@@ -1,0 +1,395 @@
+{
+  "g2_all9_internal_wrong_llm_right": {
+    "n": 16,
+    "by_gold_3class": {
+      "Ambivalent": 8,
+      "Clear Reply": 5,
+      "Clear Non-Reply": 3
+    },
+    "by_evasion_maj_dev": {
+      "Dodging": 5,
+      "Explicit": 5,
+      "Declining to answer": 3,
+      "General": 2,
+      "Implicit": 1
+    },
+    "by_qtype_6": {
+      "Yes/No": 8,
+      "Entity/Fact": 5,
+      "Reason/Why": 2,
+      "Time/When": 1
+    },
+    "by_structure": {
+      "true_singleq": 5,
+      "strict_same": 5,
+      "strict_mixed": 6
+    },
+    "pred_cse_s2": {
+      "Ambivalent": 8,
+      "Clear Reply": 5,
+      "Clear Non-Reply": 3
+    },
+    "pred_clac_prompt": {
+      "Ambivalent": 8,
+      "Clear Reply": 5,
+      "Clear Non-Reply": 3
+    },
+    "pred_ens_raw": {
+      "Clear Reply": 7,
+      "Clear Non-Reply": 5,
+      "Ambivalent": 4
+    },
+    "human_disagree_std_pct": 0.4667,
+    "top_failure_indicators": {
+      "ft_01_topic_overlap_without_answering": 6,
+      "ft_04_answering_different_subq": 5,
+      "ft_09_ambiguous_coreference": 4,
+      "ft_13_clarification_vs_refusal": 4,
+      "ft_15_contradictory_mixed_evidence": 6,
+      "ft_16_political_rhetoric_generic": 4,
+      "ft_17_annotation_disagreement": 7,
+      "ft_18_insufficient_transcript_context": 4,
+      "ft_19_formatting_artifact": 10,
+      "ft_20_hedging_uncertain_stance": 4
+    }
+  },
+  "g2_all9_wrong_cse_s2_right": {
+    "n": 14,
+    "by_gold_3class": {
+      "Ambivalent": 7,
+      "Clear Reply": 4,
+      "Clear Non-Reply": 3
+    },
+    "by_evasion_maj_dev": {
+      "Dodging": 5,
+      "Explicit": 4,
+      "Declining to answer": 3,
+      "General": 1,
+      "Implicit": 1
+    },
+    "by_qtype_6": {
+      "Yes/No": 6,
+      "Entity/Fact": 5,
+      "Reason/Why": 2,
+      "Time/When": 1
+    },
+    "by_structure": {
+      "true_singleq": 3,
+      "strict_same": 5,
+      "strict_mixed": 6
+    },
+    "pred_cse_s2": {
+      "Ambivalent": 7,
+      "Clear Reply": 4,
+      "Clear Non-Reply": 3
+    },
+    "pred_clac_prompt": {
+      "Ambivalent": 7,
+      "Clear Reply": 4,
+      "Clear Non-Reply": 3
+    },
+    "pred_ens_raw": {
+      "Clear Reply": 6,
+      "Clear Non-Reply": 5,
+      "Ambivalent": 3
+    },
+    "human_disagree_std_pct": 0.4286,
+    "top_failure_indicators": {
+      "ft_01_topic_overlap_without_answering": 5,
+      "ft_04_answering_different_subq": 5,
+      "ft_09_ambiguous_coreference": 3,
+      "ft_13_clarification_vs_refusal": 4,
+      "ft_15_contradictory_mixed_evidence": 6,
+      "ft_16_political_rhetoric_generic": 3,
+      "ft_17_annotation_disagreement": 6,
+      "ft_18_insufficient_transcript_context": 4,
+      "ft_19_formatting_artifact": 9,
+      "ft_20_hedging_uncertain_stance": 4
+    }
+  },
+  "g2_all9_wrong_clac_prompt_right": {
+    "n": 14,
+    "by_gold_3class": {
+      "Ambivalent": 7,
+      "Clear Reply": 4,
+      "Clear Non-Reply": 3
+    },
+    "by_evasion_maj_dev": {
+      "Dodging": 5,
+      "Explicit": 4,
+      "Declining to answer": 3,
+      "General": 2
+    },
+    "by_qtype_6": {
+      "Yes/No": 6,
+      "Entity/Fact": 5,
+      "Reason/Why": 2,
+      "Time/When": 1
+    },
+    "by_structure": {
+      "true_singleq": 5,
+      "strict_same": 5,
+      "strict_mixed": 4
+    },
+    "pred_cse_s2": {
+      "Ambivalent": 7,
+      "Clear Reply": 4,
+      "Clear Non-Reply": 3
+    },
+    "pred_clac_prompt": {
+      "Ambivalent": 7,
+      "Clear Reply": 4,
+      "Clear Non-Reply": 3
+    },
+    "pred_ens_raw": {
+      "Clear Reply": 6,
+      "Clear Non-Reply": 5,
+      "Ambivalent": 3
+    },
+    "human_disagree_std_pct": 0.4615,
+    "top_failure_indicators": {
+      "ft_01_topic_overlap_without_answering": 5,
+      "ft_04_answering_different_subq": 5,
+      "ft_09_ambiguous_coreference": 3,
+      "ft_13_clarification_vs_refusal": 4,
+      "ft_15_contradictory_mixed_evidence": 4,
+      "ft_17_annotation_disagreement": 6,
+      "ft_18_insufficient_transcript_context": 4,
+      "ft_19_formatting_artifact": 8,
+      "ft_20_hedging_uncertain_stance": 3
+    }
+  },
+  "g3_ens_raw_right_cse_s2_wrong": {
+    "n": 22,
+    "by_gold_3class": {
+      "Ambivalent": 13,
+      "Clear Reply": 9
+    },
+    "by_evasion_maj_dev": {
+      "Explicit": 9,
+      "Implicit": 6,
+      "General": 3,
+      "Dodging": 2,
+      "Deflection": 1,
+      "NO_MAJORITY": 1
+    },
+    "by_qtype_6": {
+      "Entity/Fact": 12,
+      "Yes/No": 4,
+      "Time/When": 3,
+      "Method/How": 2,
+      "Reason/Why": 1
+    },
+    "by_structure": {
+      "true_singleq": 8,
+      "strict_same": 9,
+      "strict_mixed": 5
+    },
+    "pred_cse_s2": {
+      "Ambivalent": 9,
+      "Clear Reply": 8,
+      "Clear Non-Reply": 5
+    },
+    "pred_clac_prompt": {
+      "Clear Reply": 11,
+      "Ambivalent": 7,
+      "Clear Non-Reply": 4
+    },
+    "pred_ens_raw": {
+      "Ambivalent": 13,
+      "Clear Reply": 9
+    },
+    "human_disagree_std_pct": 0.4091,
+    "top_failure_indicators": {
+      "ft_01_topic_overlap_without_answering": 7,
+      "ft_02_implicit_answer": 6,
+      "ft_15_contradictory_mixed_evidence": 6,
+      "ft_16_political_rhetoric_generic": 13,
+      "ft_17_annotation_disagreement": 9,
+      "ft_19_formatting_artifact": 20,
+      "ft_20_hedging_uncertain_stance": 17
+    }
+  },
+  "g3_ens_raw_right_clac_prompt_wrong": {
+    "n": 28,
+    "by_gold_3class": {
+      "Ambivalent": 21,
+      "Clear Reply": 6,
+      "Clear Non-Reply": 1
+    },
+    "by_evasion_maj_dev": {
+      "Implicit": 11,
+      "Explicit": 6,
+      "NO_MAJORITY": 4,
+      "Dodging": 4,
+      "General": 2,
+      "Claims ignorance": 1
+    },
+    "by_qtype_6": {
+      "Entity/Fact": 12,
+      "Yes/No": 6,
+      "Method/How": 5,
+      "Time/When": 3,
+      "Reason/Why": 2
+    },
+    "by_structure": {
+      "true_singleq": 7,
+      "strict_same": 12,
+      "strict_mixed": 9
+    },
+    "pred_cse_s2": {
+      "Ambivalent": 15,
+      "Clear Reply": 8,
+      "Clear Non-Reply": 5
+    },
+    "pred_clac_prompt": {
+      "Clear Reply": 13,
+      "Clear Non-Reply": 8,
+      "Ambivalent": 7
+    },
+    "pred_ens_raw": {
+      "Ambivalent": 21,
+      "Clear Reply": 6,
+      "Clear Non-Reply": 1
+    },
+    "human_disagree_std_pct": 0.5385,
+    "top_failure_indicators": {
+      "ft_01_topic_overlap_without_answering": 13,
+      "ft_02_implicit_answer": 11,
+      "ft_04_answering_different_subq": 10,
+      "ft_13_clarification_vs_refusal": 8,
+      "ft_14_long_context_evidence_loss": 7,
+      "ft_15_contradictory_mixed_evidence": 10,
+      "ft_16_political_rhetoric_generic": 14,
+      "ft_17_annotation_disagreement": 14,
+      "ft_19_formatting_artifact": 24,
+      "ft_20_hedging_uncertain_stance": 23
+    }
+  },
+  "g3_ens_raw_right_both_llm_wrong": {
+    "n": 12,
+    "by_gold_3class": {
+      "Ambivalent": 9,
+      "Clear Reply": 3
+    },
+    "by_evasion_maj_dev": {
+      "Implicit": 5,
+      "Explicit": 3,
+      "Dodging": 2,
+      "General": 1,
+      "NO_MAJORITY": 1
+    },
+    "by_qtype_6": {
+      "Entity/Fact": 5,
+      "Yes/No": 2,
+      "Time/When": 2,
+      "Method/How": 2,
+      "Reason/Why": 1
+    },
+    "by_structure": {
+      "true_singleq": 4,
+      "strict_same": 4,
+      "strict_mixed": 4
+    },
+    "pred_cse_s2": {
+      "Clear Reply": 5,
+      "Clear Non-Reply": 4,
+      "Ambivalent": 3
+    },
+    "pred_clac_prompt": {
+      "Clear Reply": 5,
+      "Clear Non-Reply": 4,
+      "Ambivalent": 3
+    },
+    "pred_ens_raw": {
+      "Ambivalent": 9,
+      "Clear Reply": 3
+    },
+    "human_disagree_std_pct": 0.5833,
+    "top_failure_indicators": {
+      "ft_01_topic_overlap_without_answering": 6,
+      "ft_02_implicit_answer": 5,
+      "ft_04_answering_different_subq": 4,
+      "ft_13_clarification_vs_refusal": 3,
+      "ft_15_contradictory_mixed_evidence": 5,
+      "ft_16_political_rhetoric_generic": 7,
+      "ft_17_annotation_disagreement": 7,
+      "ft_19_formatting_artifact": 11,
+      "ft_20_hedging_uncertain_stance": 10
+    }
+  },
+  "class_priors": {
+    "gold_dev": {
+      "Ambivalent": 0.6688,
+      "Clear Reply": 0.2565,
+      "Clear Non-Reply": 0.0747
+    },
+    "l3b_lr9to3": {
+      "Ambivalent": 0.5909,
+      "Clear Reply": 0.3442,
+      "Clear Non-Reply": 0.0649
+    },
+    "roberta_ce3": {
+      "Ambivalent": 0.5779,
+      "Clear Reply": 0.263,
+      "Clear Non-Reply": 0.1591
+    },
+    "ensemble_raw": {
+      "Ambivalent": 0.5812,
+      "Clear Reply": 0.3117,
+      "Clear Non-Reply": 0.1071
+    },
+    "struct_routed_3route": {
+      "Ambivalent": 0.6071,
+      "Clear Reply": 0.2662,
+      "Clear Non-Reply": 0.1266
+    },
+    "cse_uoi_s1": {
+      "Ambivalent": 0.5649,
+      "Clear Reply": 0.3344,
+      "Clear Non-Reply": 0.1006
+    },
+    "cse_uoi_s2": {
+      "Ambivalent": 0.6721,
+      "Clear Reply": 0.2435,
+      "Clear Non-Reply": 0.0844
+    },
+    "clac_prompt_ens": {
+      "Ambivalent": 0.6331,
+      "Clear Reply": 0.276,
+      "Clear Non-Reply": 0.0909
+    },
+    "clac_encoder_ens": {
+      "Ambivalent": 0.6786,
+      "Clear Reply": 0.2435,
+      "Clear Non-Reply": 0.0779
+    }
+  },
+  "stage1_to_stage2_audit": {
+    "changed_total": 33,
+    "fixed": 20,
+    "broken": 13,
+    "wrong_to_wrong": 0,
+    "dcg_triggered_rows": 100,
+    "dcg_changed_label_rows": 33,
+    "dcg_fixed": 20,
+    "dcg_broken": 13
+  },
+  "llm5_unanimous_n": 153,
+  "llm5_unanimous_acc": 0.9216,
+  "llm5_disagree_n": 155,
+  "llm5_disagree_ens_raw_acc": 0.5677,
+  "llm2_arbitration": {
+    "n_agree": 260,
+    "agree_acc_cse2": 0.8769,
+    "n_disagree": 48,
+    "disagree_cse2_acc": 0.5625,
+    "disagree_clac_acc": 0.4375,
+    "disagree_ens_raw_acc": 0.5417,
+    "disagree_sr3_acc": 0.4583,
+    "disagree_ens_agrees_with_cse2_acc": 0.5926,
+    "disagree_ens_agrees_with_clac_acc": 0.5,
+    "disagree_ens_agrees_with_cse2_n": 27,
+    "disagree_ens_agrees_with_clac_n": 20
+  }
+}
