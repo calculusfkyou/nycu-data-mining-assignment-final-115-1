@@ -11,6 +11,7 @@
 | `src/sgunibuc/` | P2b/P3：SG-UniBuc 移植（roberta-large、max-pool、雙頭），修改處標註 `# MODIFIED` |
 | `src/pcq/` | P5：LLM 概念問卷計分（`score.py`、`pilot.py`、`infer.py`、`pilot_eval.py`）、移植過來的 regex 特徵（`regex_feats.py`） |
 | `src/enc/` | P5：encoder 訓練（`train.py`，可選 DeBERTa（D0）或 roberta（SG），可以設 seed，存每個 epoch 的機率）；S2 特徵疊加（`stack.py`）；**CPoE 評估（`cpoe.py`）** |
+| `src/p6/` | P6 補實驗（`run.py`：eda / main / eval / errors）與圖（`figures.py`） |
 | `configs/`、`scripts/` | 設定檔與執行腳本 |
 | `docs/plans/` | 各階段計畫（含驗收標準、checklist、結果與 Review） |
 | `docs/decisions/` | 對抗式討論 D01–D07 的證據包與裁決 |
@@ -33,5 +34,16 @@
 - 對照組：無關題、打亂的概念、只做先驗校正、在 OOF 上直接調閾值，這幾種都達不到同樣的增益。
 - 在 Dev 上不顯著。
 - 每個 fold 的 `.npz` 不在快照裡。`cpoe.py` 的 epoch 4–8 協定需要這些檔案。
+
+### P6：補實驗與 Eval（只評估一次，Task 1，237 列）
+| 系統 | Eval macro-F1 |
+|---|---|
+| trivial / 回答長度 + LR / TF-IDF + LR | .220 / .371 / .527 |
+| 只用 LLM 概念特徵 + LR | .654 |
+| SG43（epoch 4–8 平均） | .795 |
+| CPoE(SG43)（主比較） | .772（Δ −.023 [−.068, +.014]，事先登錄的判讀為「Eval 不支持」） |
+| CPoE(SG42) / CPoE(D0) | .785（+.027）/ .759（+.042） |
+
+EDA、Set A/B/C、重要度、調參表、錯誤分析：`results/runs/20261220_p6/`（圖在 `figures/`），計畫與驗收見 `docs/plans/P6_report.md`。
 
 詳細內容見 `docs/plans/P5_cpoe.md` 和 `docs/decisions/D07_method_direction.md`。下一階段的計畫在 `docs/plans/P6_report.md`。

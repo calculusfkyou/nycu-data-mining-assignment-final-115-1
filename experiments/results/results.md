@@ -51,3 +51,17 @@ Runs：`runs/20261215_aiums_task{1,2}_s{42,1337,2024}/`；checkpoints：`model/c
 | SG43（val 選 epoch） → + CPoE | 0.6868 → 0.6791 |
 | SG42（val 選 epoch） → + CPoE | 0.6955 → 0.7003 |
 | D0（val 選 epoch） → + CPoE | 0.6772 → 0.6903 |
+
+## P6 主結果（12-20；Eval 為主要 test，依 U5；`runs/20261220_p6/main/main.json`、`runs/20261220_p6/eval/eval.json`）
+| 系統 | OOF（各 fold mean ± std） | Dev | Eval（只評估一次） |
+|---|---|---|---|
+| trivial：全猜 Ambivalent | .248 ± .001 | .267 | .220 |
+| 回答長度 + LR | .378 ± .023 | .371 | .371 |
+| TF-IDF + LR | .501 ± .019 | .437 | .527 |
+| 只用 LLM 概念 + LR | .587 ± .019 | .636 | .654 |
+| SG42（val 選 epoch） | .663 ± .011 | .696 | .758 |
+| SG43（epoch 4–8 平均） | .655 ± .024 | .687 | .795 |
+| D0（val 選 epoch） | .673 ± .018 | .677 | .717 |
+| **CPoE(SG43, epoch 4–8 平均)** | .673 ± .023 | .692 | .772（相對 SG43：Δ −.023 [−.068, +.014]） |
+| CPoE(SG42, val 選 epoch) | .677 ± .013 | .700 | .785 |
+| CPoE(D0, val 選 epoch) | .677 ± .023 | .690 | .759 |

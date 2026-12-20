@@ -1,0 +1,243 @@
+{
+ "ev": {
+  "top5_errors": [
+   {
+    "row": 17,
+    "gold": "Ambivalent",
+    "pred": "Clear Reply",
+    "p_gold": 0.001,
+    "p_pred": 0.999,
+    "encoder_p_gold": 0.011,
+    "expert_p_gold": 0.06,
+    "question": "Do you believe Israel has strategic importance to the United States in the aftermath of the Cold War?",
+    "answer": "\nThe President. I do, and I think that when we talk about militarily qualitative edge, that is a longstanding position of the United States. We will continue to uphold it. Israel is a democracy surrounded by countries that aren't, and they have been loyal and staunch friends.\nMy responsibilities as for President of the United States and the security of this country relate to the fact that nobody knows where the next crisis could come. You rely on friends in a crisis. Israel is not only important as a friend, but they have demonstrated strategic reliability. So I don't care to elaborate any mor",
+    "answer_words": 153,
+    "note": "concept contribution explains only the expert half of the fused logit",
+    "concepts_pushing_to_pred": {
+     "R1": 5.12,
+     "R6": 1.62,
+     "R2": 6.37
+    }
+   },
+   {
+    "row": 156,
+    "gold": "Clear Reply",
+    "pred": "Ambivalent",
+    "p_gold": 0.001,
+    "p_pred": 0.998,
+    "encoder_p_gold": 0.014,
+    "expert_p_gold": 0.085,
+    "question": "Doesn't the United States have to come up with more money to actually have the missiles at the silos?",
+    "answer": "\nPresident Bush. The treaty and the protocols speak for themselves. But clearly, I think the new administration will be as interested as we have been in helping Russia in every way we possibly can. I expect that it'll get to that subject as well as it will to ag credits and a lot of other things. So I think that the treaty will be ratified, and I think it will be implemented. And to the degree the United States can be of assistance when times are tough for Russia, that will demonstrate our interest in this partnership when we help.\n ",
+    "answer_words": 100,
+    "note": "concept contribution explains only the expert half of the fused logit",
+    "concepts_pushing_to_pred": {
+     "R6": -3.5,
+     "R1": -3.25,
+     "R2": 0.25
+    }
+   },
+   {
+    "row": 45,
+    "gold": "Clear Reply",
+    "pred": "Clear Non-Reply",
+    "p_gold": 0.006,
+    "p_pred": 0.992,
+    "encoder_p_gold": 0.182,
+    "expert_p_gold": 0.024,
+    "question": "Have you reached a decision in the Rosenberg case?",
+    "answer": "\nTHE PRESIDENT. The Rosenberg case5 hasn't come up to me; therefore, I can't reach a decision on it until it does come up.\n5 Julius and Ethel Rosenberg had been sentenced to death for conspiring to give atomic bomb data to the Soviet Union. The presiding judge, I. R. Kaufman, had set the execution for the week of January 12, 1953, but granted a stay to allow a plea for executive clemency. The plea was sent to the Justice Department on January 10, 1953, to be presented to the President. President Truman did not make the final decision.\n[11.]  ",
+    "answer_words": 99,
+    "note": "concept contribution explains only the expert half of the fused logit",
+    "concepts_pushing_to_pred": {
+     "N1": 0.87,
+     "N2": 3.5,
+     "C1": -2.12
+    }
+   },
+   {
+    "row": 26,
+    "gold": "Ambivalent",
+    "pred": "Clear Reply",
+    "p_gold": 0.008,
+    "p_pred": 0.992,
+    "encoder_p_gold": 0.008,
+    "expert_p_gold": 0.435,
+    "question": "Is there anything that worries you about this plan?",
+    "answer": "\nPresident Bush. No, the only thing that worries me about the plan is that Hamas has said they want to destroy Israel. And the reason that worries me is how can you have two states side by side in peace if one of the partners does not recognize the other state's right to exist? It's illogical for somebody to say, I'm for a state side by side with another state, and yet I don't want the state to exist. And so we spent time talking about Hamas, and I assured the Prime Minister that our position is steady and strong, that Hamas must change.\nNow, we care about the Palestinian people\u2014and I say, \"we",
+    "answer_words": 360,
+    "note": "concept contribution explains only the expert half of the fused logit",
+    "concepts_pushing_to_pred": {
+     "R6": -0.13,
+     "R1": 1.0,
+     "R2": 3.12
+    }
+   },
+   {
+    "row": 74,
+    "gold": "Ambivalent",
+    "pred": "Clear Reply",
+    "p_gold": 0.01,
+    "p_pred": 0.99,
+    "encoder_p_gold": 0.012,
+    "expert_p_gold": 0.419,
+    "question": "Do you think the press conference should be regular\u2014like you hold it\u2014once a week, or twice a week?",
+    "answer": "\nTHE PRESIDENT. I think they ought to be with regularity. I think it adds to the information of the public as to what goes on, and I think they are entitled to know what is in the President's mind. ",
+    "answer_words": 39,
+    "note": "concept contribution explains only the expert half of the fused logit",
+    "concepts_pushing_to_pred": {
+     "R6": 0.75,
+     "C3": -6.62,
+     "N3": -3.12
+    }
+   }
+  ],
+  "cpoe_changes": {
+   "Amb->Cle": {
+    "both wrong": 0,
+    "now correct": 4,
+    "now wrong": 7
+   },
+   "Cle->Amb": {
+    "both wrong": 1,
+    "now correct": 1,
+    "now wrong": 3
+   },
+   "Cle->Cle": {
+    "both wrong": 2,
+    "now correct": 0,
+    "now wrong": 0
+   }
+  },
+  "f1_per_class": {
+   "encoder": [
+    0.763,
+    0.7841,
+    0.8378
+   ],
+   "cpoe": [
+    0.7602,
+    0.7511,
+    0.8049
+   ]
+  }
+ },
+ "dv": {
+  "top5_errors": [
+   {
+    "row": 36,
+    "gold": "Clear Reply",
+    "pred": "Ambivalent",
+    "p_gold": 0.004,
+    "p_pred": 0.98,
+    "encoder_p_gold": 0.008,
+    "expert_p_gold": 0.16,
+    "question": "Is it no longer important to track him down?",
+    "answer": "It's just an incorrect story. I mean, we got a lot of assets looking for . So whatever you want to read in that story, it's just not true, period.",
+    "answer_words": 30,
+    "note": "concept contribution explains only the expert half of the fused logit",
+    "concepts_pushing_to_pred": {
+     "R1": -3.62,
+     "R6": -1.37,
+     "R2": 0.13
+    }
+   },
+   {
+    "row": 188,
+    "gold": "Clear Non-Reply",
+    "pred": "Ambivalent",
+    "p_gold": 0.008,
+    "p_pred": 0.872,
+    "encoder_p_gold": 0.006,
+    "expert_p_gold": 0.438,
+    "question": " Why would this be a good idea or not?",
+    "answer": "No, I appreciate you trying to drag me in the '08 race. And this is the first attempt to do so, and I can understand why you would want to do that.I will tell you that, first of all, the American people have got to understand that here in the White House, we are concerned about high gasoline prices. We're concerned about high food prices. We're concerned about people staying in their homes. And we're concerned about student loans, just like I described. And Congress can be helpful. Congress, they can show leadership by dealing with these issues.And we'll consider interesting ideas. But, Jim, w",
+    "answer_words": 128,
+    "note": "concept contribution explains only the expert half of the fused logit",
+    "concepts_pushing_to_pred": {
+     "R4": 2.75,
+     "R6": -1.12,
+     "R2": 2.75
+    }
+   },
+   {
+    "row": 11,
+    "gold": "Clear Reply",
+    "pred": "Clear Non-Reply",
+    "p_gold": 0.009,
+    "p_pred": 0.887,
+    "encoder_p_gold": 0.096,
+    "expert_p_gold": 0.041,
+    "question": "Shape of the multinational force",
+    "answer": "In terms of the troops, that's what the meeting Monday is going to be about. And this is one of these issues that requires international consensus. People will put forth ideas, and we'll participate, in terms of trying to help develop a consensus about what the force ought to look like.In a general sense, though, the force needs to serve as a complement to a Lebanese force. See, that's the whole purpose of the force, is to strengthen the Lebanese Government by helping the Lebanese force move into the area. The whole cornerstone of the policy for Lebanon is for Lebanon to be free and able to go",
+    "answer_words": 193,
+    "note": "concept contribution explains only the expert half of the fused logit",
+    "concepts_pushing_to_pred": {
+     "N1": -0.12,
+     "N2": 2.0,
+     "C1": -3.12
+    }
+   },
+   {
+    "row": 281,
+    "gold": "Ambivalent",
+    "pred": "Clear Reply",
+    "p_gold": 0.015,
+    "p_pred": 0.985,
+    "encoder_p_gold": 0.108,
+    "expert_p_gold": 0.107,
+    "question": " Did she go already?",
+    "answer": "Oh, she already has\u2014[inaudible].",
+    "answer_words": 4,
+    "note": "concept contribution explains only the expert half of the fused logit",
+    "concepts_pushing_to_pred": {
+     "R6": 1.5,
+     "C4": -4.75,
+     "C1": 3.25
+    }
+   },
+   {
+    "row": 212,
+    "gold": "Ambivalent",
+    "pred": "Clear Reply",
+    "p_gold": 0.018,
+    "p_pred": 0.981,
+    "encoder_p_gold": 0.05,
+    "expert_p_gold": 0.252,
+    "question": "Will it happen in the next months?",
+    "answer": "Sometime next year, I would say.",
+    "answer_words": 6,
+    "note": "concept contribution explains only the expert half of the fused logit",
+    "concepts_pushing_to_pred": {
+     "N3": -5.37,
+     "C4": -4.0,
+     "R6": -0.13
+    }
+   }
+  ],
+  "cpoe_changes": {
+   "Amb->Cle": {
+    "both wrong": 2,
+    "now correct": 7,
+    "now wrong": 12
+   },
+   "Cle->Amb": {
+    "both wrong": 1,
+    "now correct": 6,
+    "now wrong": 3
+   }
+  },
+  "f1_per_class": {
+   "encoder": [
+    0.6358,
+    0.804,
+    0.6222
+   ],
+   "cpoe": [
+    0.6358,
+    0.7959,
+    0.6429
+   ]
+  }
+ }
+}

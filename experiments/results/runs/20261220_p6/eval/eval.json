@@ -1,0 +1,145 @@
+{
+ "note": "single Eval (237 rows, Task 1 labels from CSE-UOI task1_eval_labels.txt), registered in P6 plan before running",
+ "rows": [
+  {
+   "system": "trivial: majority (Ambivalent)",
+   "f1": 0.2203,
+   "kappa_ratio": 0.0,
+   "f1_per_class": [
+    0.0,
+    0.661,
+    0.0
+   ]
+  },
+  {
+   "system": "simple: answer length + LR",
+   "f1": 0.3713,
+   "kappa_ratio": 0.2347,
+   "f1_per_class": [
+    0.2742,
+    0.5083,
+    0.3314
+   ]
+  },
+  {
+   "system": "simple+: TF-IDF + LR",
+   "f1": 0.5266,
+   "kappa_ratio": 0.4288,
+   "f1_per_class": [
+    0.519,
+    0.6192,
+    0.4416
+   ]
+  },
+  {
+   "system": "features only: LLM concepts (Set C) + LR",
+   "f1": 0.6537,
+   "kappa_ratio": 0.7478,
+   "f1_per_class": [
+    0.7273,
+    0.61,
+    0.6239
+   ]
+  },
+  {
+   "system": "strong: SG42/sel",
+   "f1": 0.7581,
+   "kappa_ratio": 0.921,
+   "f1_per_class": [
+    0.7186,
+    0.7615,
+    0.7941
+   ]
+  },
+  {
+   "system": "strong: SG43/sel",
+   "f1": 0.7793,
+   "kappa_ratio": 0.9786,
+   "f1_per_class": [
+    0.7381,
+    0.7686,
+    0.8312
+   ]
+  },
+  {
+   "system": "strong: SG43/avg4-8",
+   "f1": 0.795,
+   "kappa_ratio": 1.0204,
+   "f1_per_class": [
+    0.763,
+    0.7841,
+    0.8378
+   ]
+  },
+  {
+   "system": "strong: D0/sel",
+   "f1": 0.7172,
+   "kappa_ratio": 0.8515,
+   "f1_per_class": [
+    0.7356,
+    0.7054,
+    0.7105
+   ]
+  },
+  {
+   "system": "ours: CPoE(SG43/avg4-8)",
+   "f1": 0.7721,
+   "kappa_ratio": 0.9766,
+   "f1_per_class": [
+    0.7602,
+    0.7511,
+    0.8049
+   ]
+  },
+  {
+   "system": "ours: CPoE(SG43/sel)",
+   "f1": 0.7714,
+   "kappa_ratio": 0.9603,
+   "f1_per_class": [
+    0.7349,
+    0.7544,
+    0.825
+   ]
+  },
+  {
+   "system": "ours: CPoE(SG42/sel)",
+   "f1": 0.7854,
+   "kappa_ratio": 0.9908,
+   "f1_per_class": [
+    0.7381,
+    0.7719,
+    0.8462
+   ]
+  },
+  {
+   "system": "ours: CPoE(D0/sel)",
+   "f1": 0.7589,
+   "kappa_ratio": 0.9421,
+   "f1_per_class": [
+    0.7456,
+    0.7411,
+    0.7901
+   ]
+  }
+ ],
+ "significance": {
+  "ours_vs_SG43/avg4-8": [
+   -0.0675,
+   0.0144
+  ],
+  "ours_vs_SG42/sel": [
+   -0.0298,
+   0.0696
+  ],
+  "ours_vs_SG43/sel": [
+   -0.0562,
+   0.0312
+  ],
+  "ours_vs_D0/sel": [
+   -0.0054,
+   0.1206
+  ]
+ },
+ "n": 237,
+ "n_url": 43
+}

@@ -3,3 +3,4 @@ pyarrow==25.0.1
 scikit-learn==1.7.2
 sentencepiece==0.2.3  # DeBERTa-v3 tokenizer (P5/D05)
 protobuf==7.37.1      # required by sentencepiece conversion in transformers
+matplotlib==3.10.9  # P6 report figures
