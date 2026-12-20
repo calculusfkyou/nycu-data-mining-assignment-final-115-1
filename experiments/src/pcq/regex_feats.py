@@ -52,6 +52,6 @@ def feats(d,vec,qcol='question'):
 if __name__ == "__main__":  # must reproduce the D02 cache when the TF-IDF is fit on all of train
     tr = pd.read_parquet("data/processed/train.parquet").reset_index(drop=True)
     G1, G2 = feats(tr, fit_vec(tr))
-    ref = pd.read_pickle("/home/tcyang/.cache/claude-tmp/claude-1000032/s/603415528257/scratchpad/d02a/featcache.pkl")
+    ref = pd.read_pickle("results/d02a_featcache.pkl")
     assert np.allclose(G1.values, ref[0].values) and np.allclose(G2.values, ref[1].values), "port differs from D02"
     print("regex_feats OK", G1.shape, G2.shape)

@@ -12,7 +12,7 @@ from scipy.stats import spearmanr
 from sklearn.metrics import roc_auc_score
 
 # shortcut: regex features come from the D02 prototype cache; port g1() into src/pcq before the full run.
-G1_CACHE = "/home/tcyang/.cache/claude-tmp/claude-1000032/s/603415528257/scratchpad/d02a/featcache.pkl"
+G1_CACHE = "results/d02a_featcache.pkl"  # D02 prototype regex features (train text only)
 REGEX_PAIR = {"N1": "refuse", "N2": "ignor", "N3": "clarif", "C2": "hedge", "C3": "num"}
 EVA = {"Explicit": "Explicit", "Implicit": "Implicit", "Dodging": "Dodging", "Deflection": "Deflection",
        "Partial/half-answer": "Partial", "General": "General", "Declining to answer": "Declining",
