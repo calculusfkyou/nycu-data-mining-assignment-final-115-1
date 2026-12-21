@@ -1,0 +1,247 @@
+{
+  "locked_at_utc": "2026-12-21T09:28:39.018699+00:00",
+  "eval_gold_accessed": false,
+  "config_registry_sha256": "98d2247348cfbc8b73a185840a84f03aa7b38a679ee0edb426b00c4ddbeefe2a",
+  "frozen_eval_predictions_csv": "outputs/phase6_final/portable/frozen_eval_predictions.csv",
+  "frozen_eval_predictions_sha256": "9b942bc7f7ff0eb1598403a7656b602de7ab6b7246f6212def4e972bd3e8c148",
+  "frozen_eval_probs_csv": "outputs/phase6_final/portable/frozen_eval_probs.csv",
+  "frozen_eval_probs_sha256": "6e31122b1c085adc18ca73dcf879fc8913c7959f87978e8c9be78a9df8fe21aa",
+  "source_feature_hashes": {
+    "eval_csv_blind": "8d70692c262985819c8d08e59e5e11b4ed984fd951aa4a2c016cf5439bfb374e",
+    "sg43_eval_parquet": "a3e031f65dad74c715fd7373cbfc3d43cc93bb97cfa94436f254074413f88a69",
+    "d0_eval_parquet": "ea34fa2479d33bd997f179c5bc8d3a2de7d3c66eae50f1117ebdf9b3fa7bb007",
+    "llama_concepts_eval_parquet": "8cf4b40e9a1bd8ca30a7a7ad3947a3c970b5c2d2d066c2e63cbf4c4005263a0e",
+    "qwen_exp3_evidence_eval_jsonl": "3ef0a4849ee7e5027c28c5a9fd42916dea2f3bfb142d93ea16664b56d15c3003",
+    "qwen_exp1_direct_eval_jsonl": "a872fde43298c2f39055025d2fe7d80a5944894576b49d90bc46bbbd038fe66a",
+    "portable_eval_features_numeric": "9c4136b3f3d00cd25f7c3400a3632ae9790eca5d99f9fe6446f97e2aa5493351",
+    "f4b_model_params": "c8c3a8bf52ed86a5b5fea2686e046c14e95889b4037ec733f1294e7219db9d2d",
+    "f6_model_params": "491b2a619f8cc7a26f200fd19266641a26a4dedc6845dca30f000e1c0263240a"
+  },
+  "selected_hyperparams_full_train": {
+    "tfidf_c": 3.0,
+    "e2u_c": 0.3,
+    "e3u_c": 1.0,
+    "f4b_c": 0.3,
+    "m9_c": 0.03,
+    "f6_reg": 0.5,
+    "f6_sigmoid_b": 0.883208
+  },
+  "qwen_eval_measured_costs": {
+    "exp3_evidence": {
+      "n_calls": 191,
+      "prompt_tokens": 163204,
+      "completion_tokens": 38003,
+      "total_tokens": 201207,
+      "total_latency_s": 1113.41
+    },
+    "exp1_direct": {
+      "n_calls": 237,
+      "prompt_tokens": 135534,
+      "completion_tokens": 7179,
+      "total_tokens": 142713,
+      "total_latency_s": 305.22
+    }
+  },
+  "models": {
+    "majority_ambivalent": {
+      "status": "locked",
+      "n_rows": 237,
+      "coverage": "237/237",
+      "failure_count": 0,
+      "has_probs": true,
+      "pred_sha256": "391c2706071d453711892e28e2be71792705cb868e1c903414a031b5d5bee0d9",
+      "prob_sha256": "c363c52f72905c4ab1948f5c7356d17122ea25a9eaaba07f9543d9c1cf8a23e5",
+      "class_counts": {
+        "Clear Reply": 0,
+        "Ambivalent": 237,
+        "Clear Non-Reply": 0
+      }
+    },
+    "tfidf_lr": {
+      "status": "locked",
+      "n_rows": 237,
+      "coverage": "237/237",
+      "failure_count": 0,
+      "has_probs": true,
+      "pred_sha256": "acbee2a6bfaee23a0f926a0cb135fc5d3e27bfd40e37acd58b9ad274b6da97ef",
+      "prob_sha256": "3985f2818338679e96cc5f9f22e81092b0d6a3ebdca3ed78671434eae27972da",
+      "class_counts": {
+        "Clear Reply": 75,
+        "Ambivalent": 125,
+        "Clear Non-Reply": 37
+      }
+    },
+    "M1_sg43_sel_raw": {
+      "status": "locked",
+      "n_rows": 237,
+      "coverage": "237/237",
+      "failure_count": 0,
+      "has_probs": true,
+      "pred_sha256": "8afcfd65541681af00e879b6581ecb701211b433530731217e75945acdd3d1cd",
+      "prob_sha256": "03318a268fdf1d411d39ecd5dd0f5c96a9340a2b5fa9a729f2023cbf0dd46fd9",
+      "class_counts": {
+        "Clear Reply": 83,
+        "Ambivalent": 112,
+        "Clear Non-Reply": 42
+      }
+    },
+    "M2_d0_sel_raw": {
+      "status": "locked",
+      "n_rows": 237,
+      "coverage": "237/237",
+      "failure_count": 0,
+      "has_probs": true,
+      "pred_sha256": "8e12a87e81d243faa1d7fcfb6f58a9f747a54a06b7de00d179e16a91a5a32d2b",
+      "prob_sha256": "3c7c5dfcee4fa178cd170937be8c0b44b5d81572a061569e0fad56e46b8964d6",
+      "class_counts": {
+        "Clear Reply": 89,
+        "Ambivalent": 107,
+        "Clear Non-Reply": 41
+      }
+    },
+    "M3a_sg43_d0_avg_raw": {
+      "status": "locked",
+      "n_rows": 237,
+      "coverage": "237/237",
+      "failure_count": 0,
+      "has_probs": true,
+      "pred_sha256": "84f8a3ce412402209789335929e15224bfe5e94af9675df8a0296a41533040be",
+      "prob_sha256": "80211b698e5b21fb78ed1b006f6a0e67e70b41513182fda308996940e0403436",
+      "class_counts": {
+        "Clear Reply": 82,
+        "Ambivalent": 114,
+        "Clear Non-Reply": 41
+      }
+    },
+    "E2u_llama_concepts_lr": {
+      "status": "locked",
+      "n_rows": 237,
+      "coverage": "237/237",
+      "failure_count": 0,
+      "has_probs": true,
+      "pred_sha256": "1bc3bcadd53a76fb66fc9661157c3bd57fd8ce9306636746b49383c1e0731764",
+      "prob_sha256": "cb703f59315a0fd885a92c61efe3291445a6029f6386418919c61cab86e688de",
+      "class_counts": {
+        "Clear Reply": 49,
+        "Ambivalent": 155,
+        "Clear Non-Reply": 33
+      }
+    },
+    "E3u_qwen_evid_sib_lr": {
+      "status": "locked",
+      "n_rows": 237,
+      "coverage": "237/237",
+      "failure_count": 0,
+      "has_probs": true,
+      "pred_sha256": "bbfd1fae22888d5837924b35afa98d127c60a84058ea4e4f6c796c98acf3c433",
+      "prob_sha256": "89629d74eebaba9309b3ceeb262960e77926405f24a8ad862816fbb00771907e",
+      "class_counts": {
+        "Clear Reply": 71,
+        "Ambivalent": 151,
+        "Clear Non-Reply": 15
+      }
+    },
+    "our_qwen_exp3_evidence": {
+      "status": "locked",
+      "n_rows": 237,
+      "coverage": "237/237",
+      "failure_count": 0,
+      "has_probs": false,
+      "pred_sha256": "e940b55738f9bf5902d9b5d73814ec40cd7a8b5e6d0e04e1b73e9a3c7bdc21a0",
+      "prob_sha256": null,
+      "class_counts": {
+        "Clear Reply": 78,
+        "Ambivalent": 129,
+        "Clear Non-Reply": 30
+      }
+    },
+    "F1_avg_3exp_E1_E2_E3": {
+      "status": "locked",
+      "n_rows": 237,
+      "coverage": "237/237",
+      "failure_count": 0,
+      "has_probs": true,
+      "pred_sha256": "060a68d15feaa64378006339a7b493146f199ab545312953046bac9a1b855c6c",
+      "prob_sha256": "75619a4a925ff7fc55d01667bd28c9898840f6bd0467375856209b7ee85e5e1d",
+      "class_counts": {
+        "Clear Reply": 74,
+        "Ambivalent": 130,
+        "Clear Non-Reply": 33
+      }
+    },
+    "F2_fixed_poe_3exp_CPoE": {
+      "status": "locked",
+      "n_rows": 237,
+      "coverage": "237/237",
+      "failure_count": 0,
+      "has_probs": true,
+      "pred_sha256": "c75123ac5c8c09d2e3a36ba704c431bc873ae37238ea03672b7569f1534e5029",
+      "prob_sha256": "79839e5de4ca7ff9da5b694c7c938aa23380f03c89ed9bdb5baa151d3656124c",
+      "class_counts": {
+        "Clear Reply": 86,
+        "Ambivalent": 100,
+        "Clear Non-Reply": 51
+      }
+    },
+    "F4b_lr_stack_expert_probs": {
+      "status": "locked",
+      "n_rows": 237,
+      "coverage": "237/237",
+      "failure_count": 0,
+      "has_probs": true,
+      "pred_sha256": "9d0c8a6a7c055edc8a831de43fb22f9eb5cee42428ff4fa4a2b2a7ab567a342b",
+      "prob_sha256": "f94c850b5d18599ea44fe27622964ec0e16720b50a6eac6086bb926f70fc6202",
+      "class_counts": {
+        "Clear Reply": 74,
+        "Ambivalent": 128,
+        "Clear Non-Reply": 35
+      }
+    },
+    "F6_conditional_gating": {
+      "status": "locked",
+      "n_rows": 237,
+      "coverage": "237/237",
+      "failure_count": 0,
+      "has_probs": true,
+      "pred_sha256": "1f24ec97bc148fc7040729fe4b98c4a4d9d68318d6b26f0fa9070934e1dde6c0",
+      "prob_sha256": "4afe9eb0007bdf3a2f506fbaed7a0d0708ae8b643b633c00f38c3feb1e0f7fa5",
+      "class_counts": {
+        "Clear Reply": 79,
+        "Ambivalent": 123,
+        "Clear Non-Reply": 35
+      }
+    },
+    "our_qwen_exp1_direct": {
+      "status": "locked",
+      "n_rows": 237,
+      "coverage": "237/237",
+      "failure_count": 0,
+      "has_probs": false,
+      "pred_sha256": "e1784c30760bd833c5c5efb4c7dd5db5e9d785e61280b527fcd5dd3e66c6b3ac",
+      "prob_sha256": null,
+      "class_counts": {
+        "Clear Reply": 83,
+        "Ambivalent": 131,
+        "Clear Non-Reply": 23
+      }
+    },
+    "our_arch_c_nested_clean": {
+      "status": "unavailable",
+      "reason": "Phase 3 neural model checkpoints (roberta/deberta) were not persisted on disk; Train/Dev npz only.",
+      "coverage": "0/237",
+      "failure_count": 0
+    },
+    "M6_archc_plus_llama_concepts": {
+      "status": "unavailable",
+      "reason": "Phase 3 neural model checkpoints (roberta/deberta) were not persisted on disk; Train/Dev npz only.",
+      "coverage": "0/237",
+      "failure_count": 0
+    },
+    "M10_unified_full": {
+      "status": "unavailable",
+      "reason": "Phase 3 neural model checkpoints (roberta/deberta) were not persisted on disk; Train/Dev npz only.",
+      "coverage": "0/237",
+      "failure_count": 0
+    }
+  }
+}

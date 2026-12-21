@@ -1,0 +1,67 @@
+{
+  "manifest_version": "1.0-frozen",
+  "frozen_date": "2026-12-21",
+  "branch": "experiments-cthou",
+  "pre_eval_commit": "7fda3a4602ecadd2c1be32e3c5587b3c443889d9",
+  "teammate_reference": "origin/experiments-cpoe@2c25b22",
+  "reproduction_levels": {
+    "level1_github_only_zero_gpu": {
+      "description": "Works immediately after cloning GitHub (no raw data, no local caches, no GPU, no Eval gold needed).",
+      "commands": [
+        "python experiments/phase6_final/cli.py --mode cached",
+        "python experiments/phase6_final/cli.py --mode verify",
+        "python experiments/phase6_final/cli.py --mode reproduce-f4b",
+        "python experiments/phase6_final/cli.py --mode figures"
+      ],
+      "tracked_portable_assets": [
+        "outputs/phase6_final/unified_scoreboard.csv",
+        "outputs/phase6_final/reproduction_audit.csv",
+        "outputs/phase6_final/dependency_audit.csv",
+        "outputs/phase6_final/expert_complementarity.csv",
+        "outputs/phase6_final/expert_ablation.csv",
+        "outputs/phase6_final/f4b_vs_average.csv",
+        "outputs/phase6_final/arch_c_retrospective.csv",
+        "outputs/phase6_final/generalization_analysis.csv",
+        "outputs/phase6_final/routing_cost_summary.csv",
+        "outputs/phase6_final/statistical_tests.csv",
+        "outputs/phase6_final/calibration_summary.csv",
+        "outputs/phase6_final/error_casebook.csv",
+        "outputs/phase6_final/portable/oof_probs_locked.csv",
+        "outputs/phase6_final/portable/dev_probs_locked.csv",
+        "outputs/phase6_final/portable/frozen_eval_predictions.csv",
+        "outputs/phase6_final/portable/frozen_eval_probs.csv",
+        "outputs/phase6_final/portable/eval_features_numeric_only.csv",
+        "outputs/phase6_final/portable/f4b_model_params.json",
+        "outputs/phase6_final/portable/f6_model_params.json"
+      ]
+    },
+    "level2_local_cache_cpu_rebuild": {
+      "description": "Rebuilds Goal 1 audit, Goal 2 analysis, blind Eval lock, and one-time scoring using local gitignored caches.",
+      "commands": [
+        "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python experiments/phase6_final/audit_goal1.py",
+        "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python experiments/phase6_final/analysis_goal2.py",
+        "python experiments/phase6_final/build_frozen_eval_predictions.py",
+        "python experiments/phase6_final/score_frozen_eval.py"
+      ],
+      "gitignored_local_assets": [
+        {"path": "data/eval.csv", "sha256": "8d70692c262985819c8d08e59e5e11b4ed984fd951aa4a2c016cf5439bfb374e", "source": "CSE-UOI clarity_task_evaluation_dataset.csv"},
+        {"path": "outputs/phase6_final/local_cache/task1_eval_labels.txt", "sha256": "d452123c7afdd62a20aa84157572dec0a5559260055a4577376c46aed9b11fba", "source": "CSE-UOI commit 5d62a9b5cc865027588fed1ecddf484b4bf05190"},
+        {"path": "outputs/phase6_final/local_cache/exp3_evidence_eval_qwen3.5-9b.jsonl", "sha256": "3ef0a4849ee7e5027c28c5a9fd42916dea2f3bfb142d93ea16664b56d15c3003", "source": "Qwen3.5-9B vLLM single-GPU run (191 turns, 237/237, 0 failures)"},
+        {"path": "outputs/phase6_final/local_cache/exp1_direct_eval_qwen3.5-9b.jsonl", "sha256": "a872fde43298c2f39055025d2fe7d80a5944894576b49d90bc46bbbd038fe66a", "source": "Qwen3.5-9B vLLM single-GPU run (237 rows, 0 failures)"},
+        {"path": "outputs/phase5_llm/local_cache/exp3_evidence_train_qwen3.5-9b.jsonl", "source": "Phase 5 Train 3,448 (2,062 turns)"},
+        {"path": "outputs/phase5_llm/local_cache/exp3_evidence_dev_qwen3.5-9b.jsonl", "source": "Phase 5 Dev 308 (191 turns)"},
+        {"path": "outputs/phase5_llm/local_cache/exp1_direct_dev_qwen3.5-9b.jsonl", "source": "Phase 5 Dev 308 direct"},
+        {"path": "outputs/phase6_final/local_cache/cpoe_eval/sg43_eval.parquet", "sha256": "a3e031f65dad74c715fd7373cbfc3d43cc93bb97cfa94436f254074413f88a69", "source": "origin/experiments-cpoe"},
+        {"path": "outputs/phase6_final/local_cache/cpoe_eval/d0_eval.parquet", "sha256": "ea34fa2479d33bd997f179c5bc8d3a2de7d3c66eae50f1117ebdf9b3fa7bb007", "source": "origin/experiments-cpoe"},
+        {"path": "outputs/phase6_final/local_cache/cpoe_eval/llama_concepts_eval.parquet", "sha256": "8cf4b40e9a1bd8ca30a7a7ad3947a3c970b5c2d2d066c2e63cbf4c4005263a0e", "source": "origin/experiments-cpoe"}
+      ]
+    },
+    "level3_full_gpu_pipeline": {
+      "description": "Re-run single-GPU vLLM inference for Qwen3.5-9B Eval 237 (requires RTX A6000 / 24GB+ VRAM).",
+      "model_path": "/mnt/NAS2/cthou/llm/models/Qwen3.5-9B",
+      "model_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "env": "/tmp/venv-vllm (vLLM 0.34.0, torch 2.14.0+cu132)",
+      "command": "python experiments/phase6_final/run_eval_qwen.py --exp both --base-url http://127.0.0.1:8778/v1 --workers 6"
+    }
+  }
+}

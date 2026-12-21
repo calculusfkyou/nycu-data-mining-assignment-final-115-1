@@ -1,0 +1,35 @@
+{
+  "model": "F6_conditional_gating",
+  "reg": 0.5,
+  "gate_feature_names": [
+    "ent_e1",
+    "jsd_sg43_d0",
+    "log1p_turn_size",
+    "log1p_answer_words",
+    "is_strict_multi"
+  ],
+  "gate_scaler_mean": [
+    0.29289529,
+    0.09471758,
+    1.10335547,
+    4.88508253,
+    0.62529002
+  ],
+  "gate_scaler_scale": [
+    0.30375818,
+    0.18255868,
+    0.37288066,
+    1.60130038,
+    0.48404794
+  ],
+  "gate_theta": [
+    -0.00489911,
+    -0.00405725,
+    0.00254202,
+    0.00096318,
+    0.00208896,
+    2.0231707
+  ],
+  "gate_sigmoid_b": 0.883208,
+  "m9_selected_C": 0.03
+}

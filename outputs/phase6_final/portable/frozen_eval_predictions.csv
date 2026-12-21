@@ -1,0 +1,238 @@
+uid,majority_ambivalent,tfidf_lr,M1_sg43_sel_raw,M2_d0_sel_raw,M3a_sg43_d0_avg_raw,E2u_llama_concepts_lr,E3u_qwen_evid_sib_lr,our_qwen_exp3_evidence,F1_avg_3exp_E1_E2_E3,F2_fixed_poe_3exp_CPoE,F4b_lr_stack_expert_probs,F6_conditional_gating,our_qwen_exp1_direct
+eval_0000,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0001,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Ambivalent
+eval_0002,Ambivalent,Clear Non-Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Clear Non-Reply,Ambivalent,Ambivalent,Ambivalent
+eval_0003,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0004,Ambivalent,Clear Non-Reply,Clear Reply,Clear Reply,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Ambivalent,Clear Reply,Ambivalent
+eval_0005,Ambivalent,Clear Non-Reply,Clear Reply,Clear Reply,Clear Reply,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0006,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0007,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply
+eval_0008,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0009,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Clear Reply,Ambivalent
+eval_0010,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Ambivalent
+eval_0011,Ambivalent,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply
+eval_0012,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Clear Reply
+eval_0013,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply
+eval_0014,Ambivalent,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Ambivalent,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply
+eval_0015,Ambivalent,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Ambivalent,Ambivalent,Clear Non-Reply,Ambivalent,Clear Non-Reply,Clear Non-Reply,Ambivalent,Clear Non-Reply
+eval_0016,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0017,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0018,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Ambivalent,Clear Reply,Ambivalent
+eval_0019,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0020,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0021,Ambivalent,Clear Non-Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0022,Ambivalent,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply
+eval_0023,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0024,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply
+eval_0025,Ambivalent,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Clear Reply
+eval_0026,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0027,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0028,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0029,Ambivalent,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0030,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0031,Ambivalent,Clear Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Ambivalent,Ambivalent,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Ambivalent
+eval_0032,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0033,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0034,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0035,Ambivalent,Clear Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply
+eval_0036,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0037,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0038,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0039,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0040,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0041,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0042,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply
+eval_0043,Ambivalent,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0044,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Clear Reply
+eval_0045,Ambivalent,Clear Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Ambivalent,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Ambivalent
+eval_0046,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0047,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0048,Ambivalent,Clear Non-Reply,Ambivalent,Clear Non-Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Clear Non-Reply,Ambivalent,Ambivalent,Ambivalent
+eval_0049,Ambivalent,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0050,Ambivalent,Clear Non-Reply,Clear Non-Reply,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply
+eval_0051,Ambivalent,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Clear Non-Reply,Ambivalent,Ambivalent,Clear Non-Reply
+eval_0052,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0053,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0054,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0055,Ambivalent,Clear Reply,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Ambivalent,Clear Reply,Clear Reply,Ambivalent,Clear Reply
+eval_0056,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0057,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Clear Reply
+eval_0058,Ambivalent,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0059,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply
+eval_0060,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0061,Ambivalent,Ambivalent,Ambivalent,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0062,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Clear Reply
+eval_0063,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0064,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0065,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0066,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0067,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0068,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0069,Ambivalent,Clear Non-Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0070,Ambivalent,Clear Non-Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0071,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Clear Reply
+eval_0072,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0073,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0074,Ambivalent,Clear Non-Reply,Clear Reply,Clear Reply,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Ambivalent
+eval_0075,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0076,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0077,Ambivalent,Clear Reply,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0078,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0079,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0080,Ambivalent,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0081,Ambivalent,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0082,Ambivalent,Clear Non-Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0083,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0084,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Ambivalent
+eval_0085,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Clear Reply,Ambivalent,Ambivalent,Ambivalent
+eval_0086,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Clear Reply,Ambivalent,Ambivalent,Ambivalent
+eval_0087,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0088,Ambivalent,Ambivalent,Ambivalent,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0089,Ambivalent,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0090,Ambivalent,Clear Non-Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0091,Ambivalent,Clear Non-Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0092,Ambivalent,Clear Non-Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0093,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0094,Ambivalent,Ambivalent,Clear Non-Reply,Ambivalent,Ambivalent,Ambivalent,Clear Non-Reply,Clear Non-Reply,Ambivalent,Clear Non-Reply,Ambivalent,Clear Non-Reply,Ambivalent
+eval_0095,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0096,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0097,Ambivalent,Clear Non-Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Clear Non-Reply,Ambivalent,Ambivalent,Ambivalent
+eval_0098,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Ambivalent,Ambivalent,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Ambivalent
+eval_0099,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0100,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0101,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0102,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Clear Non-Reply,Clear Non-Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0103,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0104,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0105,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0106,Ambivalent,Ambivalent,Ambivalent,Clear Non-Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0107,Ambivalent,Ambivalent,Ambivalent,Clear Non-Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0108,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Clear Reply,Ambivalent,Ambivalent,Ambivalent
+eval_0109,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0110,Ambivalent,Clear Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply
+eval_0111,Ambivalent,Ambivalent,Clear Non-Reply,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Ambivalent
+eval_0112,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0113,Ambivalent,Ambivalent,Clear Reply,Clear Non-Reply,Clear Non-Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Clear Non-Reply,Ambivalent,Ambivalent,Ambivalent
+eval_0114,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0115,Ambivalent,Ambivalent,Clear Reply,Clear Non-Reply,Clear Non-Reply,Clear Reply,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Ambivalent,Ambivalent,Ambivalent
+eval_0116,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0117,Ambivalent,Clear Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Ambivalent
+eval_0118,Ambivalent,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0119,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0120,Ambivalent,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Ambivalent,Ambivalent,Clear Non-Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0121,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Ambivalent
+eval_0122,Ambivalent,Ambivalent,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0123,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0124,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0125,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Clear Reply,Ambivalent,Clear Reply,Clear Reply
+eval_0126,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Ambivalent,Clear Reply,Clear Reply,Ambivalent,Clear Reply
+eval_0127,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0128,Ambivalent,Clear Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Ambivalent
+eval_0129,Ambivalent,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0130,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0131,Ambivalent,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Clear Reply
+eval_0132,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Clear Non-Reply,Ambivalent,Ambivalent,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Ambivalent
+eval_0133,Ambivalent,Ambivalent,Clear Non-Reply,Ambivalent,Clear Non-Reply,Clear Non-Reply,Ambivalent,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Ambivalent
+eval_0134,Ambivalent,Ambivalent,Ambivalent,Clear Reply,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0135,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Clear Reply
+eval_0136,Ambivalent,Ambivalent,Ambivalent,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0137,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Non-Reply,Ambivalent,Ambivalent,Ambivalent,Clear Non-Reply,Ambivalent,Clear Non-Reply,Ambivalent
+eval_0138,Ambivalent,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Ambivalent,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Ambivalent
+eval_0139,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Ambivalent,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Ambivalent
+eval_0140,Ambivalent,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0141,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0142,Ambivalent,Clear Non-Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0143,Ambivalent,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0144,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0145,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Ambivalent,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Ambivalent
+eval_0146,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Clear Non-Reply,Clear Non-Reply,Ambivalent,Clear Non-Reply,Ambivalent,Ambivalent,Ambivalent
+eval_0147,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0148,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0149,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0150,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0151,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0152,Ambivalent,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Ambivalent,Ambivalent,Clear Non-Reply,Ambivalent,Clear Non-Reply,Ambivalent,Ambivalent,Clear Non-Reply
+eval_0153,Ambivalent,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Ambivalent,Ambivalent,Clear Non-Reply,Ambivalent,Clear Non-Reply,Ambivalent,Ambivalent,Ambivalent
+eval_0154,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0155,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Clear Reply
+eval_0156,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0157,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply
+eval_0158,Ambivalent,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Ambivalent,Ambivalent,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply
+eval_0159,Ambivalent,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0160,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Clear Non-Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0161,Ambivalent,Clear Non-Reply,Clear Reply,Clear Reply,Clear Reply,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0162,Ambivalent,Clear Non-Reply,Clear Reply,Clear Reply,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0163,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0164,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply
+eval_0165,Ambivalent,Clear Reply,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Ambivalent
+eval_0166,Ambivalent,Ambivalent,Clear Non-Reply,Ambivalent,Ambivalent,Clear Non-Reply,Ambivalent,Ambivalent,Ambivalent,Clear Non-Reply,Ambivalent,Ambivalent,Clear Reply
+eval_0167,Ambivalent,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply
+eval_0168,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0169,Ambivalent,Clear Non-Reply,Ambivalent,Clear Reply,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0170,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0171,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0172,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0173,Ambivalent,Ambivalent,Ambivalent,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0174,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0175,Ambivalent,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Ambivalent,Clear Reply,Ambivalent,Clear Reply,Clear Reply
+eval_0176,Ambivalent,Clear Non-Reply,Ambivalent,Clear Non-Reply,Ambivalent,Clear Non-Reply,Ambivalent,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Ambivalent,Ambivalent
+eval_0177,Ambivalent,Clear Non-Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Clear Non-Reply,Ambivalent,Ambivalent,Ambivalent
+eval_0178,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0179,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Clear Non-Reply
+eval_0180,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0181,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply
+eval_0182,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Ambivalent
+eval_0183,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Clear Non-Reply,Ambivalent,Ambivalent,Ambivalent,Clear Non-Reply,Ambivalent,Ambivalent,Ambivalent
+eval_0184,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Clear Reply,Ambivalent,Ambivalent,Clear Reply
+eval_0185,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0186,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0187,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0188,Ambivalent,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Clear Reply
+eval_0189,Ambivalent,Ambivalent,Ambivalent,Clear Reply,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0190,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0191,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0192,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0193,Ambivalent,Clear Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply
+eval_0194,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Ambivalent
+eval_0195,Ambivalent,Clear Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Clear Non-Reply,Ambivalent,Ambivalent,Ambivalent
+eval_0196,Ambivalent,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Ambivalent,Clear Reply,Clear Reply,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Ambivalent
+eval_0197,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Clear Non-Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0198,Ambivalent,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0199,Ambivalent,Ambivalent,Clear Reply,Ambivalent,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0200,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0201,Ambivalent,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply
+eval_0202,Ambivalent,Clear Non-Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Clear Non-Reply,Clear Non-Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0203,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0204,Ambivalent,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0205,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Ambivalent,Clear Reply,Clear Reply
+eval_0206,Ambivalent,Ambivalent,Clear Non-Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Clear Non-Reply,Ambivalent,Ambivalent,Ambivalent
+eval_0207,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0208,Ambivalent,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0209,Ambivalent,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0210,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0211,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Ambivalent
+eval_0212,Ambivalent,Clear Reply,Clear Non-Reply,Clear Reply,Clear Non-Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Clear Non-Reply,Ambivalent,Ambivalent,Ambivalent
+eval_0213,Ambivalent,Clear Non-Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0214,Ambivalent,Clear Non-Reply,Ambivalent,Clear Reply,Ambivalent,Ambivalent,Clear Non-Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0215,Ambivalent,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Ambivalent,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Ambivalent
+eval_0216,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0217,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0218,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0219,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Clear Reply
+eval_0220,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0221,Ambivalent,Clear Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Ambivalent,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply,Clear Non-Reply
+eval_0222,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0223,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Clear Reply,Ambivalent,Ambivalent,Clear Reply
+eval_0224,Ambivalent,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0225,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0226,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0227,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0228,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0229,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0230,Ambivalent,Clear Non-Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0231,Ambivalent,Ambivalent,Clear Reply,Ambivalent,Clear Reply,Ambivalent,Clear Reply,Clear Reply,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0232,Ambivalent,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Ambivalent,Clear Reply,Ambivalent,Clear Reply,Ambivalent
+eval_0233,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Ambivalent,Ambivalent,Ambivalent,Clear Reply,Clear Reply,Clear Reply,Clear Reply,Clear Reply
+eval_0234,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0235,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent
+eval_0236,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent,Ambivalent

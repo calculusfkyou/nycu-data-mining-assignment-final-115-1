@@ -1,4 +1,20 @@
-# NYCU Data Mining Final Project — CLARITY Deep EDA (`EDA` Branch)
+# NYCU Data Mining Final Project — CLARITY (`experiments-cthou` Final Freeze)
+
+> **Status**: **RESEARCH FROZEN (2026-12-21)** ｜ **Pre-Eval Commit**: `7fda3a4` ｜ **Teammate Ref**: `origin/experiments-cpoe@2c25b22`
+> **Start Here (10-min Teammate Onboarding)**: [`FINAL_FREEZE.md`](FINAL_FREEZE.md) · [`CLARITY_FINAL_HANDOFF.md`](reports/CLARITY_FINAL_HANDOFF.md) · [`CLARITY_FINAL_RESEARCH_REPORT.md`](reports/CLARITY_FINAL_RESEARCH_REPORT.md) · [`CLARITY_FINAL_AUDIT.md`](reports/CLARITY_FINAL_AUDIT.md) · [`CLARITY_MODEL_CARDS.md`](reports/CLARITY_MODEL_CARDS.md) · [`CLARITY_PRESENTATION_KIT.md`](reports/CLARITY_PRESENTATION_KIT.md)
+> **Core Scoreboard (Macro-F1, `Eval 237` = public-label offline reevaluation)**:
+> `F6: Cond Gating` OOF **`0.7050`** / Dev `0.7631` / Eval **`0.8058`** (ECE **`0.0433`**) · `Qwen Evidence (exp3)` Dev `0.7045` / Eval **`0.8035`** (97.47% grounded) · `F4b: Expert LR Stack` OOF `0.6932` / Dev **`0.7920`** / Eval **`0.7960`** (Brier **`0.2713`**, LL **`0.4545`**) · `F1: 3-Expert Avg` Eval `0.7808` · `E1: SG43+D0 Avg` Eval `0.7617` · `Arch C (Original)` OOF `0.6741` / Dev `0.7259` / Eval `unavailable` (Phase 3 checkpoints not saved).
+> **Zero-GPU GitHub-Only Reproduction**:
+> ```bash
+> python experiments/phase6_final/cli.py --mode cached
+> python experiments/phase6_final/cli.py --mode verify
+> python experiments/phase6_final/cli.py --mode reproduce-f4b
+> python experiments/phase6_final/cli.py --mode figures
+> ```
+
+---
+
+## Historical Phase 1–2 Deep EDA Summary (`EDA` Branch Baseline)
 
 > **Task**: SemEval-2026 Task 6 — CLARITY (Political Question-Answering Evasion Detection)  
 > **Dataset**: [`ailsntua/QEvasion`](https://huggingface.co/datasets/ailsntua/QEvasion) (`Train = 3,448`, `Dev = 308`, `Eval = 237`; total `3,993` rows)  

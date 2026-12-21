@@ -210,9 +210,9 @@ def fig03_arch_c_vs_f4b_architecture() -> None:
     _box(ax, 0.25, 6.8, 2.9, 2.1, "Expert 1 (E1)\nSG43 (sel) + D0 (sel)\nAverage Probs\n(3-dim)\n*Val-selected ckpt", "#ebf8ff", "#2b6cb0", 8.6)
     _box(ax, 3.55, 6.8, 2.9, 2.1, "Expert 2 (E2u)\nLlama-3.1-8B\n16 R/C/N Concepts\n→ Nested LR\n(3-dim)", "#faf5ff", "#805ad5", 8.6)
     _box(ax, 6.85, 6.8, 2.9, 2.1, "Expert 3 (E3u)\nQwen Evidence (7d)\n+ Sibling Rel (7d)\n→ Nested LR\n(3-dim)", "#fffaf0", "#dd6b20", 8.6)
-    # Explicit E1 -> E3 coupling annotation!
-    ax.annotate("", xy=(6.85, 8.65), xytext=(3.15, 8.65), arrowprops=dict(arrowstyle="->", color="#c53030", lw=1.8, linestyle="--", connectionstyle="arc3,rad=-0.18"))
-    ax.text(5.0, 9.58, "Coupling: sib_ml_cr_gap_to_max from E1 P(CR)", ha="center", va="center", fontsize=8.1, color="#c53030", fontweight="bold")
+    # Explicit E1 -> E3 coupling annotation (clear above E2 box)
+    ax.annotate("", xy=(8.3, 8.95), xytext=(1.7, 8.95), arrowprops=dict(arrowstyle="->", color="#c53030", lw=1.8, linestyle="--", connectionstyle="arc3,rad=-0.09"))
+    ax.text(5.0, 9.72, "Coupling: sib_ml_cr_gap_to_max from E1 P(CR)", ha="center", va="center", fontsize=8.1, color="#c53030", fontweight="bold")
     _box(ax, 1.8, 3.8, 6.4, 1.4, "Concatenated 9-dim Expert Probs [E1, E2u, E3u]\n→ StandardScaler + L2 Logistic Regression\n(Strict outer-fold isolation: inner refit of E2u/E3u)", "#fff5f5", "#c53030", 9.1, "bold")
     ev_txt = f"{f4['eval_f1']:.4f}" if pd.notna(f4["eval_f1"]) else "N/A"
     _box(ax, 1.3, 1.0, 7.4, 1.6, f"Output: 3-class Clarity Probs\nOOF={f4['oof_f1']:.4f} | Dev={f4['dev_f1']:.4f} | Disj={f4['disj_f1']:.4f} | Eval={ev_txt}*\nFair Control F1 (3-Expert Avg): identical [E1, E2u, E3u]", "#fff5f5", "#9b2c2c", 9.1)
@@ -260,7 +260,9 @@ def fig04_expert_complementarity() -> None:
     axes[1].set_xticks(x2)
     axes[1].set_xticklabels(cov_lbls, fontsize=9)
     axes[1].set_ylim(0, 26)
-    axes[1].set_title("Unique Correct & Unsolved Cases\n(Oracle ≥1 right: ~84-88%)")
+    ora_oof = 100.0 * float(comp[(comp["eval_subset"] == "train_url5fold_oof") & (comp["metric_key"] == "oracle_at_least_1_correct")]["value_1"].iloc[0])
+    ora_dev = 100.0 * float(comp[(comp["eval_subset"] == "dev_all_308") & (comp["metric_key"] == "oracle_at_least_1_correct")]["value_1"].iloc[0])
+    axes[1].set_title(f"Unique Correct & Unsolved Cases\n(Oracle ≥1 right: {ora_oof:.1f}% OOF / {ora_dev:.1f}% Dev)")
     axes[1].legend(fontsize=8.5)
 
     # Panel 3: Per-class recall of E1, E2, E3 (Train OOF)
@@ -307,7 +309,7 @@ def fig05_ablation_and_f4b_vs_avg() -> None:
     axes[0].set_xlim(0.48, 0.86)
     axes[0].set_xlabel("Macro-F1")
     axes[0].set_title("7-Subset Expert Ablation\n(*diag without E1-coupled sib)")
-    axes[0].legend(loc="lower right", fontsize=8.2)
+    axes[0].legend(loc="upper right", fontsize=8.2)
 
     # Panel 2: F4b vs F1 & diagnostic controls
     v_order = ["F1_avg_3exp_E1_E2_E3", "diag_F1_intercept_recal_only", "diag_scalar_weighted_avg", "F4b_lr_stack_expert_probs"]
@@ -335,7 +337,9 @@ def fig05_ablation_and_f4b_vs_avg() -> None:
     axes[2].set_yticklabels(["Out:\nCR", "Out:\nAmb", "Out:\nCNR"], fontsize=9)
     for r in range(3):
         for c in range(9):
-            axes[2].text(c, r, f"{mat[r, c]:+.2f}", ha="center", va="center", fontsize=7.2, color="black")
+            v = mat[r, c]
+            tclr = "white" if abs(v) >= 0.32 else "black"
+            axes[2].text(c, r, f"{v:+.2f}", ha="center", va="center", fontsize=7.2, color=tclr)
     axes[2].set_title(f"F4b Standardized LR Coefs (C={coef['full_train_selected_C']})\n(Association, not causal)")
     fig.colorbar(im, ax=axes[2], fraction=0.046, pad=0.04)
 
@@ -367,8 +371,11 @@ def fig06_generalization_oof_dev_eval() -> None:
         axes[0].plot(xs, vals, marker=mk, markersize=8, linewidth=2.1, label=lbl, color=clr)
         for xi, v in zip(xs, vals):
             if mid in ("F4b_lr_stack_expert_probs", "M3a_sg43_d0_avg_raw") and np.isfinite(v):
-                dy = 0.011 if mid == "F4b_lr_stack_expert_probs" else -0.017
-                axes[0].text(xi, v + dy, f"{v:.3f}", ha="center", fontsize=8, color=clr, fontweight="bold")
+                if xi == 0:
+                    dx, dy = (-0.08 if mid == "M3a_sg43_d0_avg_raw" else 0.0), (0.015 if mid == "F4b_lr_stack_expert_probs" else -0.022)
+                else:
+                    dx, dy = 0.0, (0.011 if mid == "F4b_lr_stack_expert_probs" else -0.017)
+                axes[0].text(xi + dx, v + dy, f"{v:.3f}", ha="center", fontsize=8, color=clr, fontweight="bold")
     axes[0].set_xticks(xs)
     axes[0].set_xticklabels(xlbls, fontsize=9.5)
     axes[0].set_ylim(0.58, 0.89)
@@ -384,14 +391,16 @@ def fig06_generalization_oof_dev_eval() -> None:
     s17_sd = float(gen[(gen["subset"] == "sim_disjoint_sized_17_urls") & (gen["metric"] == "std_f1")]["value"].iloc[0])
     s17_obs = float(gen[(gen["subset"] == "sim_disjoint_sized_17_urls") & (gen["metric"] == "observed_f1")]["value"].iloc[0])
 
-    s56_p = gen[(gen["subset"] == "sim_dev_sized_56_urls") & (gen["metric"] == "prob_sim_ge_observed")]["value"].iloc[0]
-    s17_p = gen[(gen["subset"] == "sim_disjoint_sized_17_urls") & (gen["metric"] == "prob_sim_ge_observed")]["value"].iloc[0]
+    s56_p_raw = float(gen[(gen["subset"] == "sim_dev_sized_56_urls") & (gen["metric"] == "prob_sim_ge_observed")]["value"].iloc[0])
+    s17_p_raw = float(gen[(gen["subset"] == "sim_disjoint_sized_17_urls") & (gen["metric"] == "prob_sim_ge_observed")]["value"].iloc[0])
+    s56_p = "<0.0002" if s56_p_raw == 0.0 else f"={s56_p_raw:.4f}"
+    s17_p = "<0.0002" if s17_p_raw == 0.0 else f"={s17_p_raw:.4f}"
 
     xp = np.arange(2)
     axes[1].errorbar(xp, [s56_m, s17_m], yerr=[1.96 * s56_sd, 1.96 * s17_sd], fmt="o", capsize=10, markersize=10, linewidth=2.5, color=COLORS["oof"], label="Train OOF URL-Resampled Mean ± 1.96 SD (5,000 draws)")
     axes[1].scatter(xp, [s56_obs, s17_obs], marker="*", s=260, color=COLORS["eval"], zorder=5, label="Observed F4b Score")
-    axes[1].text(0, s56_obs + 0.012, f"Obs Dev={s56_obs:.4f}\nP(sim≥obs)={s56_p}", ha="center", fontsize=8.8, color=COLORS["eval"], fontweight="bold")
-    axes[1].text(1, s17_obs + 0.012, f"Obs Disj={s17_obs:.4f}\nP(sim≥obs)={s17_p}", ha="center", fontsize=8.8, color=COLORS["eval"], fontweight="bold")
+    axes[1].text(0, s56_obs + 0.012, f"Obs Dev={s56_obs:.4f}\nP(sim≥obs){s56_p}", ha="center", fontsize=8.8, color=COLORS["eval"], fontweight="bold")
+    axes[1].text(1, s17_obs + 0.012, f"Obs Disj={s17_obs:.4f}\nP(sim≥obs){s17_p}", ha="center", fontsize=8.8, color=COLORS["eval"], fontweight="bold")
     axes[1].set_xticks(xp)
     axes[1].set_xticklabels(["Dev-Sized\n(56 URLs, ~308 rows)", "Disjoint-Sized\n(17 URLs, ~190 rows)"], fontsize=10)
     axes[1].set_xlim(-0.5, 1.5)
@@ -413,15 +422,15 @@ def fig07_cost_performance_frontier() -> None:
 
     fig, axes = plt.subplots(1, 2, figsize=(14.4, 7.2))
     # Panel 1: Macro-F1 vs Measured Weighted Token % (NOT naive row %!)
-    for df_s, lbl, clr, mk in [
-        (sub_oof, "M9 (Dual-LLM) — OOF", COLORS["oof"], "o"),
-        (sub_m8_oof, "M8 (Qwen-only) — OOF", COLORS["e3"], "s"),
-        (sub_dev, "M9 (Dual-LLM) — Dev 308", COLORS["dev"], "^"),
+    for df_s, lbl, clr, mk, dy_pt in [
+        (sub_oof, "M9 (Dual-LLM) — OOF", COLORS["oof"], "o", 8),
+        (sub_m8_oof, "M8 (Qwen-only) — OOF", COLORS["e3"], "s", -13),
+        (sub_dev, "M9 (Dual-LLM) — Dev 308", COLORS["dev"], "^", 8),
     ]:
         axes[0].plot(df_s["combined_weighted_tok_pct"], df_s["macro_f1"], marker=mk, markersize=8, linewidth=2.2, label=lbl, color=clr)
         for _, r in df_s.iterrows():
             b = int(round(100 * r["budget"]))
-            axes[0].annotate(f"{b}%r", (r["combined_weighted_tok_pct"], r["macro_f1"]), textcoords="offset points", xytext=(0, 7), ha="center", fontsize=7.5, color=clr)
+            axes[0].annotate(f"{b}%r", (r["combined_weighted_tok_pct"], r["macro_f1"]), textcoords="offset points", xytext=(0, dy_pt), ha="center", fontsize=7.5, color=clr)
     axes[0].set_xlabel("Combined Weighted LLM Token % (Qwen 4:1 + Llama Prefill)*")
     axes[0].set_ylabel("Macro-F1")
     axes[0].set_title("Cost-Performance Frontier (Measured Token Basis)")

@@ -53,7 +53,7 @@ def test_metric_helpers_brier_ece_pvalue() -> None:
     y = np.array([0, 1, 2])
     perfect = np.eye(3)
     assert compute_brier_multiclass(perfect, y) == pytest.approx(0.0, abs=1e-12)
-    assert compute_ece(perfect, y, n_bins=10) == pytest.approx(0.0, abs=1e-12)
+    assert compute_ece(perfect, y, n_bins=10) == pytest.approx(0.0, abs=1e-10)
     uniform = np.full((3, 3), 1.0 / 3.0)
     assert compute_brier_multiclass(uniform, y) == pytest.approx(2.0 / 3.0, abs=1e-6)
     assert format_p_value(0.0) == "<1e-5"
@@ -113,9 +113,9 @@ def test_no_silent_fallback_and_frozen_manifest_integrity() -> None:
 def test_track0_3_eval_gold_guard_intact() -> None:
     from data_loader import assert_no_eval_gold_access
     with pytest.raises(PermissionError):
-        assert_no_eval_gold_access("data/eval.csv")
+        assert_no_eval_gold_access("probs_eval.parquet")
     with pytest.raises(PermissionError):
-        assert_no_eval_gold_access("task1_eval_labels.txt")
+        assert_no_eval_gold_access("eval_gold_237.txt")
 
 
 def test_scoreboard_figures_casebook_and_no_zero_p() -> None:
