@@ -1,0 +1,16 @@
+slice_group,slice_name,n_rows,arch_c_acc,judge_acc,arch_c_f1,judge_f1,both_correct,judge_rescues_arch_c,arch_c_rescues_judge,both_wrong,net_judge_minus_arch_c,oracle_union_acc,df1_judge_minus_arch_c,ci95_lo,ci95_hi,mcnemar_p
+overall,dev_all_308,308,0.8052,0.7695,0.7086,0.7319,215,22,33,38,-11,0.8766,0.0233,-0.0465,0.1123,0.177
+overall,dev_disjoint_190,190,0.8263,0.7842,0.7396,0.7584,140,9,17,24,-8,0.8737,0.0188,-0.0732,0.1439,0.16864
+class,Clear Reply,79,0.6456,0.7722,,,50,11,1,17,10,0.7848,,,,0.00635
+class,Ambivalent,206,0.9029,0.7767,,,155,5,31,15,-26,0.9272,,,,1e-05
+class,Clear Non-Reply,23,0.4783,0.6957,,,10,6,1,6,5,0.7391,,,,0.125
+turn_structure,strict_mixed,91,0.7253,0.6374,,,49,9,17,16,-8,0.8242,,,,0.16864
+turn_structure,strict_same,112,0.8929,0.8482,,,89,6,11,6,-5,0.9464,,,,0.33231
+turn_structure,true_single,105,0.781,0.8,,,77,7,5,16,2,0.8476,,,,0.77441
+quote_grounded,grounded_1,291,0.8144,0.7698,,,204,20,33,34,-13,0.8832,,,,0.09837
+quote_grounded,grounded_0,17,0.6471,0.7647,,,11,2,0,4,2,0.7647,,,,0.5
+answer_words,short (<=174),103,0.7961,0.7864,,,72,9,10,12,-1,0.8835,,,,1.0
+answer_words,mid (174-387),103,0.7573,0.7282,,,67,8,11,17,-3,0.835,,,,0.64761
+answer_words,long (>387),102,0.8627,0.7941,,,76,5,12,9,-7,0.9118,,,,0.14346
+b9_disagreement,low (<=0.33),125,0.856,0.808,,,93,8,14,10,-6,0.92,,,,0.28628
+b9_disagreement,high (>0.33),183,0.7705,0.7432,,,122,14,19,28,-5,0.847,,,,0.48685

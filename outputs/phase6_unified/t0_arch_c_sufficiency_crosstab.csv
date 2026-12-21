@@ -1,0 +1,9 @@
+split,evidence_sufficiency,count,llm_CR,llm_Amb,llm_CNR,llm_CR_pct,llm_Amb_pct,llm_CNR_pct,gold_CR,gold_Amb,gold_CNR,projection_match_mean,projection_match_std
+train_3448,Sufficient,1223,1207,7,9,98.69,0.57,0.74,743,456,24,1.0,0.0
+train_3448,Partial,1172,0,1172,0,0.0,100.0,0.0,242,874,56,1.0,0.0
+train_3448,Missing,967,0,819,148,0.0,84.69,15.31,66,677,224,1.0,0.0
+train_3448,Refused,86,0,8,78,0.0,9.3,90.7,1,33,52,1.0,0.0
+dev_308,Sufficient,103,103,0,0,100.0,0.0,0.0,61,42,0,1.0,0.0
+dev_308,Partial,133,0,133,0,0.0,100.0,0.0,17,110,6,1.0,0.0
+dev_308,Missing,64,0,54,10,0.0,84.38,15.62,1,51,12,1.0,0.0
+dev_308,Refused,8,0,0,8,0.0,0.0,100.0,0,3,5,1.0,0.0

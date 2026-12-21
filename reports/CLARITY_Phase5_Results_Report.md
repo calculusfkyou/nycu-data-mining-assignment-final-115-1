@@ -224,3 +224,14 @@ $$\hat{U}(x)=\hat{P}(\text{Rescue}\mid x)-\hat{P}(\text{Harm}\mid x)$$
 >    - **零 Dev 洩漏 `Arch C`（不拿 LLM 標籤、只融合 LLM 結構化證據）**：Dev **`0.7259`**（`Mixed 16/37`, `Same False-Div 4/49`, **傷害率從 20% 砍到 7%**），`Exp 5.5b` Disjoint-190 更達 **`0.7628`**！
 > 5️⃣ 兩個誠實踩雷：`Exp 5.6` 多角色討論（`0.5132`，隔離問題角色導致 `Claims ignorance` 爆增 8 倍）跟 `think=True` 無限思考迴圈（30 分鐘只跑完 38 題）。
 > 完整報告、6 張圖與驗證測試都已 push 到 `experiments-cthou`！
+
+---
+
+## Audit Addendum (2026-12-21, Phase 6 Track 0)
+
+後續在 Phase 6 Track 0 針對本報告補齊四項精確性澄清（完整驗證數據見 [t0_phase5_audit_addendum_metrics.csv](file:///home/cthou/NAS2/cthou/course/data-mining/nycu-data-mining-assignment-final-115-1/outputs/phase6_unified/t0_phase5_audit_addendum_metrics.csv) 與 [CLARITY_Phase6_Unified_Design.md](file:///home/cthou/NAS2/cthou/course/data-mining/nycu-data-mining-assignment-final-115-1/reports/CLARITY_Phase6_Unified_Design.md)）：
+
+1. **路由器比較口徑**：Dev 308 @ 25% 下，`b9_vote_entropy` 的 Macro-F1 略高於 `learned_u_hat_train_oof`（Evidence：`0.6651` vs `0.6615`；Judge：`0.6780` vs `0.6756`），但 `learned_u_hat` 的 **Net Benefit** 較高（`+24` vs `+19.1`；`+25` vs `+21.1`），且在 **Disjoint-190** 兩項皆勝出（Evidence `0.7150 / +19`；Judge `0.7292 / +20`）。
+2. **三軸路由成本**：Dev 308 上 25% 題數預算（`77/308`）實際觸及 **`59/191` 回合（`30.9%`）**、估算回合聯合輸入 token 為 **`23.9%`**（逐題重複估算為 `18.1%`）。
+3. **`Holm p = 0.00255` 範圍**：僅指 `exp5_judge` vs `internal_ensemble_raw`；`exp5_judge` vs `exp1_direct` 的 95% URL-bootstrap CI 為 `[-0.0189, +0.1757]`（`mcnemar_p = 0.43404`）。
+4. **`evidence_sufficiency` 共線性與 `projection_match`**：`evidence_sufficiency` 與 Qwen 三分類高度共線（Dev 達 `100%`），且 `projection_match` 變異數為 0，兩者已在 [Phase 6 報告](file:///home/cthou/NAS2/cthou/course/data-mining/nycu-data-mining-assignment-final-115-1/reports/CLARITY_Phase6_Results_Report.md) 完成嚴格拆解與 Placebo 驗證。舊版非嵌套 `0.6047` 仍維持於 Phase 4 隔離（Tier B）。
