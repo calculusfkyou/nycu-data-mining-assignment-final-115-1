@@ -4,6 +4,7 @@ python -m src.p6.run eda         # X5  train-only EDA: MI/Spearman ranking, redu
 python -m src.p6.run main        # X1 X7 X2 X3 X0/X8: baselines, tuning grid, Set A/B/C, importance, main table (OOF + Dev)
 python -m src.p6.run eval        # X6  the single Eval evaluation (refuses to run twice)
 python -m src.p6.run errors      # X4  largest-error cases on Eval (primary test) and Dev
+python -m src.p6.run metrics     # X11 extra metrics (P/R, confusion, turn diagnostics, ranking, calibration, kappa vs each annotator)
 
 Final model ("Ours") = CPoE(SG43, epoch 4-8 mean): argmax(log p_SG43 + log p_expert), expert = StandardScaler +
 LR(C=0.1, balanced) on the 16 R/C/N concepts. Settings frozen 12-20 (P5_cpoe); chosen after seeing SG42/D0 OOF.
@@ -18,7 +19,7 @@ import yaml
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.feature_selection import mutual_info_classif
 from sklearn.linear_model import LinearRegression, LogisticRegression
-from sklearn.metrics import cohen_kappa_score, f1_score, roc_auc_score
+from sklearn.metrics import cohen_kappa_score, confusion_matrix, f1_score, log_loss, precision_recall_fscore_support, roc_auc_score
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from scipy.stats import spearmanr
@@ -462,5 +463,124 @@ def run_errors():
     print(json.dumps({s: dict(changes=res[s]["cpoe_changes"], per_class=res[s]["f1_per_class"]) for s in res}, indent=1))
 
 
+# ---------------------------------------------------------------- X11 extra metrics (registered in P6 plan section 1.7)
+def _nd():
+    import importlib.util
+    sp = importlib.util.spec_from_file_location("nd_common", "repo/src/now_dong/common.py")
+    m = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(m)
+    return m
+
+
+def softmax_fuse(pe, px):
+    z = LOG(pe) + LOG(px)
+    z = np.exp(z - z.max(1, keepdims=True))
+    return z / z.sum(1, keepdims=True)
+
+
+def ece(y, p, bins=15):
+    conf, hit = p.max(1), (p.argmax(1) == y)
+    b = np.minimum((conf * bins).astype(int), bins - 1)
+    return float(sum(abs(hit[b == k].mean() - conf[b == k].mean()) * (b == k).mean() for k in range(bins) if (b == k).any()))
+
+
+def rank_metrics(y, p, top=0.2):
+    s, t = 1 - p[:, 0], (y != 0)
+    k = int(round(top * len(y)))
+    return dict(auc_nonCR=round(roc_auc_score(t, s), 4), p_at_20=round(float(t[np.argsort(-s)[:k]].mean()), 4), base_rate=round(float(t.mean()), 4))
+
+
+def calib(y, p):
+    return dict(log_loss=round(log_loss(y, np.clip(p, 1e-7, 1), labels=[0, 1, 2]), 4), ece=round(ece(y, p), 4))
+
+
+def boot_fn(fn, y, pa, pb, g, B=B, seed=0):
+    """URL-cluster bootstrap CI of fn(y, pa) - fn(y, pb) for any metric fn."""
+    rng, ug = np.random.default_rng(seed), np.unique(g)
+    idx = {u: np.where(g == u)[0] for u in ug}
+    out = []
+    for _ in range(B):
+        i = np.concatenate([idx[u] for u in rng.choice(ug, len(ug))])
+        out.append(fn(y[i], pa[i]) - fn(y[i], pb[i]))
+    return [round(float(x), 4) for x in np.percentile(out, [2.5, 97.5])]
+
+
+def run_metrics():
+    assert (OUT / "eval/eval.json").exists(), "run the single Eval evaluation first"
+    out = OUT / "metrics"
+    out.mkdir(parents=True, exist_ok=True)
+    nd, D_, E = _nd(), D(), enc_probs()
+    bt = json.load(open(OUT / "main/main.json"))["X1_X8_main"]["baseline_tuning"]
+    cfg = lambda n: (bt[n]["selected"]["C"], None if bt[n]["selected"]["class_weight"] == "None" else "balanced")
+    ys = {"oof": D_.y, "dev": D_.y_dv, "eval": D_.y_ev}
+    gs = {"oof": D_.grp, "dev": D_.g_dv, "eval": D_.g_ev}
+    dfs = {"oof": D_.tr, "dev": D_.dv, "eval": D_.ev}
+
+    # probabilities per system and split (label-only baselines get predictions only)
+    px = {"oof": expert_oof(D_, D_.rcn), "dev": expert_full(D_, D_.rcn, "dv"), "eval": expert_full(D_, D_.rcn, "ev")}
+    prob = {"features only: LLM concepts (Set C) + LR": px}
+    for e in ["SG42/sel", "SG43/sel", "SG43/avg4-8", "D0/sel"]:
+        sp = {"oof": E[e]["tr"], "dev": E[e]["dv"], "eval": E[e]["ev"]}
+        prob[f"strong: {e}"] = sp
+        prob[f"ours: CPoE({e})"] = {k: softmax_fuse(sp[k], px[k]) for k in sp}
+    pred = {k: {s: v[s].argmax(1) for s in v} for k, v in prob.items()}
+    pred["trivial: majority (Ambivalent)"] = {s: np.full(len(ys[s]), 1) for s in ys}
+    for name, mk, feat in [("simple: answer length + LR", lr_base, lenf), ("simple+: TF-IDF + LR", tfidf_lr, txt)]:
+        Xtr, c = feat(D_.tr), cfg(name)
+        pred[name] = {"oof": oof(D_, lambda trn, te, k: mk(*c).fit(Xtr[trn], D_.y[trn]).predict_proba(Xtr[te])).argmax(1),
+                      "dev": mk(*c).fit(Xtr, D_.y).predict(feat(D_.dv)), "eval": mk(*c).fit(Xtr, D_.y).predict(feat(D_.ev))}
+    assert set(pred) == set(REGISTERED)
+    saved = np.load(OUT / "eval/eval_preds.npz")
+    for k in REGISTERED:  # consistency: recomputed Eval predictions are the registered ones
+        assert (saved[k.replace("/", "_")] == pred[k]["eval"]).all(), k
+
+    # M1 kappa vs each Dev annotator (same quantity for model and humans)
+    m = nd.EVASION_TO_CLARITY
+    ann = np.array([[C.index(m[a]) for a in row] for row in D_.dv.evasion_annotators])
+    assert ann.shape == (len(D_.dv), 3)
+    human_pairs = {f"{i}-{j}": round(cohen_kappa_score(ann[:, i], ann[:, j]), 4) for i in range(3) for j in range(i + 1, 3)}
+    human = float(np.mean(list(human_pairs.values())))
+    m1 = dict(human_pairwise=human_pairs, human_mean=round(human, 4), threshold=">= 1", rows={})
+    for k in REGISTERED:
+        mk_ = [cohen_kappa_score(pred[k]["dev"], ann[:, i]) for i in range(3)]
+        m1["rows"][k] = dict(model_vs_each=[round(x, 4) for x in mk_], model_mean=round(float(np.mean(mk_)), 4),
+                             ratio=round(float(np.mean(mk_)) / human, 4))
+
+    # M2 P/R + confusion, M3 turn diagnostics
+    m2, m3 = {}, {}
+    ann_df = {s: nd.annotate_turns(dfs[s].assign(clarity_label=np.array(C)[ys[s]])) for s in ys}
+    for k in REGISTERED:
+        for s in ys:
+            p_, r_, _, _ = precision_recall_fscore_support(ys[s], pred[k][s], labels=[0, 1, 2], zero_division=0)
+            m2[f"{k} | {s}"] = dict(precision=[round(x, 4) for x in p_], recall=[round(x, 4) for x in r_],
+                                    confusion=confusion_matrix(ys[s], pred[k][s], labels=[0, 1, 2]).tolist())
+            t = nd.evaluate_turn_diagnostics(ann_df[s], np.array(C)[pred[k][s]])
+            m3[f"{k} | {s}"] = dict(mixed_exact=f"{t['strict_mixed']['exact_turns']}/{t['strict_mixed']['turns']}",
+                                    mixed_constant=t["strict_mixed"]["constant_turns"],
+                                    same_false_div=f"{t['strict_same']['varied_turns']}/{t['strict_same']['turns']}")
+
+    # M4 ranking, M5 calibration (probabilistic systems only)
+    m45 = {f"{k} | {s}": dict(**rank_metrics(ys[s], v[s]), **calib(ys[s], v[s])) for k, v in prob.items() for s in ys}
+
+    # Ours minus SG43/avg4-8, URL-cluster bootstrap
+    o, b = prob["ours: CPoE(SG43/avg4-8)"], prob["strong: SG43/avg4-8"]
+    auc = lambda y, p: roc_auc_score(y != 0, 1 - p[:, 0])
+    ll = lambda y, p: log_loss(y, np.clip(p, 1e-7, 1), labels=[0, 1, 2])
+    kap = lambda y, p: np.mean([cohen_kappa_score(p.argmax(1), y[:, i]) for i in range(3)])
+    sig = {f"{n}_{s}": boot_fn(f, ys[s], o[s], b[s], gs[s]) for n, f in [("auc", auc), ("logloss", ll), ("ece", ece)] for s in ys}
+    sig["kappa_each_annotator_dev"] = boot_fn(kap, ann, o["dev"], b["dev"], gs["dev"])
+
+    res = dict(note="X11, definitions registered in P6 plan 1.7 before computing; Eval values are post-hoc descriptive",
+               M1_kappa_vs_annotators_dev=m1, M2_precision_recall_confusion=m2, M3_turn=m3, M4_M5_rank_calibration=m45,
+               ours_minus_SG43avg_ci=sig)
+    json.dump(res, open(out / "metrics.json", "w"), indent=1)
+    pd.DataFrame([dict(key=k, **v) for k, v in m45.items()]).to_csv(out / "rank_calibration.csv", index=False)
+    pd.DataFrame([dict(key=k, **v) for k, v in m3.items()]).to_csv(out / "turn.csv", index=False)
+    print(json.dumps(dict(M1={k: v["ratio"] for k, v in m1["rows"].items()}, human=human_pairs), indent=1))
+    print(pd.DataFrame([dict(key=k, **v) for k, v in m45.items()]).to_string(index=False))
+    print(pd.DataFrame([dict(key=k, **v) for k, v in m3.items()]).to_string(index=False))
+    print(json.dumps(sig, indent=1))
+
+
 if __name__ == "__main__":
-    {"eda": run_eda, "main": run_main, "eval": run_eval, "errors": run_errors}[sys.argv[1]]()
+    {"eda": run_eda, "main": run_main, "eval": run_eval, "errors": run_errors, "metrics": run_metrics}[sys.argv[1]]()

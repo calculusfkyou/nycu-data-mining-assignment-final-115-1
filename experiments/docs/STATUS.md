@@ -15,6 +15,7 @@
 | **P5 自訓 encoder + 自訂特徵** | **12-20 結案**。最終方法是 CPoE（`docs/plans/P5_cpoe.md`）：OOF 上 SG43 0.6556→0.6732（+0.018 [+0.002, +0.035]），Dev +0.004，不顯著。沒做：M1 CORE、D0 多 seed |
 | **D08（12-20 裁決，等使用者確認）** | 對抗式討論 2 輪後，裁決不加入新方法（`docs/decisions/D08_teammate_eda.md`）。依使用者流程進入步驟 3「整合進報告」。兩個選做檢查等使用者決定：Dev `
 ` 注入、BGE 特徵 |
+| **P6 X11 額外指標** | 12-20 完成，見 `docs/plans/P6_report.md` 第 4.4 節。κ 比值修正後，沒有系統達到門檻 1（Ours .754）。CPoE 在三個資料集上都提升非 CR 的 AUC，但 OOF 上校準變差。Eval 裡沒有同回合異標的回合 |
 | **P6 補實驗** | **12-20 結案**（使用者已 review）。結果見 `docs/plans/P6_report.md` 第 4 節，已 push 到 GitHub 分支 `experiments-cpoe`（最新 commit b733cc6）。下一步：報告、簡報、繳交（P6 計畫第 5 節），等使用者啟動 |
 
 ## 進行中

@@ -1,0 +1,37 @@
+key,mixed_exact,mixed_constant,same_false_div
+trivial: majority (Ambivalent) | oof,0/416,416,0/480
+trivial: majority (Ambivalent) | dev,0/37,37,0/49
+trivial: majority (Ambivalent) | eval,0/0,0,0/43
+simple: answer length + LR | oof,0/416,416,0/480
+simple: answer length + LR | dev,0/37,37,0/49
+simple: answer length + LR | eval,0/0,0,0/43
+simple+: TF-IDF + LR | oof,6/416,384,38/480
+simple+: TF-IDF + LR | dev,1/37,32,5/49
+simple+: TF-IDF + LR | eval,0/0,0,7/43
+features only: LLM concepts (Set C) + LR | oof,86/416,245,145/480
+features only: LLM concepts (Set C) + LR | dev,10/37,21,12/49
+features only: LLM concepts (Set C) + LR | eval,0/0,0,13/43
+strong: SG42/sel | oof,104/416,228,116/480
+strong: SG42/sel | dev,10/37,20,12/49
+strong: SG42/sel | eval,0/0,0,14/43
+strong: SG43/sel | oof,121/416,207,115/480
+strong: SG43/sel | dev,11/37,20,11/49
+strong: SG43/sel | eval,0/0,0,12/43
+strong: SG43/avg4-8 | oof,105/416,235,111/480
+strong: SG43/avg4-8 | dev,9/37,24,11/49
+strong: SG43/avg4-8 | eval,0/0,0,10/43
+strong: D0/sel | oof,126/416,205,112/480
+strong: D0/sel | dev,11/37,18,13/49
+strong: D0/sel | eval,0/0,0,14/43
+ours: CPoE(SG43/avg4-8) | oof,112/416,221,107/480
+ours: CPoE(SG43/avg4-8) | dev,12/37,22,11/49
+ours: CPoE(SG43/avg4-8) | eval,0/0,0,11/43
+ours: CPoE(SG43/sel) | oof,125/416,206,114/480
+ours: CPoE(SG43/sel) | dev,13/37,17,5/49
+ours: CPoE(SG43/sel) | eval,0/0,0,9/43
+ours: CPoE(SG42/sel) | oof,113/416,224,114/480
+ours: CPoE(SG42/sel) | dev,13/37,21,10/49
+ours: CPoE(SG42/sel) | eval,0/0,0,12/43
+ours: CPoE(D0/sel) | oof,128/416,197,119/480
+ours: CPoE(D0/sel) | dev,10/37,21,13/49
+ours: CPoE(D0/sel) | eval,0/0,0,10/43

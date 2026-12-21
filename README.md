@@ -63,6 +63,20 @@
 - **錯誤分析**：在 Eval 上，CPoE 把 11 列 Ambivalent 改成 Clear Reply，其中 4 列改對、7 列改錯，是 Eval 分數下降的主因。
 - **D08：隊友 EDA 訊號的檢驗**：把隊友 EDA 的 style 特徵和回合結構方法疊在強 encoder 上，增益都是 0 或負的。這些實驗都用 OOF 判斷，沒有回頭看 Eval。詳見 [`experiments/docs/decisions/D08_teammate_eda.md`](experiments/docs/decisions/D08_teammate_eda.md)。
 
+### 額外指標（X11，定義在計算前登錄；詳見 `experiments/docs/plans/P6_report.md` §4.4）
+
+| 指標（OOF / Dev / Eval） | SG43 | CPoE(SG43) |
+|---|---|---|
+| κ 比值修正版（只算 Dev；分別對每位標註者算 κ 取平均，除以標註者兩兩 κ 的平均 .627，門檻 ≥ 1） | .743 | .754 |
+| 非 Clear Reply 偵測 AUC | .803 / .826 / .891 | **.823 / .855 / .906**（OOF、Dev 顯著） |
+| log-loss | .800 / .609 / .589 | .853 / .586 / .620（OOF 顯著變差） |
+| Clear Non-Reply 的 recall | .567 / .609 / .886 | .685 / .783 / .943 |
+
+- **κ 門檻**：沒有任何系統達到 1，最高是 CPoE(SG42) 的 .784。
+- **macro-F1**：CPoE 的結果在不同資料集上不一致。
+- **非 Clear Reply 排序**：CPoE 在三個資料集上方向一致，都比 SG43 好，代價是機率校準變差。
+- **Eval 的資料結構**：Eval 的 43 個多子題回合，回合內的標籤全都相同，所以測不到子題之間的分歧。
+
 ### 限制
 
 - 所有 κ 比值都是相對 Dev 標註者 Fleiss κ（0.636）算的，兩者不是同一種量，比較會偏向模型。
