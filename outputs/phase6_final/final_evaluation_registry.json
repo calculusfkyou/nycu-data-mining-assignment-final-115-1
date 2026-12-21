@@ -1,0 +1,95 @@
+{
+  "registry_version": "1.0-pre-eval-lock",
+  "registered_at": "2026-12-21",
+  "working_branch": "experiments-cthou",
+  "teammate_reference": "origin/experiments-cpoe@2c25b22",
+  "eval_framing": "Locked evaluation of newly integrated systems following earlier teammate baseline evaluations",
+  "eval_gold_accessed_at_registration": false,
+  "dataset_protocol": {
+    "folds_file": "outputs/handoff/folds_url_5fold.csv",
+    "folds_git_blob_sha": "93db904fd6353bc6d8b4413ada79cf6683c9b410",
+    "eval_csv_sha256": "8d70692c262985819c8d08e59e5e11b4ed984fd951aa4a2c016cf5439bfb374e",
+    "eval_rows": 237,
+    "eval_turns_by_url_answer": 191,
+    "eval_urls": 43,
+    "class_order": ["Clear Reply", "Ambivalent", "Clear Non-Reply"],
+    "encoder_protocol": "sel",
+    "eval_preprocessing": {
+      "interview_answer": "replace \\r\\n -> ' ', strip SPEAKER_PREFIX_RE once, strip outer whitespace",
+      "interview_question": "replace \\r\\n -> ' ', strip outer whitespace (keep Q. prefix)",
+      "question": "strip outer whitespace",
+      "turn_grouping": "(url_key, interview_answer_clean) — never question_order"
+    }
+  },
+  "primary_research_model": "F4b_lr_stack_expert_probs",
+  "primary_fusion_comparator": "F1_avg_3exp_E1_E2_E3",
+  "practical_baseline": "M3a_sg43_d0_avg_raw",
+  "primary_metric": "Macro-F1 (3-class Clarity)",
+  "secondary_metrics": [
+    "Per-class P/R/F1",
+    "Accuracy",
+    "CNR recall",
+    "ECE-10",
+    "Log-loss",
+    "Brier score",
+    "Mixed Exact / Collapse",
+    "Same False-Divergence / Constant Wrong",
+    "Measured token/latency cost"
+  ],
+  "statistical_protocol": {
+    "bootstrap_method": "URL-clustered paired bootstrap",
+    "bootstrap_iterations": 5000,
+    "seed": 42,
+    "paired_accuracy_test": "Exact McNemar",
+    "multiple_comparison_correction": "Holm-Bonferroni per split"
+  },
+  "qwen_eval_inference_config": {
+    "model_id": "qwen3.5-9b",
+    "local_path": "/mnt/NAS2/cthou/llm/models/Qwen3.5-9B",
+    "model_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "server": "vLLM 0.34.0 single-GPU (tensor_parallel_size=1)",
+    "enable_thinking": false,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 42,
+    "max_model_len": 8192,
+    "max_retries": 3,
+    "experiments": ["exp3_evidence", "exp1_direct"],
+    "failure_policy": "Must reach 237/237 coverage with 0 failures before prediction lock; log retries explicitly"
+  },
+  "lr_hyperparam_grid": [0.03, 0.1, 0.3, 1.0],
+  "locked_candidates": {
+    "primary": {
+      "our_arch_c_nested_clean": {"eval_plan": "unavailable", "reason": "Phase 3 neural checkpoints not persisted on disk"},
+      "M6_archc_plus_llama_concepts": {"eval_plan": "unavailable", "reason": "Phase 3 neural checkpoints not persisted on disk"},
+      "M10_unified_full": {"eval_plan": "unavailable", "reason": "Phase 3 neural checkpoints not persisted on disk"},
+      "F4b_lr_stack_expert_probs": {"eval_plan": "runnable", "recipe": "Strict nested full-train [E1, E2u_oof, E3u_oof] -> StandardScaler + LR (C in grid)"},
+      "F6_conditional_gating": {"eval_plan": "runnable", "recipe": "Strict nested full-train gating E1 vs M9 with U=[ent,jsd,log1p(ts),log1p(aw),is_multi], reg=0.5"}
+    },
+    "references": {
+      "majority_ambivalent": {"eval_plan": "runnable"},
+      "tfidf_lr": {"eval_plan": "runnable", "recipe": "Word 1-2 ngram TF-IDF (min_df=2, max_features=30000, sublinear_tf=True) + balanced LR"},
+      "M1_sg43_sel_raw": {"eval_plan": "runnable", "source": "origin/experiments-cpoe:20261220_sg_s43_task1_kfold/probs_eval.parquet"},
+      "M2_d0_sel_raw": {"eval_plan": "runnable", "source": "origin/experiments-cpoe:20261219_enc_d0_task1_kfold/probs_eval.parquet"},
+      "M3a_sg43_d0_avg_raw": {"eval_plan": "runnable", "recipe": "0.5 * (SG43_sel + D0_sel)"},
+      "E2u_llama_concepts_lr": {"eval_plan": "runnable", "recipe": "16 RCN concepts -> StandardScaler + LR (C in grid)"},
+      "our_qwen_exp1_direct": {"eval_plan": "runnable", "recipe": "Qwen3.5-9B exp1_direct (think=False, per row)"},
+      "our_qwen_exp3_evidence": {"eval_plan": "runnable", "recipe": "Qwen3.5-9B exp3_evidence (think=False, per turn)"},
+      "E3u_qwen_evid_sib_lr": {"eval_plan": "runnable", "recipe": "Qwen clean evidence (7d) + sibling rel (7d, E1 P(CR)) -> StandardScaler + LR (C in grid)"},
+      "F1_avg_3exp_E1_E2_E3": {"eval_plan": "runnable", "recipe": "(E1 + E2u + E3u) / 3 — exact same experts as F4b"},
+      "F2_fixed_poe_3exp_CPoE": {"eval_plan": "runnable", "recipe": "softmax(log E1 + log E2_bal(C=0.1) + log E3_bal(C=0.1))"}
+    }
+  },
+  "eval_gold_source": {
+    "url": "https://raw.githubusercontent.com/tzouvarasc/CSE-UOI-at-SemEval-2026-Task-6/5d62a9b5cc865027588fed1ecddf484b4bf05190/files/task1_eval_labels.txt",
+    "expected_sha256_prefix": "d452123c7afd",
+    "expected_counts": {"Clear Reply": 85, "Ambivalent": 117, "Clear Non-Reply": 35},
+    "provenance_label": "public-label offline reevaluation (NOT official leaderboard submission)"
+  },
+  "post_eval_rules": [
+    "No hyperparameter tuning, threshold tuning, or re-weighting after Eval scoring",
+    "No prompt edits or checkpoint re-selection after Eval scoring",
+    "No new model candidates added after Eval scoring",
+    "All Eval scores reported honestly regardless of whether F4b beats F1 or E1"
+  ]
+}

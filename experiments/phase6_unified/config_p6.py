@@ -36,6 +36,27 @@ CPOE_FILES: dict[str, str] = {
     "concepts_dv": "experiments/results/runs/20261219_p5_concepts_llama31_8b/dev.parquet",
 }
 
+# Allowed encoder protocols and teammate NPZ run directory candidates
+ALLOWED_ENCODER_PROTOCOLS = ("sel", "avg4-8", "E8")
+NPZ_RUN_CANDIDATES: dict[str, tuple[str, ...]] = {
+    "sg43": ("20261220_sg_s43", "sg43"),
+    "d0": ("20261219_enc_d0", "d0"),
+    "sg42": ("20261218_sgunibuc_urlfold_task1_kfold", "sg42"),
+}
+
+# Measured Dual-LLM cost accounting constants
+# Llama-3.1-8B timings verified from origin/experiments-cpoe:experiments/results/runs/20261219_p5_concepts_llama31_8b/meta.json
+# Suffix token counts verified from origin/experiments-cpoe:experiments/configs/p5_concepts.yaml
+# using round(len(('Question: ' + q + suffix_tail).split()) * 1.33) + 5 chat-template tokens per prompt.
+LLAMA_RCN_N_CONCEPTS = 16
+LLAMA_ALL_N_CONCEPTS = 35
+LLAMA_RCN_SUFFIX_TOKENS_PER_ROW = 523.0     # 16 RCN concepts (mean 32.7, max 46 tok/concept), 0 decode tokens
+LLAMA_ALL35_SUFFIX_TOKENS_PER_ROW = 1075.0  # 35 prompts incl. X/T/direct3/direct9 (mean 30.7, max 73 tok/concept)
+LLAMA_MEASURED_TRAIN_SEC_ALL35 = 2175.77    # 0.6310 s/row across 3,448 rows
+LLAMA_MEASURED_DEV_SEC_ALL35 = 202.01       # 0.6559 s/row across 308 rows
+LLAMA_PREFIX_TIME_SHARE = 0.30              # fixed shared-prefix forward share; remaining 0.70 scales with n_concepts/35
+DECODE_TO_PREFILL_WEIGHT = 4.0              # compute/cost weight for autoregressive decode tokens relative to prefill tokens
+
 # Forbidden substrings to guarantee zero Eval-237 gold label access
 FORBIDDEN_EVAL_TOKENS = (
     "eval_237",

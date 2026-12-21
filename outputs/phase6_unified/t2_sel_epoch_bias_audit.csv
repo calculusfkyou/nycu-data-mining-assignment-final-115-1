@@ -1,0 +1,13 @@
+encoder,run_name,fold,n_epochs,best_epoch_by_combined,sel_val_f1_clarity,ep4_8_mean_val_f1_clarity,single_ep_selection_gap,gap_note
+sg43,20261220_sg_s43,fold1,16,16.0,0.658,0.6304,0.0277,Includes training progression (ep4-8 -> best ep) + best-epoch val selection variance
+sg43,20261220_sg_s43,fold2,15,15.0,0.6471,0.6123,0.0349,Includes training progression (ep4-8 -> best ep) + best-epoch val selection variance
+sg43,20261220_sg_s43,fold3,9,9.0,0.6528,0.6189,0.0339,Includes training progression (ep4-8 -> best ep) + best-epoch val selection variance
+sg43,20261220_sg_s43,fold4,16,16.0,0.6806,0.6487,0.0319,Includes training progression (ep4-8 -> best ep) + best-epoch val selection variance
+sg43,20261220_sg_s43,fold5,15,11.0,0.6875,0.6578,0.0297,Includes training progression (ep4-8 -> best ep) + best-epoch val selection variance
+sg43,20261220_sg_s43,mean_5fold,14,13.4,0.6652,0.6336,0.0316,"5-fold mean gap; range=[+0.0277, +0.0349]"
+d0,20261219_enc_d0,fold1,13,13.0,0.6805,0.6622,0.0183,Includes training progression (ep4-8 -> best ep) + best-epoch val selection variance
+d0,20261219_enc_d0,fold2,13,13.0,0.6649,0.6413,0.0236,Includes training progression (ep4-8 -> best ep) + best-epoch val selection variance
+d0,20261219_enc_d0,fold3,9,9.0,0.6464,0.6243,0.0222,Includes training progression (ep4-8 -> best ep) + best-epoch val selection variance
+d0,20261219_enc_d0,fold4,11,11.0,0.6893,0.6804,0.0089,Includes training progression (ep4-8 -> best ep) + best-epoch val selection variance
+d0,20261219_enc_d0,fold5,16,16.0,0.6849,0.6603,0.0246,Includes training progression (ep4-8 -> best ep) + best-epoch val selection variance
+d0,20261219_enc_d0,mean_5fold,12,12.4,0.6732,0.6537,0.0195,"5-fold mean gap; range=[+0.0089, +0.0246]"

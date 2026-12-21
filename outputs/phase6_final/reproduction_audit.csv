@@ -1,0 +1,52 @@
+model,eval_subset,original_reported_f1,reproduced_f1,abs_diff,discrepancy_reason
+our_arch_c_nested_clean,train_url5fold_oof,0.6741,0.6741,0.0,exact_match
+our_arch_c_nested_clean,dev_all_308,0.7259,0.7259,0.0,exact_match
+our_arch_c_nested_clean,dev_disjoint_190,0.7542,0.7542,0.0,exact_match
+M6_archc_plus_llama_concepts,train_url5fold_oof,0.6936,0.6936,0.0,exact_match
+M6_archc_plus_llama_concepts,dev_all_308,0.7649,0.7649,0.0,exact_match
+M6_archc_plus_llama_concepts,dev_disjoint_190,0.8267,0.8267,0.0,exact_match
+M10_unified_full,train_url5fold_oof,0.7043,0.7043,0.0,exact_match
+M10_unified_full,dev_all_308,0.7753,0.7753,0.0,exact_match
+M10_unified_full,dev_disjoint_190,0.8212,0.8212,0.0,exact_match
+F4b_lr_stack_expert_probs,train_url5fold_oof,0.6931,0.6932,0.0001,expected_delta: strict outer-fold isolation removed precomputed OOF dependency
+F4b_lr_stack_expert_probs,dev_all_308,0.792,0.792,0.0,exact_match
+F4b_lr_stack_expert_probs,dev_disjoint_190,0.8307,0.8307,0.0,exact_match
+F6_conditional_gating,train_url5fold_oof,0.7044,0.705,0.0006,expected_delta: strict outer-fold isolation removed precomputed OOF dependency
+F6_conditional_gating,dev_all_308,0.7631,0.7631,0.0,exact_match
+F6_conditional_gating,dev_disjoint_190,0.801,0.801,0.0,exact_match
+M1_sg43_sel_raw,train_url5fold_oof,0.6641,0.6641,0.0,exact_match
+M1_sg43_sel_raw,dev_all_308,0.6868,0.6868,0.0,exact_match
+M1_sg43_sel_raw,dev_disjoint_190,0.7194,0.7194,0.0,exact_match
+M2_d0_sel_raw,train_url5fold_oof,0.6738,0.6738,0.0,exact_match
+M2_d0_sel_raw,dev_all_308,0.6772,0.6772,0.0,exact_match
+M2_d0_sel_raw,dev_disjoint_190,0.646,0.646,0.0,exact_match
+M3a_sg43_d0_avg_raw,train_url5fold_oof,0.6817,0.6817,0.0,exact_match
+M3a_sg43_d0_avg_raw,dev_all_308,0.6741,0.6741,0.0,exact_match
+M3a_sg43_d0_avg_raw,dev_disjoint_190,0.6695,0.6695,0.0,exact_match
+our_qwen_exp3_evidence,train_url5fold_oof,0.6492,0.6492,0.0,exact_match
+our_qwen_exp3_evidence,dev_all_308,0.7045,0.7045,0.0,exact_match
+our_qwen_exp3_evidence,dev_disjoint_190,0.7282,0.7282,0.0,exact_match
+F1_avg_3exp_E1_E2_E3,train_url5fold_oof,0.6832,0.6832,0.0,exact_match
+F1_avg_3exp_E1_E2_E3,dev_all_308,0.7354,0.7354,0.0,exact_match
+F1_avg_3exp_E1_E2_E3,dev_disjoint_190,0.773,0.773,0.0,exact_match
+F2_fixed_poe_3exp_CPoE,train_url5fold_oof,0.7,0.7,0.0,exact_match
+F2_fixed_poe_3exp_CPoE,dev_all_308,0.7435,0.7435,0.0,exact_match
+F2_fixed_poe_3exp_CPoE,dev_disjoint_190,0.7549,0.7549,0.0,exact_match
+F3_weighted_temp_poe,train_url5fold_oof,0.7037,0.7037,0.0,exact_match
+F3_weighted_temp_poe,dev_all_308,0.7462,0.7462,0.0,exact_match
+F3_weighted_temp_poe,dev_disjoint_190,0.7572,0.7572,0.0,exact_match
+A0_base_only,train_url5fold_oof,0.6154,0.6154,0.0,exact_match
+A0_base_only,dev_all_308,0.6011,0.6011,0.0,exact_match
+A0_base_only,dev_disjoint_190,0.6258,0.6258,0.0,exact_match
+majority_ambivalent,train_url5fold_oof,,0.2478,,newly computed reference baseline
+majority_ambivalent,dev_all_308,,0.2672,,newly computed reference baseline
+majority_ambivalent,dev_disjoint_190,,0.2646,,newly computed reference baseline
+tfidf_lr,train_url5fold_oof,,0.488,,newly computed reference baseline
+tfidf_lr,dev_all_308,,0.4072,,newly computed reference baseline
+tfidf_lr,dev_disjoint_190,,0.3989,,newly computed reference baseline
+E2u_llama_concepts_lr,train_url5fold_oof,,0.587,,newly computed reference baseline
+E2u_llama_concepts_lr,dev_all_308,,0.6429,,newly computed reference baseline
+E2u_llama_concepts_lr,dev_disjoint_190,,0.6777,,newly computed reference baseline
+E3u_qwen_evid_sib_lr,train_url5fold_oof,,0.5492,,newly computed reference baseline
+E3u_qwen_evid_sib_lr,dev_all_308,,0.5972,,newly computed reference baseline
+E3u_qwen_evid_sib_lr,dev_disjoint_190,,0.5183,,newly computed reference baseline

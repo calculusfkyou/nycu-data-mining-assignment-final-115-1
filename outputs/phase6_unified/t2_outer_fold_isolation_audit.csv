@@ -1,0 +1,10 @@
+model,variant,leakage_tier,level2_tabular_leakage,upstream_neural_oof_coupling,encoder_sel_epoch_bias,oof_macro_f1,oof_fold_mean_f1,oof_fold_std_f1,oof_ece_10,oof_log_loss,delta_f1_strict_minus_leaky,dev_macro_f1,disj_macro_f1,canary_fold1_max_abs_diff,canary_isolated_pass
+M_llm_only_rcn_qwen_evid_sib,strict_zero_coupling,Tier0_ZeroLeak_ZeroCoupling,NONE (0.0 canary),NONE (no fine-tuned encoder),NONE,0.6656,0.664,0.0366,0.0114,0.6202,,0.7258,0.759,0.0,True
+M9_unified_no_ourbase,strict_outer_isolated,Tier1_OuterIsolated_NeuralOOF_Sel,NONE (0.0 canary),Upstream encoder OOFs,encoder_protocol=sel,0.6991,0.6987,0.0357,0.0233,0.5859,,0.7488,0.8003,0.0,True
+M10_unified_full,strict_outer_isolated,Tier1_OuterIsolated_NeuralOOF_Sel,NONE (0.0 canary),Upstream encoder OOFs + OurBase OOFs,encoder_protocol=sel,0.7043,0.7043,0.0301,0.0208,0.5865,,0.7753,0.8212,0.0,True
+F3_weighted_temp_poe,pre_audit_precomputed_oof,Tier2_Leaky_PreAudit_Replaced,PRESENT (Level-2 on full OOF),Upstream encoder OOFs,encoder_protocol=sel,0.7004,0.6984,0.0353,0.025,0.5882,,0.7502,0.7636,0.2111007608,False
+F3_weighted_temp_poe,strict_outer_isolated,Tier1_OuterIsolated_NeuralOOF_Sel,NONE (0.0 canary),Upstream encoder OOFs,encoder_protocol=sel,0.7037,0.7019,0.035,0.0204,0.5876,0.0033,0.7462,0.7572,0.0,True
+F4b_lr_stack_expert_probs,pre_audit_precomputed_oof,Tier2_Leaky_PreAudit_Replaced,PRESENT (Level-2 on full OOF),Upstream encoder OOFs,encoder_protocol=sel,0.6931,0.6924,0.0341,0.0209,0.5924,,0.792,0.8307,0.313339749,False
+F4b_lr_stack_expert_probs,strict_outer_isolated,Tier1_OuterIsolated_NeuralOOF_Sel,NONE (0.0 canary),Upstream encoder OOFs,encoder_protocol=sel,0.6932,0.6926,0.0337,0.0221,0.5923,0.0001,0.792,0.8307,0.0,True
+F6_conditional_gating,pre_audit_precomputed_oof,Tier2_Leaky_PreAudit_Replaced,PRESENT (Level-2 on full OOF),Upstream encoder OOFs,encoder_protocol=sel,0.7044,0.704,0.0306,0.0215,0.5831,,0.7631,0.801,0.3395858512,False
+F6_conditional_gating,strict_outer_isolated,Tier1_OuterIsolated_NeuralOOF_Sel,NONE (0.0 canary),Upstream encoder OOFs,encoder_protocol=sel,0.705,0.7046,0.0312,0.02,0.5828,0.0006,0.7631,0.801,0.0,True

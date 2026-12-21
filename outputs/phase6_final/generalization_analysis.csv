@@ -1,0 +1,141 @@
+section,subset,metric,value,evidence_tier
+composition,train_oof_3448,n_rows,3448,observed
+composition,train_oof_3448,n_urls,287,observed
+composition,train_oof_3448,class_pct_Clear Reply,30.51,observed
+composition,train_oof_3448,class_count_Clear Reply,1052,observed
+composition,train_oof_3448,class_pct_Ambivalent,59.16,observed
+composition,train_oof_3448,class_count_Ambivalent,2040,observed
+composition,train_oof_3448,class_pct_Clear Non-Reply,10.32,observed
+composition,train_oof_3448,class_count_Clear Non-Reply,356,observed
+composition,train_oof_3448,answer_words_median,207.0,observed
+composition,train_oof_3448,answer_words_p90,698.0,observed
+composition,train_oof_3448,multi_q_row_pct,67.46,observed
+performance,train_oof_3448,F4b_macro_f1,0.6932,supported_fact
+performance,train_oof_3448,E1_macro_f1,0.6817,supported_fact
+performance,train_oof_3448,F4b_f1_CR,0.6581,supported_fact
+performance,train_oof_3448,F4b_f1_Amb,0.8012,supported_fact
+performance,train_oof_3448,F4b_f1_CNR,0.6204,supported_fact
+performance,train_oof_3448,F4b_mean_max_conf,0.7609,supported_fact
+performance,train_oof_3448,E1_mean_max_conf,0.8622,supported_fact
+performance,train_oof_3448,E1_ece_10,0.1449,supported_fact: 1-fold OOF overconfidence vs 5-fold Dev ensemble
+performance,train_oof_3448,F4b_ece_10,0.0221,supported_fact
+performance,train_oof_3448,F4b_brier,0.3545,supported_fact
+meta_shift,train_oof_3448,E1_mean_entropy,0.2929,supported_fact
+meta_shift,train_oof_3448,E1_mean_p_cnr,0.1048,supported_fact
+meta_shift,train_oof_3448,E2u_mean_entropy,0.6797,supported_fact
+meta_shift,train_oof_3448,E2u_mean_p_cnr,0.1043,supported_fact
+meta_shift,train_oof_3448,E3u_mean_entropy,0.6897,supported_fact
+meta_shift,train_oof_3448,E3u_mean_p_cnr,0.1031,supported_fact
+composition,dev_all_308,n_rows,308,observed
+composition,dev_all_308,n_urls,56,observed
+composition,dev_all_308,class_pct_Clear Reply,25.65,observed
+composition,dev_all_308,class_count_Clear Reply,79,observed
+composition,dev_all_308,class_pct_Ambivalent,66.88,observed
+composition,dev_all_308,class_count_Ambivalent,206,observed
+composition,dev_all_308,class_pct_Clear Non-Reply,7.47,observed
+composition,dev_all_308,class_count_Clear Non-Reply,23,observed
+composition,dev_all_308,answer_words_median,291.5,observed
+composition,dev_all_308,answer_words_p90,672.7,observed
+composition,dev_all_308,multi_q_row_pct,65.91,observed
+composition,dev_all_308,dev_3ann_unanimous_pct,70.78,observed
+performance,dev_all_308,F4b_macro_f1,0.792,supported_fact
+performance,dev_all_308,E1_macro_f1,0.6741,supported_fact
+performance,dev_all_308,F4b_f1_CR,0.7333,supported_fact
+performance,dev_all_308,F4b_f1_Amb,0.8858,supported_fact
+performance,dev_all_308,F4b_f1_CNR,0.7568,supported_fact
+performance,dev_all_308,F4b_mean_max_conf,0.7441,supported_fact
+performance,dev_all_308,E1_mean_max_conf,0.8057,supported_fact
+performance,dev_all_308,E1_ece_10,0.0688,supported_fact: 1-fold OOF overconfidence vs 5-fold Dev ensemble
+performance,dev_all_308,F4b_ece_10,0.0995,supported_fact
+performance,dev_all_308,F4b_brier,0.2713,supported_fact
+meta_shift,dev_all_308,E1_mean_entropy,0.4438,supported_fact
+meta_shift,dev_all_308,E1_mean_p_cnr,0.0806,supported_fact
+meta_shift,dev_all_308,E2u_mean_entropy,0.6888,supported_fact
+meta_shift,dev_all_308,E2u_mean_p_cnr,0.0887,supported_fact
+meta_shift,dev_all_308,E3u_mean_entropy,0.6854,supported_fact
+meta_shift,dev_all_308,E3u_mean_p_cnr,0.0798,supported_fact
+composition,dev_overlap_118,n_rows,118,observed
+composition,dev_overlap_118,n_urls,39,observed
+composition,dev_overlap_118,class_pct_Clear Reply,23.73,observed
+composition,dev_overlap_118,class_count_Clear Reply,28,observed
+composition,dev_overlap_118,class_pct_Ambivalent,68.64,observed
+composition,dev_overlap_118,class_count_Ambivalent,81,observed
+composition,dev_overlap_118,class_pct_Clear Non-Reply,7.63,observed
+composition,dev_overlap_118,class_count_Clear Non-Reply,9,observed
+composition,dev_overlap_118,answer_words_median,316.5,observed
+composition,dev_overlap_118,answer_words_p90,725.0,observed
+composition,dev_overlap_118,multi_q_row_pct,66.1,observed
+composition,dev_overlap_118,dev_3ann_unanimous_pct,70.34,observed
+performance,dev_overlap_118,F4b_macro_f1,0.7217,supported_fact
+performance,dev_overlap_118,E1_macro_f1,0.6798,supported_fact
+performance,dev_overlap_118,F4b_f1_CR,0.6792,supported_fact
+performance,dev_overlap_118,F4b_f1_Amb,0.8706,supported_fact
+performance,dev_overlap_118,F4b_f1_CNR,0.6154,supported_fact
+performance,dev_overlap_118,F4b_mean_max_conf,0.7474,supported_fact
+performance,dev_overlap_118,E1_mean_max_conf,0.8185,supported_fact
+performance,dev_overlap_118,E1_ece_10,0.0879,supported_fact: 1-fold OOF overconfidence vs 5-fold Dev ensemble
+performance,dev_overlap_118,F4b_ece_10,0.0773,supported_fact
+performance,dev_overlap_118,F4b_brier,0.2982,supported_fact
+meta_shift,dev_overlap_118,E1_mean_entropy,0.4389,supported_fact
+meta_shift,dev_overlap_118,E1_mean_p_cnr,0.0762,supported_fact
+meta_shift,dev_overlap_118,E2u_mean_entropy,0.7005,supported_fact
+meta_shift,dev_overlap_118,E2u_mean_p_cnr,0.0809,supported_fact
+meta_shift,dev_overlap_118,E3u_mean_entropy,0.6842,supported_fact
+meta_shift,dev_overlap_118,E3u_mean_p_cnr,0.0753,supported_fact
+composition,dev_disjoint_190,n_rows,190,observed
+composition,dev_disjoint_190,n_urls,17,observed
+composition,dev_disjoint_190,class_pct_Clear Reply,26.84,observed
+composition,dev_disjoint_190,class_count_Clear Reply,51,observed
+composition,dev_disjoint_190,class_pct_Ambivalent,65.79,observed
+composition,dev_disjoint_190,class_count_Ambivalent,125,observed
+composition,dev_disjoint_190,class_pct_Clear Non-Reply,7.37,observed
+composition,dev_disjoint_190,class_count_Clear Non-Reply,14,observed
+composition,dev_disjoint_190,answer_words_median,268.0,observed
+composition,dev_disjoint_190,answer_words_p90,661.6,observed
+composition,dev_disjoint_190,multi_q_row_pct,65.79,observed
+composition,dev_disjoint_190,dev_3ann_unanimous_pct,71.05,observed
+performance,dev_disjoint_190,F4b_macro_f1,0.8307,supported_fact
+performance,dev_disjoint_190,E1_macro_f1,0.6695,supported_fact
+performance,dev_disjoint_190,F4b_f1_CR,0.7629,supported_fact
+performance,dev_disjoint_190,F4b_f1_Amb,0.8958,supported_fact
+performance,dev_disjoint_190,F4b_f1_CNR,0.8333,supported_fact
+performance,dev_disjoint_190,F4b_mean_max_conf,0.7421,supported_fact
+performance,dev_disjoint_190,E1_mean_max_conf,0.7977,supported_fact
+performance,dev_disjoint_190,E1_ece_10,0.0821,supported_fact: 1-fold OOF overconfidence vs 5-fold Dev ensemble
+performance,dev_disjoint_190,F4b_ece_10,0.1158,supported_fact
+performance,dev_disjoint_190,F4b_brier,0.2547,supported_fact
+meta_shift,dev_disjoint_190,E1_mean_entropy,0.4468,supported_fact
+meta_shift,dev_disjoint_190,E1_mean_p_cnr,0.0832,supported_fact
+meta_shift,dev_disjoint_190,E2u_mean_entropy,0.6816,supported_fact
+meta_shift,dev_disjoint_190,E2u_mean_p_cnr,0.0935,supported_fact
+meta_shift,dev_disjoint_190,E3u_mean_entropy,0.6861,supported_fact
+meta_shift,dev_disjoint_190,E3u_mean_p_cnr,0.0826,supported_fact
+composition,eval_237_blind_input_only,n_rows,237,observed_no_gold
+composition,eval_237_blind_input_only,n_urls,43,observed_no_gold
+composition,eval_237_blind_input_only,answer_words_median,57.0,observed_no_gold
+composition,eval_237_blind_input_only,answer_words_p90,358.0,observed_no_gold
+composition,eval_237_blind_input_only,multi_q_row_pct,37.55,observed_no_gold
+fold_variance,train_5fold,F4b_fold_f1_list,"[0.6916, 0.6484, 0.6628, 0.7338, 0.7262]",supported_fact
+fold_variance,train_5fold,F4b_fold_mean_std,0.6926 +/- 0.0337,supported_fact
+fold_variance,train_5fold,F4b_fold_range,"[0.6484, 0.7338]",supported_fact
+fold_variance,train_5fold,E1_fold_mean_std,0.6817 +/- 0.0156,supported_fact
+url_resampling_5000,sim_dev_sized_56_urls,mean_f1,0.6911,simulation
+url_resampling_5000,sim_dev_sized_56_urls,std_f1,0.0242,simulation
+url_resampling_5000,sim_dev_sized_56_urls,p025_p975,"[0.6406, 0.7371]",simulation
+url_resampling_5000,sim_dev_sized_56_urls,p005_p995,"[0.6254, 0.7484]",simulation
+url_resampling_5000,sim_dev_sized_56_urls,observed_f1,0.792,observed
+url_resampling_5000,sim_dev_sized_56_urls,observed_minus_oof,0.0988,observed
+url_resampling_5000,sim_dev_sized_56_urls,prob_sim_ge_observed,0.0,simulation: sampling variance only
+url_resampling_5000,sim_dev_sized_56_urls,median_rows_drawn,665,simulation
+url_resampling_5000,sim_disjoint_sized_17_urls,mean_f1,0.6845,simulation
+url_resampling_5000,sim_disjoint_sized_17_urls,std_f1,0.0507,simulation
+url_resampling_5000,sim_disjoint_sized_17_urls,p025_p975,"[0.5785, 0.7741]",simulation
+url_resampling_5000,sim_disjoint_sized_17_urls,p005_p995,"[0.5203, 0.8022]",simulation
+url_resampling_5000,sim_disjoint_sized_17_urls,observed_f1,0.8307,observed
+url_resampling_5000,sim_disjoint_sized_17_urls,observed_minus_oof,0.1375,observed
+url_resampling_5000,sim_disjoint_sized_17_urls,prob_sim_ge_observed,0.0002,simulation: sampling variance only
+url_resampling_5000,sim_disjoint_sized_17_urls,median_rows_drawn,197,simulation
+explanation_taxonomy,all,1_single_fold_oof_vs_5fold_dev_ensemble,Dev averages 5 fold encoders; E1 jumps OOF->Dev and ECE drops drastically,experimentally_supported
+explanation_taxonomy,all,2_small_cnr_and_url_sampling_variance,Dev has only 23 CNR rows (Disjoint 14); URL resampling shows wide spread,experimentally_supported
+explanation_taxonomy,all,3_disjoint_vs_overlap_composition,"Overlap-118 vs Disjoint-190 differ in annotator agreement, class balance, and length",evidence_backed_unconfirmed
+explanation_taxonomy,all,4_multiple_looks_at_dev_selection_bias,F4b was highlighted after inspecting Dev among ~20+ Track 2 variants,hypothesis_selection_bias_caveat

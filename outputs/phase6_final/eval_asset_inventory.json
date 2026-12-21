@@ -1,0 +1,153 @@
+{
+  "eval_gold_accessed": false,
+  "teammate_eval_assets": {
+    "sg42_eval": {
+      "source_ref": "origin/experiments-cpoe:experiments/results/runs/20261218_sgunibuc_urlfold_task1_kfold/probs_eval.parquet",
+      "local_cache_path": "outputs/phase6_final/local_cache/cpoe_eval/sg42_eval.parquet",
+      "sha256": "01fc2db4c5e9b404178bae463e51ef0d9b695fb3b750bd6f18bc55060456959a",
+      "n_rows": 237,
+      "uid_exact_match": true,
+      "protocol": "sel",
+      "class_order": [
+        "Clear Reply",
+        "Ambivalent",
+        "Clear Non-Reply"
+      ],
+      "max_row_sum_err": 0.0,
+      "mean_probs": [
+        0.3582,
+        0.4847,
+        0.1571
+      ]
+    },
+    "d0_eval": {
+      "source_ref": "origin/experiments-cpoe:experiments/results/runs/20261219_enc_d0_task1_kfold/probs_eval.parquet",
+      "local_cache_path": "outputs/phase6_final/local_cache/cpoe_eval/d0_eval.parquet",
+      "sha256": "ea34fa2479d33bd997f179c5bc8d3a2de7d3c66eae50f1117ebdf9b3fa7bb007",
+      "n_rows": 237,
+      "uid_exact_match": true,
+      "protocol": "sel",
+      "class_order": [
+        "Clear Reply",
+        "Ambivalent",
+        "Clear Non-Reply"
+      ],
+      "max_row_sum_err": 0.0,
+      "mean_probs": [
+        0.3675,
+        0.4655,
+        0.167
+      ]
+    },
+    "sg43_eval": {
+      "source_ref": "origin/experiments-cpoe:experiments/results/runs/20261220_sg_s43_task1_kfold/probs_eval.parquet",
+      "local_cache_path": "outputs/phase6_final/local_cache/cpoe_eval/sg43_eval.parquet",
+      "sha256": "a3e031f65dad74c715fd7373cbfc3d43cc93bb97cfa94436f254074413f88a69",
+      "n_rows": 237,
+      "uid_exact_match": true,
+      "protocol": "sel",
+      "class_order": [
+        "Clear Reply",
+        "Ambivalent",
+        "Clear Non-Reply"
+      ],
+      "max_row_sum_err": 0.0,
+      "mean_probs": [
+        0.3548,
+        0.4702,
+        0.175
+      ]
+    },
+    "llama_concepts_eval": {
+      "source_ref": "origin/experiments-cpoe:experiments/results/runs/20261219_p5_concepts_llama31_8b/eval.parquet",
+      "local_cache_path": "outputs/phase6_final/local_cache/cpoe_eval/llama_concepts_eval.parquet",
+      "sha256": "8cf4b40e9a1bd8ca30a7a7ad3947a3c970b5c2d2d066c2e63cbf4c4005263a0e",
+      "n_rows": 237,
+      "uid_exact_match": true,
+      "protocol": "zero_shot_shared_prefix_llama31_8b",
+      "rcn_cols": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "N1",
+        "N2",
+        "N3",
+        "N4"
+      ],
+      "rcn_all_finite": true,
+      "truncated_count": 2,
+      "prefix_tokens_sum": 68884,
+      "answer_tokens_median": 69.0
+    }
+  },
+  "arch_c_m6_m10_dependency_audit": {
+    "project_saved_neural_checkpoints": [],
+    "phase3_neural_npz_inventory": {
+      "neural_deberta_ce3.npz": {
+        "keys": [
+          "oof_probs",
+          "dev_probs"
+        ],
+        "has_eval_probs": false
+      },
+      "neural_deberta_ce9to3_pair.npz": {
+        "keys": [
+          "oof_probs",
+          "dev_probs",
+          "oof_probs9",
+          "dev_probs9"
+        ],
+        "has_eval_probs": false
+      },
+      "neural_roberta_ce3.npz": {
+        "keys": [
+          "oof_probs",
+          "dev_probs"
+        ],
+        "has_eval_probs": false
+      },
+      "neural_roberta_ce9to3.npz": {
+        "keys": [
+          "oof_probs",
+          "dev_probs",
+          "oof_probs9",
+          "dev_probs9"
+        ],
+        "has_eval_probs": false
+      },
+      "neural_roberta_ce9to3_pair.npz": {
+        "keys": [
+          "oof_probs",
+          "dev_probs",
+          "oof_probs9",
+          "dev_probs9"
+        ],
+        "has_eval_probs": false
+      },
+      "neural_roberta_ev_ce9to3_pair.npz": {
+        "keys": [
+          "oof_probs",
+          "dev_probs",
+          "oof_probs9",
+          "dev_probs9"
+        ],
+        "has_eval_probs": false
+      }
+    },
+    "bge_eval_cache_exists": false,
+    "l3b_eval_cache_exists": false,
+    "arch_c_eval_status": "unavailable",
+    "m6_eval_status": "unavailable",
+    "m10_eval_status": "unavailable",
+    "reason": "Phase 3 neural models (roberta_ce3, roberta_ce9to3, roberta_ce9to3_pair, roberta_ev_ce9to3_pair, deberta_ce3, deberta_ce9to3_pair) saved Train/Dev probabilities (neural_*.npz) only — NO model checkpoints were persisted on disk (track3_neural_pairwise.py has no save_pretrained/torch.save). Consequently Base-9 disagreement, ensemble_raw, and Arch C/M6/M10 Eval inputs cannot be reproduced faithfully without retraining 6 neural models (explicitly excluded by Research Scope Freeze). Per protocol, Arch C, M6, and M10 are marked 'unavailable' on Eval 237 (no zero/constant substitution)."
+  }
+}

@@ -16,9 +16,12 @@ Phase 6 Tracks 0–3 在**完全零額外 GPU 推論**的條件下，完成了�
 
 1. **打破 0.70 Pooled OOF 門檻**：統一模型 **`M10_unified_full`** 達到 **OOF `0.7043`**（`ECE=0.0208`）、**Dev `0.7753`**、**Disjoint-190 `0.8212`**（`Mixed 14/37`, `SameFD 4/49`），其中 Disjoint-190 已超越前人強系統 `CLaC Prompt (0.7961)` 與 `CSE-UOI S2 (0.7914)`。
 2. **零大型 Encoder 微調也能擊敗強 Encoder**：僅用我方弱 Base + 兩顆開源 8B/9B LLM 特徵的 **`M6_archc_plus_llama_concepts`**（無任何 RoBERTa-large / DeBERTa-v3-large）即達 **OOF `0.6936` / Dev `0.7649` / Disjoint-190 `0.8267`**，且 **`StrictMixed Exact = 17/37`、`Same False-Div = 4/49`**！
-3. **學習式／校準式融合徹底修復 `CPoE` 校準崩潰**：固定 `F2_fixed_poe_3exp_CPoE` 雖然 OOF 有 `0.7000`，卻造成 **`ECE = 0.1853, Log-loss = 1.1933`**；改用 **`F6_conditional_gating`** 後達成全場最佳 **OOF `0.7044`**，同時把 **ECE 降 8.6× 至 `0.0215`、Log-loss 砍半至 `0.5831`**（Dev `0.7631`, `Mixed 16/37`, `SameFD 4/49`）。
+3. **學習式／校準式融合徹底修復 `CPoE` 校準崩潰**：固定 `F2_fixed_poe_3exp_CPoE` 雖然 OOF 有 `0.7000`，卻造成 **`ECE = 0.1853, Log-loss = 1.1933`**；改用嚴格 outer-fold isolation 後的 **`F6_conditional_gating`** 達成全場最佳 **OOF `0.7050`**，同時把 **ECE 降 9.3× 至 `0.0200`、Log-loss 砍半至 `0.5828`**（Dev `0.7631`, `Mixed 16/37`, `SameFD 4/49`；註：`reg=0.5` 下 feature 權重收斂近 `0`，實質接近常數凸組合 `~0.883×M9 + 0.117×E1`）。
 4. **`Arch C` 的結構化證據確實有效，非僅是標籤複述**：完全移除 `evidence_sufficiency` 後（`A2_base_plus_non_suff_only`），OOF 仍大漲 **`+0.0423`**、Dev 大漲 **`+0.0951`**；而將多子題證據做**同回合循環錯排（`Sibling-Swapped`）**後，Non-Suff 版 OOF 暴跌 **`-0.0389`**、Dev 暴跌 **`-0.0623`**、**`Mixed Exact` 從 `14/37` 崩塌至 `6/37`**！
-5. **在強 Encoder（`SG43+D0`）之上只需路由 25% 題數就能超越 100% 全量融合**：`enc_entropy @ 25% row budget`（觸及 `32%` 回合）將 **`SG43+D0`（OOF `0.6817`）拉升至 `0.7007`（`+71` net）**，甚至微幅超過 **100% 全量 `M9 Unified`（`0.6991`）**（因保留了 75% 高信心強 Encoder 預測避免 LLM 雜訊）。
+5. **在強 Encoder（`SG43+D0`）之上只需路由 25% 題數就能微幅超越 100% 全量融合（但不可宣稱省 75% 推論成本）**：`enc_entropy @ 25% row budget` 將 **`SG43+D0`（OOF `0.6817`）拉升至 `0.7007`（`+71` net）**，微幅超過 100% 全量 `M9 Unified (0.6991)`；實測成本會計顯示這觸及 **`31.81%` 回合、`36.62%` Qwen 4:1 加權 Token（含 `37.93%` 生成 Token / `37.84%` 延遲）與 `26.88%` Llama 16-RCN Forward Token**（雙 LLM 合併 4:1 成本 **`32.42%`**，尚不含 100% 固定執行的 `SG43+D0` 推論成本）。
+
+> [!IMPORTANT]
+> **零洩漏聲明修正（Outer-Fold Isolation Audit 已完成）**：本報告已修復 `F3/F4b/F6` 與 Track 3 路由器的 **Level-2-on-Level-1-OOF 洩漏**，並通過 Fold-1 label-flip canary 檢驗（`max_abs_diff = 0.0`）。然而由於隊友 `sel` Encoder 仍使用 validation fold 選擇 epoch，且上游神經網路 OOF 無法在此重訓隔離，**所有含 `sel` Encoder 的 `0.70` OOF 結果皆標示為 `Tier1_OuterIsolated_NeuralOOF_Sel`，不可稱為「完全零洩漏」**。完全零耦合的 `M_llm_only_rcn_qwen_evid_sib`（無微調 Encoder）作為 `Tier0_ZeroLeak_ZeroCoupling` 基準：OOF `0.6656` / Dev `0.7258` / Disjoint-190 `0.7590`。
 
 ---
 
@@ -29,9 +32,9 @@ Phase 6 Tracks 0–3 在**完全零額外 GPU 推論**的條件下，完成了�
 | **H1** 非充分度特徵具獨立增益 | **✅ 證實** | `A2_base_plus_non_suff_only` OOF `0.6577`（`+0.0423` vs `Base 0.6154`）、Dev `0.6962`（`+0.0951` vs `Base 0.6011`），遠勝 `Random (0.6119/0.5973)` 與 `Fold-Shuffled (0.6086/0.6016)` Placebo；加入 `SibQuote`（`S1`）更達 `Mix 14/37, SameFD 2/49`，但錯排 `P2` 跌回 `0.6237 / 0.6339 / Mix 6/37`。 |
 | **H2** 同回合相對證據與配對重要性 | **🟡 部分證實** | 在 `Arch C` 層級，**`S2`（+7d Sibling）創 OOF 新高 `0.6782`（`+0.0041`）與 `Mixed 17/37`**，且錯排 `P1` 跌回 `0.6594 (-0.0188)` 與 `Mix 12/37 (-5)`；但 `S2` 在 Dev F1 略降至 `0.7086`（vs `A3 0.7259`，因 `Amb` 偏好提高而 `CNR` 召回略降）。在統一模型 `M9` 上錯排使 OOF 降 `-0.0090`、Disj 降 `-0.0222`，但 Dev 308 反而升 `+0.0167`（小樣本波動）。 |
 | **H3** 跨分支整合超越單分支 | **✅ 證實** | `M10_unified_full`：OOF **`0.7043`**（vs `SG43 0.6641`, `D0 0.6738`, `Arch C 0.6741`）、Dev **`0.7753`**、Disjoint **`0.8212`**；`M9_unified_no_ourbase`：OOF **`0.6991`**、Dev **`0.7488`**、Disjoint **`0.8003`**。跨分支 `X8` Placebo（`0.6689/0.6681`）與 `RCN_shuf`（`0.6684/0.6644`）皆無增益。 |
-| **H4** 校準／學習式融合勝過固定 `CPoE` | **✅ 證實** | `F2_fixed_poe_3exp_CPoE` OOF `0.7000` 但 **`ECE=0.1853, LL=1.1933`**；`F3_weighted_temp_poe`（`0.7004, ECE=0.0250, LL=0.5882`）、`F4_lr_stack_unified_raw`（`0.6991, ECE=0.0233, LL=0.5859`）、**`F6_conditional_gating`（`0.7044, ECE=0.0215, LL=0.5831`, Dev `0.7631`）**全面修復校準（ECE 降 7.4×–8.6×），唯 OOF Macro-F1 與 `F2` 差距未達 Holm 顯著。 |
-| **H5** Macro-F1 感知路由器勝過 `u_acc` 與 `b9_entropy` | **🟡 部分證實（含負面發現）** | **負面結果**：反先驗樣本加權 **`u_f1_sw`** 在 OOF（`0.6278`）與 Judge Dev（`0.6485`）明顯退步，不建議部署。**正面結果**：邊際乘數版 **`u_marg_f1`（`α=4.0` 由 Train OOF 選定）** 在 OOF 優於 `u_acc`（`0.6357/+182` vs `0.6313/+171`），且零樣本轉移至 **Judge (`A3`)** 取得最佳 Dev **`0.6814 (+25)`** / Disjoint **`0.7363 (+19)`**，勝過 `b9_vote_entropy`（`0.6797/+22`, `0.7082/+13`）。 |
-| **H6** `Router → Stacking` 優於 `Hard Override` 且強 Encoder 仍受益 | **🟡 部分證實** | **強 Encoder 仍強烈受益（✅）**：`SG43+D0 → enc_entropy @ 25% rows (32% turns) → M9 Unified` 達 OOF **`0.7007 (+71)`**，超過 100% `M9 (0.6991)`；Dev `u_acc` 達 `0.7250 (+11)`。**Stacking vs Override（❌ 反轉）**：在弱基準 25% 預算下，直接路由至 **`A2/A3 Override`**（Dev `0.6672 / 0.6814`）反而優於 `A1 Arch C+Sib`（`0.6452`），因 `A1` 錨定弱基準導致 25% Oracle 上限較低（`0.7919` vs `0.8544`）。 |
+| **H4** 校準／學習式融合勝過固定 `CPoE` | **✅ 證實** | `F2_fixed_poe_3exp_CPoE` OOF `0.7000` 但 **`ECE=0.1853, LL=1.1933`**；嚴格 outer-fold isolated 之 `F3_weighted_temp_poe`（`0.7037, ECE=0.0204, LL=0.5876`, Holm `p=0.0166`）、`F4_lr_stack_unified_raw`（`0.6991, ECE=0.0233, LL=0.5859`）、**`F6_conditional_gating`（`0.7050, ECE=0.0200, LL=0.5828`, Dev `0.7631`, Holm `p=0.00077`）**全面修復校準（ECE 降 8.0×–9.3×）。 |
+| **H5** Macro-F1 感知路由器勝過 `u_acc` 與 `b9_entropy` | **🟡 部分證實（含負面發現）** | **負面結果**：反先驗樣本加權 **`u_f1_sw`** 在嚴格 OOF（`0.6260`）與 Judge Dev（`0.6485`）明顯退步，不建議部署。**正面結果**：邊際乘數版 **`u_marg_f1`（nested outer `α`，full `α=4.0`）** 在嚴格 OOF 優於 `u_acc`（`0.6378/+171` vs `0.6318`），且零樣本轉移至 **Judge (`A3`)** 取得最佳 Dev **`0.6814 (+25)`** / Disjoint **`0.7363 (+19)`**，勝過 `b9_vote_entropy`（`0.6797/+22`, `0.7082/+13`）。 |
+| **H6** `Router → Stacking` 優於 `Hard Override` 且強 Encoder 仍受益 | **🟡 部分證實** | **強 Encoder 仍強烈受益（✅）**：`SG43+D0 → enc_entropy @ 25% rows (31.8% turns, 32.4% 雙 LLM 4:1 成本) → M9 Unified` 達 OOF **`0.7007 (+71)`**，超過 100% `M9 (0.6991)`；Dev `u_acc` 達 `0.7250 (+11)`。**Stacking vs Override（❌ 反轉）**：在弱基準 25% 預算下，直接路由至 **`A2/A3 Override`**（Dev `0.6672 / 0.6814`）反而優於 `A1 Arch C+Sib`（`0.6452`），因 `A1` 錨定弱基準導致 25% Oracle 上限較低（`0.7919` vs `0.8544`）。 |
 
 ---
 
@@ -130,39 +133,77 @@ Phase 6 Tracks 0–3 在**完全零額外 GPU 推論**的條件下，完成了�
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `F1_avg_3exp_E1_E2_E3` | 0.6832 | 0.0462 | 0.5970 | 0.7354 | 0.1315 | 0.5034 | 11 | **2** |
 | `F2_fixed_poe_3exp_CPoE` | 0.7000 | **0.1853** | **1.1933** | 0.7435 | 0.0888 | 0.5559 | 14 | 7 |
-| **`F3_weighted_temp_poe`** | 0.7004 | **0.0250** | **0.5882** | 0.7502 | 0.0790 | 0.4780 | **16** | 7 |
+| **`F3_weighted_temp_poe`（strict）** | 0.7037 | **0.0204** | **0.5876** | 0.7462 | 0.1061 | 0.4764 | 15 | **3** |
 | `F4_lr_stack_unified_raw` | 0.6991 | 0.0233 | 0.5859 | 0.7488 | 0.0780 | **0.4524** | 15 | 6 |
-| `F4b_lr_stack_expert_probs` | 0.6931 | 0.0209 | 0.5924 | **0.7920*** | 0.0995 | 0.4661 | **16** | **3** |
+| `F4b_lr_stack_expert_probs`（strict） | 0.6932 | 0.0221 | 0.5923 | **0.7920*** | 0.0995 | 0.4661 | **16** | **3** |
 | `F5_lgbm_unified_raw` | 0.6924 | **0.0129** | 0.5880 | 0.7681 | 0.0933 | 0.4871 | 15 | **3** |
-| **`F6_conditional_gating`** | **0.7044** | **0.0215** | **0.5831** | **0.7631** | **0.0721** | **0.4537** | **16** | **4** |
+| **`F6_conditional_gating`（strict）** | **0.7050** | **0.0200** | **0.5828** | **0.7631** | **0.0721** | **0.4537** | **16** | **4** |
 
-> *紀律聲明*：`F4b` 在 Dev 衝到 `0.7920` 雖高於 `CLaC Prompt (0.7815)`，但其在低變異的 **Pooled OOF 僅 `0.6931`**，低於 **`F6_conditional_gating`（OOF `0.7044`, Dev `0.7631`, 最小 Dev ECE `0.0721`）** 與 **`F3`（OOF `0.7004`）**。依預註冊原則，**推薦主融合律為 `F6_conditional_gating`**，不以 Dev 最高分挑選模型。
+> *紀律聲明與 `F6` 權重檢查*：`F4b` 在 Dev 衝到 `0.7920` 雖高於 `CLaC Prompt (0.7815)`，但其在低變異的 **Pooled OOF 僅 `0.6932`**，低於 **`F6_conditional_gating`（OOF `0.7050`, Dev `0.7631`, 最小 Dev ECE `0.0721`）** 與 **`F3`（OOF `0.7037`）**。依預註冊原則，**推薦主融合律為 `F6_conditional_gating`**。另外必須誠實指出：在 `reg=0.5` 下，`F6` 的學習參數為 `g_w=[-0.0, -0.0, 0.0, 0.0, 0.0, 2.02]`（`sigmoid(b)=0.883`），實質表現為**接近常數的凸組合（`~0.883×M9 + 0.117×E1`）**而非動態樣本級 gating。
+
+### 3.4 Outer-Fold Isolation 與 `sel` Epoch 選擇偏差稽核（零洩漏分級）
+
+完整數據見 [t2_outer_fold_isolation_audit.csv](file:///home/cthou/NAS2/cthou/course/data-mining/nycu-data-mining-assignment-final-115-1/outputs/phase6_unified/t2_outer_fold_isolation_audit.csv)、[t2_sel_epoch_bias_audit.csv](file:///home/cthou/NAS2/cthou/course/data-mining/nycu-data-mining-assignment-final-115-1/outputs/phase6_unified/t2_sel_epoch_bias_audit.csv) 與 [t3_router_isolation_audit.csv](file:///home/cthou/NAS2/cthou/course/data-mining/nycu-data-mining-assignment-final-115-1/outputs/phase6_unified/t3_router_isolation_audit.csv)。
+
+我們以 **Fold-1 Label-Flip Canary 檢驗**（只翻轉 Fold 1 標籤 `y[fold==1] = (y+1)%3`，重跑整個多層流程並量測 Fold 1 預測最大絕對差 `canary_max_abs_diff`）區分三個洩漏層級：
+
+| 模型 / 層級 | 修復前 (Leaky Pre-Audit) OOF / Canary | 修復後 (Strict Isolated) OOF / Canary | ΔF1 (Strict−Leaky) | 說明 |
+| :--- | :---: | :---: | :---: | :--- |
+| **`M_llm_only_rcn_qwen_evid_sib`** (`Tier0`) | — | **`0.6656` / `0.0`** | — | **完全零耦合錨點**：無微調 Encoder、無 `sel` 偏差、Dev `0.7258` / Disj `0.7590` |
+| `M9_unified_no_ourbase` (`Tier1`) | — | `0.6991` / **`0.0`** | — | 零 Level-2 表格洩漏；含上游 `sel` Encoder OOF |
+| `M10_unified_full` (`Tier1`) | — | `0.7043` / **`0.0`** | — | 零 Level-2 表格洩漏；含上游 `sel` Encoder + OurBase OOF |
+| `F3_weighted_temp_poe` | `0.7004` / `0.2111` ❌ | **`0.7037` / `0.0` ✅** | `+0.0033` | 內層重訓 `E2/E3` 與 `reg` 後 OOF/ECE/LL 皆更好 |
+| `F4b_lr_stack_expert_probs` | `0.6931` / `0.3133` ❌ | **`0.6932` / `0.0` ✅** | `+0.0001` | 內層重訓 `E2u/E3u` 與 meta `C` |
+| `F6_conditional_gating` | `0.7044` / `0.3396` ❌ | **`0.7050` / `0.0` ✅** | `+0.0006` | 內層重訓 `M9` 後 OOF/ECE/LL 皆微幅提升 |
+| Track 3 `RegimeA A1` (`u_acc / u_f1_sw / u_marg_f1`) | `0.6313 / 0.6278 / 0.6357` (canary `0.084–0.900` ❌) | **`0.6318 / 0.6260 / 0.6378` (`0.0` ✅)** | `-0.0017 ~ +0.0021` | 內層重訓 `ArchC+Sib` 並巢狀選 `α` |
+| Track 3 `RegimeB B1` (`u_acc / u_f1_sw / u_marg_f1`) | `0.6929 / 0.6930 / 0.6929` (canary `0.223–0.245` ❌) | **`0.6925 / 0.6910 / 0.6912` (`0.0` ✅)** | `-0.0019 ~ -0.0003` | 內層重訓 `M9` 並巢狀選 `α` |
+
+**隊友 `sel` Encoder 單一 Epoch 選擇差距**（從 `origin/experiments-cpoe` 的 `log_history_fold{1..5}.json` 直接計算，0 Eval 窺探）：
+- **`SG43` (`20261220_sg_s43`)**：5-fold 平均 `sel = 0.6652` vs `ep4–8 mean = 0.6336` → 差距 **`+0.0316`**（range `[+0.0277, +0.0349]`）。
+- **`D0` (`20261219_enc_d0`)**：5-fold 平均 `sel = 0.6732` vs `ep4–8 mean = 0.6537` → 差距 **`+0.0195`**（range `[+0.0089, +0.0246]`）。
+- *重要詮釋*：上述差距同時包含「訓練從 ep 4–8 繼續收斂至 ep 9–16 的真實增益」與「以 validation fold 挑最佳 epoch 的樂觀選擇偏差」，因此**在補跑 `avg4-8` NPZ 前，不能將任何含 `sel` Encoder 的 `0.70` OOF 稱為完全零洩漏**。
 
 ---
 
 ## 4. Track 3：Macro-F1 感知效用路由與端到端 `Router → Stacking`
 
-完整數據見 [t3_macro_f1_routing_curves.csv](file:///home/cthou/NAS2/cthou/course/data-mining/nycu-data-mining-assignment-final-115-1/outputs/phase6_unified/t3_macro_f1_routing_curves.csv)、[t3_strong_encoder_routing.csv](file:///home/cthou/NAS2/cthou/course/data-mining/nycu-data-mining-assignment-final-115-1/outputs/phase6_unified/t3_strong_encoder_routing.csv) 與 [t3_router_weights_comparison.csv](file:///home/cthou/NAS2/cthou/course/data-mining/nycu-data-mining-assignment-final-115-1/outputs/phase6_unified/t3_router_weights_comparison.csv)。
+完整數據見 [t3_macro_f1_routing_curves.csv](file:///home/cthou/NAS2/cthou/course/data-mining/nycu-data-mining-assignment-final-115-1/outputs/phase6_unified/t3_macro_f1_routing_curves.csv)、[t3_strong_encoder_routing.csv](file:///home/cthou/NAS2/cthou/course/data-mining/nycu-data-mining-assignment-final-115-1/outputs/phase6_unified/t3_strong_encoder_routing.csv)、[t3_router_weights_comparison.csv](file:///home/cthou/NAS2/cthou/course/data-mining/nycu-data-mining-assignment-final-115-1/outputs/phase6_unified/t3_router_weights_comparison.csv) 與實測成本分解表 [t3_measured_cost_breakdown.csv](file:///home/cthou/NAS2/cthou/course/data-mining/nycu-data-mining-assignment-final-115-1/outputs/phase6_unified/t3_measured_cost_breakdown.csv)。
 
 ![Macro-F1 Router Across 3 Cost Axes](../outputs/phase6_unified/figures/fig_p6_04_macro_f1_router_3axis.png)
 
 ![End-to-End Router to Stacking vs Hard Override Pareto](../outputs/phase6_unified/figures/fig_p6_05_e2e_router_stacking_pareto.png)
 
-### 4.1 25% 題數預算對照總表（同步列示 Turn Call %）
-- **Regime A（弱基準 `EnsRaw`：OOF `0.6026` / Dev `0.5903` / Disj `0.6146`，`α=4.0` 由 Train OOF 選定）**：
-  - `A1_ArchC_Sibling_Stacking`：`b9_vote_entropy`（OOF `0.6440/+178`, Dev `0.6381/+19`, `t%=30–32%`）；`u_marg_f1`（OOF `0.6357/+182`, Dev `0.6389/+24`, Disj `0.6832/+18`）；`u_f1_sw`（OOF `0.6278/+120`, 負面）；`Oracle`（OOF `0.7759`, Dev `0.7919`）。
-  - `A2_Exp3_Evidence_Override`：`b9_vote_entropy`（OOF **`0.6484/+173`**, Dev `0.6672/+20`）；`Oracle`（OOF `0.8379`, Dev `0.8544`）。
-  - **`A3_Exp5_Judge_Override`（零樣本跨架構轉移）**：**`u_marg_f1` 達 Dev `0.6814 (+25)` / Disjoint-190 `0.7363 (+19)`（`t%=29–30%`）**，勝過 `b9_vote_entropy`（`0.6797/+22`, `0.7082/+13`）與 `u_acc`（`0.6762/+24`, `0.7182/+17`）！
+### 4.1 25% 題數預算對照總表（嚴格 outer-fold isolated + 實測成本）
+- **Regime A（弱基準 `EnsRaw`：OOF `0.6026` / Dev `0.5903` / Disj `0.6146`，nested outer `α` / full `α=4.0`）**：
+  - `A1_ArchC_Sibling_Stacking`：`b9_vote_entropy`（OOF `0.6440/+178`, Dev `0.6381/+19`, `t%=30–32%`, `q41=30–35%`）；`u_marg_f1`（OOF `0.6378/+171`, Dev `0.6389/+24`, Disj `0.6832/+18`, `q41=28–30%`）；`u_f1_sw`（OOF `0.6260/+108`, 負面）；`Oracle`（OOF `0.7759`, Dev `0.7919`）。
+  - `A2_Exp3_Evidence_Override`：`b9_vote_entropy`（OOF **`0.6484/+173`**, Dev `0.6672/+20`, `q41=30–35%`）；`Oracle`（OOF `0.8379`, Dev `0.8544`）。
+  - **`A3_Exp5_Judge_Override`（零樣本跨架構轉移）**：**`u_marg_f1` 達 Dev `0.6814 (+25)` / Disjoint-190 `0.7363 (+19)`（`t%=29–30%`, `q41=29–31%`）**，勝過 `b9_vote_entropy`（`0.6797/+22`, `0.7082/+13`）與 `u_acc`（`0.6762/+24`, `0.7182/+17`）！
 - **Regime B（強 Encoder `SG43+D0 avg`：OOF `0.6817` / Dev `0.6741` / Disj `0.6695`）**：
   - **`B1_M9_Unified_Stacking`（100% 全量：OOF `0.6991` / Dev `0.7488` / Disj `0.8003`）**：
     - `random_200seed`：OOF `0.6862 (+22.6)` / Dev `0.6934 (+6.2)` / Disj `0.6993 (+5.6)`
-    - **`enc_entropy`（`t%=31–32%`）**：**OOF `0.7007 (+71)`（> 100% `M9` `0.6991`！）** / Dev `0.7136 (+10)` / Disj `0.7356 (+11)`
-    - **`u_acc`（`t%=31%`）**：OOF `0.6929 (+48)` / **Dev `0.7250 (+11)` / Disj `0.7614 (+12)`**
-  - **`B2_M8_Enc_QwenEvid_SingleLLM`（單 LLM 成本）**：`enc_entropy`（OOF `0.6930/+57`, Dev **`0.7217/+11`**, Disj `0.7409/+12`），`u_acc`（Dev **`0.7240/+12`**）— **僅需 1 顆 LLM 即取得 `B1` 絕大部分 Dev 收益！**
+    - **`enc_entropy`（`t%=31.8%`）**：**OOF `0.7007 (+71)`（> 100% `M9` `0.6991`！）** / Dev `0.7136 (+10)` / Disj `0.7356 (+11)`，實測雙 LLM 4:1 成本 **`32.4%`**（OOF）/ **`29.5%`**（Dev）
+    - **`u_acc`（`t%=31%`）**：OOF `0.6925 (+49)` / **Dev `0.7250 (+11)` / Disj `0.7614 (+12)`**，實測雙 LLM 4:1 成本 **`30.5%`**（OOF）/ **`27.9%`**（Dev）
+  - **`B2_M8_Enc_QwenEvid_SingleLLM`（單 LLM，0 Llama 成本）**：`enc_entropy`（OOF `0.6930/+57` @ `36.6%` Qwen 4:1, Dev **`0.7217/+11`** @ `33.4%` Qwen 4:1, Disj `0.7409/+12`），`u_acc`（Dev **`0.7240/+12`** @ `31.8%` Qwen 4:1）— **僅需 1 顆 LLM 即取得 `B1` 絕大部分 Dev 收益！**
 
-> **為什麼 25% 預算下 `turn_pct` 落在 30%–36%？** 因為多子題回合只要有一題被選中即觸發整組 LLM 推論。這再次證實我們在 Phase 6 全面導入 **Row % / Turn % / Token %** 三軸成本會計的必要性。
+### 4.2 實測雙 LLM 成本分解（為何不能宣稱「節省 75% 推論成本」？）
 
-### 4.2 路由器權重洞察（`t3_router_weights_comparison.csv`）
+下表直接讀取 JSONL cache 的實測 `prompt_tokens` / `completion_tokens` / `latency_ms` 與 `concepts_*.parquet` 的 `prefix_tokens`（Llama-3.1-8B 16 題 RCN suffix = `523 tok/row`、0 生成 token；時間錨定自隊友 `meta.json` 35 題實測 `2,175.8s` / `202.0s`）：
+
+| 目標 / 拆分 / 路由器 (`25% rows`) | Macro-F1 | Row % | Turn % | 舊估算 Input % | Qwen Prompt % | Qwen Comp % | Qwen 4:1 % | Qwen Lat % | Llama Fwd % | 雙 LLM 4:1 % | LLM 實測節省 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `B1 M9` / OOF / `enc_entropy` | **0.7007** | 25.00% | 31.81% | 38.73% | 35.09% | **37.93%** | **36.62%** | **37.84%** | 26.88% | **32.42%** | 67.58% |
+| `B1 M9` / OOF / `u_acc` | 0.6925 | 25.00% | 31.47% | 34.12% | 32.82% | 36.81% | 34.97% | 36.66% | 24.57% | 30.49% | 69.51% |
+| `B2 M8` (單 LLM) / OOF / `enc_entropy` | 0.6930 | 25.00% | 31.81% | 38.73% | 35.09% | 37.93% | 36.62% | 37.84% | **0.00%** | 36.62% | 63.38% |
+| `B1 M9` / Dev / `u_acc` | 0.7250 | 25.00% | 30.89% | 26.61% | 29.08% | 34.36% | 31.83% | 32.95% | 22.61% | 27.91% | 72.09% |
+| `B2 M8` (單 LLM) / Dev / `u_acc` | 0.7240 | 25.00% | 30.89% | 26.61% | 29.08% | 34.36% | 31.83% | 32.95% | **0.00%** | 31.83% | 68.17% |
+| `A3 Judge` / Dev / `u_marg_f1` | **0.6814** | 25.00% | 29.84% | 22.48% | 28.37% | 32.48% | 30.62% | 32.87% | **0.00%** | 30.62% | 69.38% |
+
+> **關鍵成本洞察**：
+> 1. **Qwen 的生成 Token（`37.93%`）與實測延遲（`37.84%`）皆高於 Prompt Token（`35.09%`）與 Row %（`25.00%`）**，因為高不確定度的多子題回合通常回答更長、生成更長 JSON。
+> 2. **「LLM 實測節省」不含 100% 題目必跑的 Base Encoder（`SG43+D0` 5-fold 推論）**；因此只能說「相對 100% LLM stack 節省約 63%–68%（OOF）加權 LLM 成本」，**不可宣稱節省 75% 總推論成本**。
+> 3. **兩種 LLM 推論架構不可混談**：`Qwen3.5-9B` 為 turn-level 自回歸 JSON 生成（vLLM 併發延遲）；`Llama-3.1-8B` 為 row-level shared-prefix KV cache + batched concept suffixes（0 生成 token，約 `337s` 16-RCN 估計 vs 35 題實測 `2,175.8s`）。
+
+### 4.3 路由器權重洞察（`t3_router_weights_comparison.csv`）
 - 在 Regime A，**`answer_words` 在 `u_acc` 與 `u_f1_sw` 上皆為強烈負權重**（`β_net = -0.271`），證明路由器穩定避開「長回答低淨收益」地雷；`inv_margin`（`β_net = +0.251`）與 `turn_best_sent_collision`（`+0.177`）為正向信號。
 - 在 Regime B（強 Encoder），**`enc_inv_max_prob`（`β_net = +0.737` `u_acc` / `+0.869` `u_f1_sw`）是最強單一預測正救負害因子**，再次印證當強 Encoder 自身信心下降時呼叫雙 LLM 統一融合最划算。
 
@@ -178,21 +219,20 @@ Phase 6 Tracks 0–3 在**完全零額外 GPU 推論**的條件下，完成了�
 
 ## 6. 限制、誠實風險與下一階段（Track 4）建議
 
-1. **`sel` vs `avg4-8` 差異**：本輪使用的隊友 Encoder 為 Git 既有之 `sel` Parquets（validation-selected epoch）。待隊友提供 `fold{1..5}.npz`（`avg4-8`）後，直接執行 `--encoder-protocol avg4-8` 即可零 GPU 重驗。
-2. **Level-2-on-Level-1-OOF 與小樣本 Dev 波動**：`Dev 308` 已被跨階段多次觀察，且 `n=308` 單題變動約影響 `0.002–0.005` F1，因此**所有模型與融合律選擇皆以 `Pooled 3,448 OOF` 與 `ECE/LL` 為主**（例：選 `F6` OOF `0.7044`，而非 Dev 最高的 `F4b` `0.7920`）。
-3. **官方 Eval 237 保持封存**：本階段完全未觸碰官方 Eval 237。
+1. **`sel` vs `avg4-8` 差異與載入器已完備**：本輪使用的隊友 Encoder 為 Git 既有之 `sel` Parquets（`log_history` 顯示 `sel` 較 `ep4–8` 平均高 `+0.0316` / `+0.0195`）。[data_loader.py](file:///home/cthou/NAS2/cthou/course/data-mining/nycu-data-mining-assignment-final-115-1/experiments/phase6_unified/data_loader.py) 與 [run_all_phase6.py](file:///home/cthou/NAS2/cthou/course/data-mining/nycu-data-mining-assignment-final-115-1/experiments/phase6_unified/run_all_phase6.py) **已完整實作並通過單元測試支援 `--encoder-protocol avg4-8` / `E8`（含 Train `epoch_c` 與 Dev `epoch_dev_c`，以及 `d0` 缺 `epoch_dev_c` 時可選擇 `--allow-sel-fallback`）**，不再有 `NotImplementedError`。待隊友提供 `fold1..5.npz` 後即可直接執行：
+   `python experiments/phase6_unified/run_all_phase6.py --encoder-protocol avg4-8 --npz-root <NPZ_DIR>`
+2. **Outer-Fold Isolation 與小樣本 Dev 波動**：Level-2 表格洩漏已全數修復並通過 Fold-1 canary 檢驗（`max_abs_diff = 0.0`）；但因上游神經網路 OOF 仍為 `sel`，且 `Dev 308` 單題變動約影響 `0.002–0.005` F1，因此**所有模型與融合律選擇皆以 `Pooled 3,448 OOF` 與 `ECE/LL` 為主**（例：選 `F6` OOF `0.7050`，而非 Dev 最高的 `F4b` `0.7920`），並同時報告完全零耦合的 `M_llm_only_rcn_qwen_evid_sib`（OOF `0.6656`）。
+3. **官方 Eval 237 保持封存**：本階段完全未觸碰官方 Eval 237（且 `load_encoder_probs` 強制封鎖任何 `eval` split 讀取）。
 4. **Track 4 下一步建議（待隊友協調與單卡 GPU 預算決定）**：
-   - **最高 CP 值（0 GPU）**：向隊友索取 `SG43/D0 avg4-8` NPZ，在鎖定 **`F6_conditional_gating`**（與單 LLM `M8` / 選擇性 `enc_entropy @ 25%` 作為消融）的前提下，做**唯一一次**預註冊的官方 Eval 237 評估。
+   - **第一優先（0 GPU）**：向隊友索取 `SG43/D0 avg4-8` NPZ，使用已完備的 `--encoder-protocol avg4-8` 零 GPU 重驗（鎖定 **`F6_conditional_gating`** 與單 LLM `M8` / 選擇性 `enc_entropy @ 25%` 消融），確認消除 `sel` epoch 選擇偏差後表現是否穩健。
    - **可選 GPU 實驗（嚴格單卡 ≤ 1 GPU）**：若要繼續衝刺 `CSE-UOI S2 (0.8100)`，可補跑 `exp5_judge` 於 Train 3,448 讓 `Arch C` 結合 Judge 級別的 `CR/CNR` 辨識力（呼應圖 6 右側 **87.66% Union Accuracy**！），或單卡替換更強開源 LLM（如 `Qwen 14B/32B` 量化）抽取代替性 Evidence。
 
 ---
 
 ## 7. 可直接貼給組員的 LINE 短訊
 
-> 剛用純 CPU（0 GPU）把我們跟你的 `experiments-cpoe`（`SG42/SG43/D0 sel`＋16 維 `Llama RCN`）和我們的 `Qwen Evidence+Sibling` 整完了，SHA 完全一樣、零 Eval 237 偷看：
-> 1️⃣ **`M10_unified_full` 突破 0.70 OOF！**：OOF **`0.7043`**（`ECE=0.0208`）、Dev **`0.7753`**、Disjoint-190 **`0.8212`**（已贏 `CLaC Prompt 0.7961` 跟 `CSE-UOI S2 0.7914`）
-> 2️⃣ 沒用任何大型微調 Encoder、只用我們弱 Base＋兩顆 8B/9B LLM（`M6`）也衝到 OOF **`0.6936`** / Dev **`0.7649`** / Disjoint **`0.8267`**，**`Mixed 17/37`、`SameFD 4/49`**
-> 3️⃣ **融合律大對決**：固定 `CPoE` OOF `0.7000` 但 `ECE` 炸到 **`0.1853`**；我們的 **`F6 Conditional Gating`** 拉到全場最高 OOF **`0.7044`**，同時把 `ECE` 壓回 **`0.0215`（降 8.6 倍）**、Dev **`0.7631`（`Mixed 16/37`, `SameFD 4/49`）**
-> 4️⃣ **超猛反事實控制**：把同回合子問題的 Qwen 證據互換（`Sibling-Swapped`），無 sufficiency 版 OOF **`-0.0389`、Dev `-0.0623`、`Mixed` 從 `14→6`**！證實增益真來自子問題專屬證據！
-> 5️⃣ **在你的 `SG43+D0` 上只路由 25% 題數（32% 回合）到 `M9 Unified`**，OOF 就衝到 **`0.7007`**，甚至贏過 100% 全量融合 **`0.6991`**！
-> 全部報告、6 張圖和測試都在 `experiments-cthou` 了！有空的話可以把 `SG43/D0` 的 `avg4-8` NPZ 丟過來，我們留著當最後唯一一次預註冊 Eval 237 驗證！
+> 剛用純 CPU（0 GPU）把我們跟你的 `experiments-cpoe`（`SG42/SG43/D0 sel`＋16 維 `Llama RCN`）和我們的 `Qwen Evidence+Sibling` 整完並補完三個稽核修復，SHA 完全一樣、零 Eval 237 偷看：
+> 1️⃣ **Outer-Fold Isolation 已修復並過 Canary 檢驗（`max_abs_diff = 0.0`）**：`F3` OOF `0.7004 → 0.7037`、`F6` OOF **`0.7044 → 0.7050`**（`ECE=0.0200`, 降 9.3×, `Dev 0.7631`）；不過因你的 Encoder 仍是 `sel`（較 ep4-8 平均高 `+0.032 / +0.020`），我們誠實標記不稱完全零洩漏，並附上完全無 Encoder 的零耦合錨點 **`M_llm_only = 0.6656 / Dev 0.7258`**。
+> 2️⃣ **`avg4-8` / `E8` NPZ 載入器已補完測試**（含 `epoch_dev_c` 與缺欄位 `--allow-sel-fallback`），你丟 `fold1..5.npz` 過來就能直接跑！
+> 3️⃣ **實測成本會計更新**：`SG43+D0` 路由 25% 題數到 `M9` 雖達 OOF **`0.7007`**（> 100% `M9 0.6991`），但實測觸及 **`31.8%` 回合、`36.6%` Qwen 4:1 加權 Token（含 `37.9%` 生成 / `37.8%` 延遲）+ `26.9%` Llama Fwd**（雙 LLM 合併 **`32.4%`**，不含 100% Base Encoder），所以我們修正為只宣稱相對 LLM stack 省約 63%–68%。
+> 全部報告、6 張圖、稽核 CSV 和測試都在 `experiments-cthou` 了！

@@ -12,6 +12,16 @@ from sklearn.metrics import f1_score, log_loss, recall_score, roc_auc_score
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "experiments" / "error_mining"))
 
+from config_p6 import (  # noqa: E402
+    DECODE_TO_PREFILL_WEIGHT,
+    LLAMA_ALL35_SUFFIX_TOKENS_PER_ROW,
+    LLAMA_ALL_N_CONCEPTS,
+    LLAMA_MEASURED_DEV_SEC_ALL35,
+    LLAMA_MEASURED_TRAIN_SEC_ALL35,
+    LLAMA_PREFIX_TIME_SHARE,
+    LLAMA_RCN_N_CONCEPTS,
+    LLAMA_RCN_SUFFIX_TOKENS_PER_ROW,
+)
 from common_em import (  # noqa: E402
     exact_mcnemar,
     holm_bonferroni,
@@ -181,6 +191,122 @@ def compute_3axis_cost(df: pd.DataFrame, route_mask: np.ndarray) -> dict[str, An
         "est_tokens_turn_joint": round(used_tok_turn, 0),
         "token_turn_joint_pct": round(100.0 * used_tok_turn / max(tot_tok_turn, 1.0), 2),
     }
+
+
+def compute_measured_routing_cost(
+    df: pd.DataFrame,
+    route_mask: np.ndarray,
+    qwen_turn_costs: pd.DataFrame | None = None,
+    concepts_df: pd.DataFrame | None = None,
+    uses_llama: bool = False,
+    llama_n_concepts: int = LLAMA_RCN_N_CONCEPTS,
+    decode_weight: float = DECODE_TO_PREFILL_WEIGHT,
+    llama_sec_per_row_all35: float | None = None,
+) -> dict[str, Any]:
+    """Compute measured multi-mode Dual-LLM routing cost alongside legacy 3-axis proxy.
+
+    Separates:
+      1. Qwen3.5-9B turn-level autoregressive JSON generation (exact prompt, completion, 4:1 weighted, latency_ms)
+      2. Llama-3.1-8B row-level shared-prefix KV cache + batched concept suffixes (0 generation tokens)
+      3. Combined LLM stack cost % (relative to 100% of that target's LLM stack; Base Encoder overhead NOT zeroed)
+    """
+    out = compute_3axis_cost(df, route_mask)
+    m = np.asarray(route_mask, dtype=bool)
+    n_rows = len(df)
+    turns = df["turn_key"].astype(str).to_numpy()
+    uniq_turns = pd.Index(np.unique(turns))
+    touched_turns = pd.Index(np.unique(turns[m])) if m.any() else pd.Index([])
+
+    # 1. Qwen3.5-9B measured turn-level costs
+    q_pt_used = q_ct_used = q_tot_used = q_w_used = q_lat_used = 0.0
+    q_pt_full = q_ct_full = q_tot_full = q_w_full = q_lat_full = 0.0
+    if qwen_turn_costs is not None:
+        all_q = qwen_turn_costs.loc[uniq_turns]
+        q_pt_full = float(all_q["prompt_tokens"].sum())
+        q_ct_full = float(all_q["completion_tokens"].sum())
+        q_tot_full = q_pt_full + q_ct_full
+        q_w_full = q_pt_full + decode_weight * q_ct_full
+        q_lat_full = float(all_q["latency_ms"].sum()) / 1000.0
+        if len(touched_turns) > 0:
+            sel_q = qwen_turn_costs.loc[touched_turns]
+            q_pt_used = float(sel_q["prompt_tokens"].sum())
+            q_ct_used = float(sel_q["completion_tokens"].sum())
+            q_tot_used = q_pt_used + q_ct_used
+            q_w_used = q_pt_used + decode_weight * q_ct_used
+            q_lat_used = float(sel_q["latency_ms"].sum()) / 1000.0
+
+    # 2. Llama-3.1-8B row-level shared-prefix KV cache + batched concept suffixes (0 decode tokens)
+    l_rows_used = 0
+    l_pre_used = l_suf_used = l_fwd_used = 0.0
+    l_pre_full = l_suf_full = l_fwd_full = 0.0
+    l_sec_all35_used = l_sec_rcn_used = 0.0
+    if uses_llama and concepts_df is not None:
+        if len(concepts_df) != n_rows:
+            raise ValueError(f"concepts_df length {len(concepts_df)} != df length {n_rows}")
+        suf_per_row = (
+            LLAMA_RCN_SUFFIX_TOKENS_PER_ROW
+            if llama_n_concepts == LLAMA_RCN_N_CONCEPTS
+            else (
+                LLAMA_ALL35_SUFFIX_TOKENS_PER_ROW
+                if llama_n_concepts == LLAMA_ALL_N_CONCEPTS
+                else LLAMA_ALL35_SUFFIX_TOKENS_PER_ROW * (llama_n_concepts / float(LLAMA_ALL_N_CONCEPTS))
+            )
+        )
+        pref_arr = concepts_df["prefix_tokens"].to_numpy(dtype=np.float64)
+        l_rows_used = int(m.sum())
+        l_pre_full = float(pref_arr.sum())
+        l_suf_full = float(n_rows) * suf_per_row
+        l_fwd_full = l_pre_full + l_suf_full
+        l_pre_used = float(pref_arr[m].sum())
+        l_suf_used = float(l_rows_used) * suf_per_row
+        l_fwd_used = l_pre_used + l_suf_used
+        sec_per_row = llama_sec_per_row_all35
+        if sec_per_row is None:
+            sec_per_row = (
+                LLAMA_MEASURED_DEV_SEC_ALL35 / 308.0
+                if n_rows <= 400
+                else LLAMA_MEASURED_TRAIN_SEC_ALL35 / 3448.0
+            )
+        l_sec_all35_used = float(l_rows_used) * float(sec_per_row)
+        scale = LLAMA_PREFIX_TIME_SHARE + (1.0 - LLAMA_PREFIX_TIME_SHARE) * (
+            llama_n_concepts / float(LLAMA_ALL_N_CONCEPTS)
+        )
+        l_sec_rcn_used = l_sec_all35_used * scale
+
+    # 3. Combined LLM stack (Qwen + Llama if used; excludes fixed Base Encoder forward cost)
+    comb_raw_used = q_tot_used + l_fwd_used
+    comb_raw_full = q_tot_full + l_fwd_full
+    comb_w_used = q_w_used + l_fwd_used
+    comb_w_full = q_w_full + l_fwd_full
+    comb_w_pct = round(100.0 * comb_w_used / max(comb_w_full, 1.0), 2) if comb_w_full > 0 else 0.0
+
+    out.update({
+        "uses_llama": int(bool(uses_llama)),
+        "qwen_prompt_tokens": round(q_pt_used, 0),
+        "qwen_prompt_tok_pct": round(100.0 * q_pt_used / max(q_pt_full, 1.0), 2) if q_pt_full > 0 else 0.0,
+        "qwen_completion_tokens": round(q_ct_used, 0),
+        "qwen_comp_tok_pct": round(100.0 * q_ct_used / max(q_ct_full, 1.0), 2) if q_ct_full > 0 else 0.0,
+        "qwen_total_tokens": round(q_tot_used, 0),
+        "qwen_total_tok_pct": round(100.0 * q_tot_used / max(q_tot_full, 1.0), 2) if q_tot_full > 0 else 0.0,
+        "qwen_weighted_4to1_tokens": round(q_w_used, 0),
+        "qwen_weighted_4to1_pct": round(100.0 * q_w_used / max(q_w_full, 1.0), 2) if q_w_full > 0 else 0.0,
+        "qwen_latency_s": round(q_lat_used, 2),
+        "qwen_latency_pct": round(100.0 * q_lat_used / max(q_lat_full, 1.0), 2) if q_lat_full > 0 else 0.0,
+        "llama_routed_rows": l_rows_used,
+        "llama_prefix_tokens": round(l_pre_used, 0),
+        "llama_prefix_tok_pct": round(100.0 * l_pre_used / max(l_pre_full, 1.0), 2) if l_pre_full > 0 else 0.0,
+        "llama_suffix_tokens": round(l_suf_used, 0),
+        "llama_total_fwd_tokens": round(l_fwd_used, 0),
+        "llama_fwd_tok_pct": round(100.0 * l_fwd_used / max(l_fwd_full, 1.0), 2) if l_fwd_full > 0 else 0.0,
+        "llama_est_gpu_sec_all35": round(l_sec_all35_used, 2),
+        "llama_est_gpu_sec_rcn16": round(l_sec_rcn_used, 2),
+        "combined_raw_tokens": round(comb_raw_used, 0),
+        "combined_raw_tok_pct": round(100.0 * comb_raw_used / max(comb_raw_full, 1.0), 2) if comb_raw_full > 0 else 0.0,
+        "combined_weighted_tokens": round(comb_w_used, 0),
+        "combined_weighted_tok_pct": comb_w_pct,
+        "effective_llm_saving_pct": round(100.0 - comb_w_pct, 2) if comb_w_full > 0 else 0.0,
+    })
+    return out
 
 
 def nested_url_cv_fit_predict(

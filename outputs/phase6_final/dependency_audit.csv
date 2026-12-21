@@ -1,0 +1,19 @@
+model,isolation_tier,level2_oof_status,upstream_dependencies,sel_epoch_val_gap_note,canary_fold1_max_abs_diff,oof_macro_f1,dev_macro_f1,disjoint_macro_f1,oof_ece_10,oof_log_loss,oof_brier,audit_notes
+majority_ambivalent,full_end_to_end_isolation,none,none,none,,0.2478,0.2672,0.2646,0.4084,6.5819,0.8167,no_upstream
+tfidf_lr,full_end_to_end_isolation,none,none,none,,0.488,0.4072,0.3989,0.0148,0.8659,0.5308,no_upstream
+E2u_llama_concepts_lr,full_end_to_end_isolation,none,frozen_zero_shot_llama_scores,none,0.0,0.587,0.6429,0.6777,0.016,0.6921,0.4329,zero_encoder_coupling
+M_llm_only_pure_no_enc_sib,full_end_to_end_isolation,none,frozen_zero_shot_llama+qwen_no_enc_sib,none,0.0,0.6667,0.7128,0.7455,0.0088,0.621,0.3771,true_zero_encoder_coupling
+E3u_qwen_evid_sib_lr,nested_meta_conditional_on_val_selected_upstream_sel,none_cpu_side,sg43_d0_sel_via_sib_ml_cr_gap_to_max,"SG43:+0.0316, D0:+0.0195",0.0,0.5492,0.5972,0.5183,0.0269,0.7001,0.4216,coupled_to_E1_p_cr
+our_arch_c_nested_clean,nested_meta_conditional_on_frozen_upstream_oof,none_cpu_side,phase3_roberta_deberta_l3b_frozen_oof,n/a_phase3_fixed_epochs,0.0,0.6741,0.7259,0.7542,0.0101,0.6272,0.3786,conditional_on_phase3_oof
+M6_archc_plus_llama_concepts,nested_meta_conditional_on_frozen_upstream_oof,none_cpu_side,phase3_neural_frozen_oof+llama_qwen,n/a_phase3_fixed_epochs,0.0,0.6936,0.7649,0.8267,0.0181,0.5989,0.3621,conditional_on_phase3_oof
+M1_sg43_sel_raw,nested_meta_conditional_on_val_selected_upstream_sel,none_no_meta,sg43_sel_frozen,SG43:+0.0316,,0.6641,0.6868,0.7194,0.2248,1.5932,0.5272,val_selected_upstream_checkpoint
+M2_d0_sel_raw,nested_meta_conditional_on_val_selected_upstream_sel,none_no_meta,d0_sel_frozen,D0:+0.0195,,0.6738,0.6772,0.646,0.2023,1.3668,0.4934,val_selected_upstream_checkpoint
+M3a_sg43_d0_avg_raw,nested_meta_conditional_on_val_selected_upstream_sel,none_no_meta,sg43_d0_sel_frozen,"SG43:+0.0316, D0:+0.0195",,0.6817,0.6741,0.6695,0.1449,1.0952,0.4446,val_selected_upstream_checkpoint
+M10_unified_full,nested_meta_conditional_on_val_selected_upstream_sel,none_cpu_side,sg42_sg43_d0_sel+phase3_oof+llm,"SG43:+0.0316, D0:+0.0195",0.0,0.7043,0.7753,0.8212,0.0208,0.5865,0.351,conditional_on_sel_and_phase3
+F1_avg_3exp_E1_E2_E3,nested_meta_conditional_on_val_selected_upstream_sel,none_unweighted_avg,sg43_d0_sel+e2u+e3u,"SG43:+0.0316, D0:+0.0195",,0.6832,0.7354,0.773,0.0462,0.597,0.3601,conditional_on_sel_E1_plus_E3_sib
+F2_fixed_poe_3exp_CPoE,nested_meta_conditional_on_val_selected_upstream_sel,none_fixed_w1_bal,sg43_d0_sel+e2b+e3b,"SG43:+0.0316, D0:+0.0195",,0.7,0.7435,0.7549,0.1853,1.1933,0.4469,conditional_on_sel_E1_plus_E3_sib
+F3_weighted_temp_poe,nested_meta_conditional_on_val_selected_upstream_sel,fixed_strict_outer_isolated,sg43_d0_sel+strict_nested_e2b_e3b,"SG43:+0.0316, D0:+0.0195",0.0,0.7037,0.7462,0.7572,0.0204,0.5876,0.356,conditional_on_sel_cpu_isolated
+F4b_lr_stack_expert_probs,nested_meta_conditional_on_val_selected_upstream_sel,fixed_strict_outer_isolated,sg43_d0_sel+strict_nested_e2u_e3u,"SG43:+0.0316, D0:+0.0195",0.0,0.6932,0.792,0.8307,0.0221,0.5923,0.3545,conditional_on_sel_cpu_isolated
+F6_conditional_gating,nested_meta_conditional_on_val_selected_upstream_sel,fixed_strict_outer_isolated,sg43_d0_sel+strict_nested_m9,"SG43:+0.0316, D0:+0.0195",0.0,0.705,0.7631,0.801,0.02,0.5828,0.3523,conditional_on_sel_cpu_isolated
+F4b_pre_audit_leaky,pre_audit_exploratory_leaky_oof,leaky_precomputed_e2u_e3u_oof,sg43_d0_sel+precomputed_oof,"SG43:+0.0316, D0:+0.0195",0.31333975,0.6931,0.792,0.8307,0.0209,0.5924,0.3548,historical_pre_audit_only
+F6_pre_audit_leaky,pre_audit_exploratory_leaky_oof,leaky_precomputed_m9_oof,sg43_d0_sel+precomputed_oof,"SG43:+0.0316, D0:+0.0195",0.33958585,0.7044,0.7631,0.801,0.0215,0.5831,0.3526,historical_pre_audit_only

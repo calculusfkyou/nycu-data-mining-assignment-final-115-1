@@ -1,0 +1,7 @@
+regime,router,budget,leaky_oof_macro_f1,strict_oof_macro_f1,delta_strict_minus_leaky,leaky_canary_max_abs_diff,strict_canary_max_abs_diff,strict_canary_pass
+RegimeA_A1_ArchCSib,u_acc,0.25,0.6313,0.6318,0.0005,0.0836895106,0.0,True
+RegimeA_A1_ArchCSib,u_f1_sw,0.25,0.6278,0.626,-0.0017,0.2621318034,0.0,True
+RegimeA_A1_ArchCSib,u_marg_f1,0.25,0.6357,0.6378,0.0021,0.8997346369,0.0,True
+RegimeB_B1_M9Unified,u_acc,0.25,0.6929,0.6925,-0.0003,0.2228942301,0.0,True
+RegimeB_B1_M9Unified,u_f1_sw,0.25,0.693,0.691,-0.0019,0.2452575974,0.0,True
+RegimeB_B1_M9Unified,u_marg_f1,0.25,0.6929,0.6912,-0.0016,0.2228942301,0.0,True

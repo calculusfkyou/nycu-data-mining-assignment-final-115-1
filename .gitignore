@@ -12,6 +12,7 @@ outputs/**/*.npz
 outputs/error_mining/local_cache/
 outputs/phase5_llm/local_cache/
 outputs/phase6_unified/local_cache/
+outputs/phase6_final/local_cache/
 
 # Python caches & notebooks
 __pycache__/

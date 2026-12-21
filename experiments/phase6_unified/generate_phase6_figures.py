@@ -261,7 +261,7 @@ def fig04_macro_f1_router_3axis() -> Path:
     for ax, xcol, xlabel in (
         (axes[0], "row_pct", "Routed Questions (Row %)"),
         (axes[1], "turn_pct", "Touched Turns (Turn Call %)"),
-        (axes[2], "token_turn_joint_pct", "Est. Input Tokens (Turn-Joint Token %)"),
+        (axes[2], "qwen_weighted_4to1_pct", "Measured Qwen Cost (Prompt + 4×Comp %)"),
     ):
         for rkey, lbl, c, ls, mk in routers:
             rs = sub[sub["router"] == rkey].sort_values(xcol)
@@ -317,6 +317,12 @@ def fig05_e2e_router_stacking_pareto() -> Path:
         rs = df_b[(df_b["target"] == tgt) & (df_b["eval_subset"] == split) & (df_b["router"] == rnm) & (df_b["level"].isin(["row", "row_tie_avg"]))].sort_values("row_pct")
         ax.plot(rs["row_pct"], rs["macro_f1"], color=c, linestyle=ls, marker=mk, linewidth=2.1, markersize=5.8, label=lbl)
     ax.axvline(25, color=PAL["gray"], linestyle=":", linewidth=1.0, alpha=0.6)
+    ax.text(
+        27, 0.684,
+        "25% rows ≈ 32% turns\n≈ 36–39% Qwen 4:1 cost\n+ 25% Llama (M9 only;\nM8 = Qwen only)",
+        fontsize=7.3, color=PAL["slate"], va="bottom",
+        bbox=dict(boxstyle="round,pad=0.25", facecolor="#F8FAFC", edgecolor=PAL["light_gray"], alpha=0.9),
+    )
     ax.set_title("Panel B: Strong Encoder (SG43+D0) → Unified Stacking")
     ax.set_xlabel("Routed Questions (Row %)")
     ax.set_ylabel("Macro-F1")
