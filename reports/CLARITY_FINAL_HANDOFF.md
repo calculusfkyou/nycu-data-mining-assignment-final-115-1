@@ -1,6 +1,7 @@
 # CLARITY 隊友交接指南（10 分鐘讀懂 `experiments-cthou` 最終凍結成果）
 
-> **Branch**: `experiments-cthou` ｜ **Pre-Eval Commit**: `7fda3a4` ｜ **Teammate Ref**: `origin/experiments-cpoe@2c25b22`
+> **AI Agent Fast-Absorb Entrypoint**: [`../AGENT_HANDOFF.md`](../AGENT_HANDOFF.md) · [`../outputs/phase6_final/agent_transfer_manifest.json`](../outputs/phase6_final/agent_transfer_manifest.json)
+> **Branch**: `experiments-cthou` ｜ **Pre-Eval Commit**: `7fda3a4` ｜ **Initial Freeze**: `f3aed57` ｜ **Teammate Ref**: `origin/experiments-cpoe@2c25b22`
 > **Eval 237 性質聲明**：**public-label offline reevaluation**（使用 CSE-UOI `task1_eval_labels.txt`，SHA 前綴 `d452123c7afd`；隊友先前已評估部分基準，本次為整合系統之事前登錄鎖定離線評估，非官方 leaderboard submission）。
 
 ---
@@ -24,22 +25,22 @@
 | `M6`（`Arch C` + Llama 16 RCN） | 0.6936 | 0.7649 | 0.8267 | `unavailable`† | — | — | — |
 | `M10`（全分支特徵串接） | 0.7043 | 0.7753 | 0.8212 | `unavailable`† | — | — | — |
 
-† Phase 3 之 6 顆微調神經模型（`roberta_*` / `deberta_*`）未落盤 checkpoints（僅保留 Train/Dev `.npz`），依凍結規則標記為 `unavailable`，絕不補零替代。
+† Phase 3 之 6 顆微調神經模型（`roberta_*` / `deberta_*`）未落盤 checkpoints（僅保留 Train/Dev `.npz`），且缺 BGE eval cache，依凍結規則標記為 `unavailable`，絕不補零替代。註：`ensemble_raw = 0.35*L3b + 0.40*DeBERTaPair + 0.25*RoBERTaPair`（非 9 模型平均），但 9 個 Base-9 模型仍為 `b9_vote_entropy`/`b9_disagreement_rate` 所需；且因 `track3_neural_pairwise.py` 的 Dev 採單次 Full Train，理論重建需 6 次 Full Train（非 36 次）＋ L2/L3a/L3b ＋ BGE，但考量凍結與權重不可再現仍不補跑。
 
 ## 3. 關鍵名詞：Arch C、Qwen Evidence、F4b、F6 是什麼？
 
 - **`Qwen Evidence (exp3_evidence)`**：單卡 `Qwen3.5-9B`（`think=False`）一次讀完整回合，對**每個子問題**強制抽取 `requested_info`、`answer_evidence_quote`（原文逐字佐證，**Eval 佐證率 97.47%**、Train 93.65%、Dev 94.48%）、`missing_info` 與 `evidence_sufficiency`。光是這一個零訓練、無微調 Encoder 的 prompt，就在 Eval 237 衝上 **0.8035**（比 `Qwen Direct 0.7685` 高 **`+0.0350`**）！
 - **`Arch C`**：我們獨立的原創貢獻——**不用隊友大型 Encoder**，把弱 Base-9（~0.60）＋ Qwen Evidence（~0.55–0.60）交給 L2 LR 融合，Train OOF **0.6741**（`+0.0588` vs Base，`p_holm < 1e-5`）、Dev **0.7259**（Mixed Exact `16/37`）。
 - **`F4b`**：三專家機率 LR Stacking：`[E1 (SG43+D0 平均), E2u (Llama 16 RCN LR), E3u (Qwen Evid+Sib LR)]` → 9 維 `StandardScaler + LR`。已修復舊版 Level-2 OOF 洩漏並通過 Fold-1 canary `0.0`。**注意**：`E3u` 內含 `E1` 衍生的 `sib_ml_cr_gap_to_max`，但拔除它後仍達 OOF **0.6949** / Dev **0.7832** / Disjoint **0.8126**，證實增益非耦合假象。
-- **`F6`**：條件式 Gating（`E1` vs `M9`），審計後發現其學到 `sigmoid(b) = 0.883` 的**近似常數凸組合**（`~0.883×M9 + 0.117×E1`），並非動態逐題切換；但同時取得**全場最高 Audited OOF（0.7050）與最高 Eval 237（0.8058）及最低 Eval ECE（0.0433）**！
+- **`F6`**：條件式 Gating（`E1` vs `M9`），審計後發現其學到 `sigmoid(b) = 0.8832`、Eval 237 實測 `g(u) ∈ [0.8808, 0.8841]` 的**近似常數凸組合**（`~0.883×M9 + 0.117×E1`），並非動態逐題切換；**注意：`0.8058` 是 `F6` 的成績，非獨立 `M9`**（`M9` 為 36 維：OOF `0.6991` / Dev `0.7488` / Disj `0.8003`，未單獨列入 Eval 鎖定候選；而 `M10` 相對 `M9` 同時多了 `sg42` [3d] 與 `X_base` [18d]）。`F6` 同時取得**全場最高 Audited OOF（0.7050）與最高 Eval 237（0.8058）及最低 Eval ECE（0.0433）**！
 
 ## 4. 哪些東西最值得你們直接吸收？（Top 5）
 
 1. **Qwen3.5-9B `exp3_evidence` 結構化證據 Prompt（[`prompts.py`](../experiments/phase5_llm/prompts.py)）**：零微調 Eval `0.8035`、97.47% 原文佐證，可直接拿去搭配任何報告案例與新架構。
 2. **機率校準的 9×3 Stacking / 常數凸組合（`F4b` / `F6`）**：在 Eval 237 上把 `E1` / `SG43` / `F2 CPoE` 的 Log-loss 從 `0.6747–0.7601` 壓到 **`0.4545–0.4566`**，Brier 從 `0.36+` 壓到 **`0.2713`**！
-3. **固定模型 Sibling-Swap 干預診斷方法**：證明 `F4b` 與 `Arch C+Sib` 真的在讀子問題專屬證據（Dev 交換後 `F4b` 掉 `-0.0753`、Mixed Exact `16/37 → 5/37`）。
-4. **Outer-Fold 洩漏 Canary 測試與 Eval 前處理檢查**：確認 Eval 含 `237/237` 發言者前綴與 `211/231` 開頭換行，且 `question_order` 語意偏移、**Eval 含 0 個 `strict_mixed` turn**（`same=43, single=148`）。
-5. **可攜帶免 GPU 重現包（[`outputs/phase6_final/portable/`](../outputs/phase6_final/portable/)）**：內含全部 OOF/Dev/Eval 機率 CSV 與 `F4b`/`F6` 參數 JSON，無需下載原始資料或跑 LLM 就能在 CPU 上驗證。
+3. **固定模型 Sibling-Swap 干預診斷方法**：證明 `F4b` 與 `Arch C+Sib` 真的在讀子問題專屬證據（NLL-CV 診斷版固定模型 Dev 交換後 `F4b` 掉 **`-0.0655`**，`0.7822 → 0.7167`，95% CI `[-0.0973, -0.0405]`，`Mixed Exact → 5/37`，flip `7.79%`）。
+4. **Outer-Fold 洩漏 Canary 測試與 Eval 前處理檢查**：確認 Eval 含 `237/237` 發言者前綴、`iq 211/237` 與 `ia 231/237` 開頭換行，且 `question_order` 語意偏移、**Eval 含 0 個 `strict_mixed` turn**（`same=43, single=148`）。
+5. **可攜帶免 GPU 重現包（[`outputs/phase6_final/portable/`](../outputs/phase6_final/portable/)）**：內含全部 OOF/Dev/Eval 機率 CSV 與 `F4b`/`F6` 參數 JSON，無需下載原始資料或跑 LLM 就能在 CPU 上驗證（**UID 注意**：`dev_probs_locked.csv` 為 `dev_0000..dev_0307`，對接 `experiments-cpoe` 需映射為 `test_0000..test_0307`）。
 
 ## 5. 哪些結果有統計支持？哪些要保守解讀？
 

@@ -1,7 +1,8 @@
 {
-  "registry_version": "1.0-frozen",
+  "registry_version": "1.1-frozen-audited",
   "frozen_date": "2026-12-21",
   "pre_eval_commit": "7fda3a4602ecadd2c1be32e3c5587b3c443889d9",
+  "initial_freeze_commit": "f3aed57947845ef49f685b2c80b731c101a0c928",
   "class_order": ["Clear Reply", "Ambivalent", "Clear Non-Reply"],
   "primary_models": [
     {
@@ -10,7 +11,9 @@
       "role": "Original Research Contribution (No Teammate Encoder)",
       "isolation_tier": "nested_meta_conditional_on_frozen_upstream_oof",
       "eval_status": "unavailable",
-      "eval_unavailable_reason": "Phase 3 neural checkpoints (roberta/deberta) not persisted on disk; Train/Dev npz only",
+      "eval_unavailable_reason": "Phase 3 neural checkpoints (roberta/deberta) not persisted on disk; Train/Dev npz only. ensemble_raw is 0.35*L3b + 0.40*DeBERTaPair + 0.25*RoBERTaPair, while all 9 Base-9 models are needed for b9_vote_entropy and b9_disagreement_rate (plus BGE eval cache).",
+      "ensemble_raw_formula": "0.35*L3b + 0.40*DeBERTaPair + 0.25*RoBERTaPair",
+      "theoretical_retrain_note": "Reusing existing OOF npz, Eval reconstruction theoretically requires 6 Full-Train neural runs (matching track3_neural_pairwise.py Dev protocol, NOT 36) + L2/L3a/L3b + BGE; still excluded by Research Scope Freeze and weight non-identity.",
       "oof_f1": 0.6741,
       "dev_f1": 0.7259,
       "disj_f1": 0.7542,
@@ -24,7 +27,8 @@
       "role": "Dual-LLM Complementary Semantics without Teammate Encoder",
       "isolation_tier": "nested_meta_conditional_on_frozen_upstream_oof",
       "eval_status": "unavailable",
-      "eval_unavailable_reason": "Depends on Arch C Base-9 features (Phase 3 checkpoints not persisted on disk)",
+      "eval_unavailable_reason": "Depends on Arch C X_base features (Phase 3 checkpoints not persisted on disk; BGE eval cache absent).",
+      "theoretical_retrain_note": "Same as Arch C: theoretically 6 Full-Train neural runs + L2/L3a/L3b + BGE (NOT 36); excluded by freeze.",
       "oof_f1": 0.6936,
       "dev_f1": 0.7649,
       "disj_f1": 0.8267,
@@ -35,10 +39,12 @@
     {
       "model_id": "M10_unified_full",
       "display_name": "M10 (Unified Full)",
-      "role": "Full Cross-Branch Feature Concatenation Reference",
+      "role": "Full Cross-Branch Feature Concatenation Reference (57 dims)",
       "isolation_tier": "nested_meta_conditional_on_val_selected_upstream_sel",
       "eval_status": "unavailable",
-      "eval_unavailable_reason": "Depends on Arch C Base-9 features (Phase 3 checkpoints not persisted on disk)",
+      "eval_unavailable_reason": "Depends on Arch C X_base features (Phase 3 checkpoints not persisted on disk; BGE eval cache absent).",
+      "m10_minus_m9_diff": "p_sg42 (3 dims) + X_base (18 dims) = 21 dims",
+      "theoretical_retrain_note": "Same as Arch C: theoretically 6 Full-Train neural runs + L2/L3a/L3b + BGE (NOT 36); excluded by freeze.",
       "oof_f1": 0.7043,
       "dev_f1": 0.7753,
       "disj_f1": 0.8212,
@@ -59,6 +65,10 @@
       "eval_brier": 0.2713,
       "eval_log_loss": 0.4545,
       "eval_ece10": 0.0718,
+      "f4b_locked_C": 0.3,
+      "f4b_locked_c_metric": "OOF Macro-F1 (metrics_p6.py nested_url_cv_fit_predict)",
+      "f4b_diagnostic_nll_C": 0.03,
+      "f4b_diagnostic_artifact": "outputs/phase6_final/f4b_lr_coefficients.json",
       "e1_e3_coupling": "E3 includes sib_ml_cr_gap_to_max derived from E1 P(Clear Reply); decoupled diagnostic achieves OOF=0.6949 / Dev=0.7832 / Disj=0.8126",
       "portable_params": "outputs/phase6_final/portable/f4b_model_params.json",
       "requires_gpu_from_scratch": true
@@ -76,12 +86,16 @@
       "eval_brier": 0.2725,
       "eval_log_loss": 0.4566,
       "eval_ece10": 0.0433,
+      "f6_eval_g_range": [0.8808, 0.8841],
+      "f6_eval_g_mean": 0.8829,
+      "f6_attribution_note": "0.8058 is F6 (~0.883*M9 + 0.117*E1), NOT standalone M9.",
       "portable_params": "outputs/phase6_final/portable/f6_model_params.json",
       "requires_gpu_from_scratch": true
     }
   ],
   "key_references": {
     "M3a_sg43_d0_avg_raw": {"oof_f1": 0.6817, "dev_f1": 0.6741, "disj_f1": 0.6695, "eval_f1": 0.7617},
+    "M9_unified_no_ourbase": {"oof_f1": 0.6991, "dev_f1": 0.7488, "disj_f1": 0.8003, "eval_f1": null, "eval_status": "internal_to_F6_not_standalone_locked"},
     "F1_avg_3exp_E1_E2_E3": {"oof_f1": 0.6832, "dev_f1": 0.7354, "disj_f1": 0.7730, "eval_f1": 0.7808},
     "F2_fixed_poe_3exp_CPoE": {"oof_f1": 0.7000, "dev_f1": 0.7435, "disj_f1": 0.7549, "eval_f1": 0.7767},
     "our_qwen_exp3_evidence": {"oof_f1": 0.6492, "dev_f1": 0.7045, "disj_f1": 0.7282, "eval_f1": 0.8035},

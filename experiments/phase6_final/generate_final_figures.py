@@ -340,7 +340,7 @@ def fig05_ablation_and_f4b_vs_avg() -> None:
             v = mat[r, c]
             tclr = "white" if abs(v) >= 0.32 else "black"
             axes[2].text(c, r, f"{v:+.2f}", ha="center", va="center", fontsize=7.2, color=tclr)
-    axes[2].set_title(f"F4b Standardized LR Coefs (C={coef['full_train_selected_C']})\n(Association, not causal)")
+    axes[2].set_title(f"F4b LR Coefs (NLL-CV diag C={coef['full_train_selected_C']})\nLocked C=0.3; assoc., not causal", fontsize=11)
     fig.colorbar(im, ax=axes[2], fraction=0.046, pad=0.04)
 
     fig.tight_layout()
@@ -402,7 +402,7 @@ def fig06_generalization_oof_dev_eval() -> None:
     axes[1].text(0, s56_obs + 0.012, f"Obs Dev={s56_obs:.4f}\nP(sim≥obs){s56_p}", ha="center", fontsize=8.8, color=COLORS["eval"], fontweight="bold")
     axes[1].text(1, s17_obs + 0.012, f"Obs Disj={s17_obs:.4f}\nP(sim≥obs){s17_p}", ha="center", fontsize=8.8, color=COLORS["eval"], fontweight="bold")
     axes[1].set_xticks(xp)
-    axes[1].set_xticklabels(["Dev-Sized\n(56 URLs, ~308 rows)", "Disjoint-Sized\n(17 URLs, ~190 rows)"], fontsize=10)
+    axes[1].set_xticklabels(["56 Train URLs\n(med ~665 rows)", "17 Train URLs\n(med ~197 rows)"], fontsize=10)
     axes[1].set_xlim(-0.5, 1.5)
     axes[1].set_ylim(0.50, 0.92)
     axes[1].set_ylabel("F4b Macro-F1")

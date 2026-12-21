@@ -1,9 +1,9 @@
 # NYCU Data Mining Final Project — CLARITY (`experiments-cthou` Final Freeze)
 
 > **Status**: **RESEARCH FROZEN (2026-12-21)** ｜ **Pre-Eval Commit**: `7fda3a4` ｜ **Teammate Ref**: `origin/experiments-cpoe@2c25b22`
-> **Start Here (10-min Teammate Onboarding)**: [`FINAL_FREEZE.md`](FINAL_FREEZE.md) · [`CLARITY_FINAL_HANDOFF.md`](reports/CLARITY_FINAL_HANDOFF.md) · [`CLARITY_FINAL_RESEARCH_REPORT.md`](reports/CLARITY_FINAL_RESEARCH_REPORT.md) · [`CLARITY_FINAL_AUDIT.md`](reports/CLARITY_FINAL_AUDIT.md) · [`CLARITY_MODEL_CARDS.md`](reports/CLARITY_MODEL_CARDS.md) · [`CLARITY_PRESENTATION_KIT.md`](reports/CLARITY_PRESENTATION_KIT.md)
+> **Start Here (AI Agent Fast-Absorb & 10-min Teammate Onboarding)**: [`AGENT_HANDOFF.md`](AGENT_HANDOFF.md) · [`agent_transfer_manifest.json`](outputs/phase6_final/agent_transfer_manifest.json) · [`FINAL_FREEZE.md`](FINAL_FREEZE.md) · [`CLARITY_FINAL_HANDOFF.md`](reports/CLARITY_FINAL_HANDOFF.md) · [`CLARITY_FINAL_RESEARCH_REPORT.md`](reports/CLARITY_FINAL_RESEARCH_REPORT.md) · [`CLARITY_FINAL_AUDIT.md`](reports/CLARITY_FINAL_AUDIT.md) · [`CLARITY_MODEL_CARDS.md`](reports/CLARITY_MODEL_CARDS.md) · [`CLARITY_PRESENTATION_KIT.md`](reports/CLARITY_PRESENTATION_KIT.md)
 > **Core Scoreboard (Macro-F1, `Eval 237` = public-label offline reevaluation)**:
-> `F6: Cond Gating` OOF **`0.7050`** / Dev `0.7631` / Eval **`0.8058`** (ECE **`0.0433`**) · `Qwen Evidence (exp3)` Dev `0.7045` / Eval **`0.8035`** (97.47% grounded) · `F4b: Expert LR Stack` OOF `0.6932` / Dev **`0.7920`** / Eval **`0.7960`** (Brier **`0.2713`**, LL **`0.4545`**) · `F1: 3-Expert Avg` Eval `0.7808` · `E1: SG43+D0 Avg` Eval `0.7617` · `Arch C (Original)` OOF `0.6741` / Dev `0.7259` / Eval `unavailable` (Phase 3 checkpoints not saved).
+> `F6: Cond Gating (~0.883×M9 + 0.117×E1)` OOF **`0.7050`** / Dev `0.7631` / Eval **`0.8058`** (ECE **`0.0433`**; *not standalone `M9`*) · `Qwen Evidence (exp3)` Dev `0.7045` / Eval **`0.8035`** (97.47% grounded) · `F4b: Expert LR Stack` OOF `0.6932` / Dev **`0.7920`** / Eval **`0.7960`** (Brier **`0.2713`**, LL **`0.4545`**) · `F1: 3-Expert Avg` Eval `0.7808` · `E1: SG43+D0 Avg` Eval `0.7617` · `Arch C (Original)` OOF `0.6741` / Dev `0.7259` / Eval `unavailable` (Phase 3 checkpoints not saved).
 > **Zero-GPU GitHub-Only Reproduction**:
 > ```bash
 > python experiments/phase6_final/cli.py --mode cached

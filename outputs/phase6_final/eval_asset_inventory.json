@@ -145,9 +145,23 @@
     },
     "bge_eval_cache_exists": false,
     "l3b_eval_cache_exists": false,
+    "ensemble_raw_formula": "0.35 * P_l3b_lr9to3 + 0.40 * P_deberta_ce9to3_pair + 0.25 * P_roberta_ce9to3_pair (NOT a 9-model average)",
+    "base9_models": [
+      "l2_lgbm",
+      "l3a_lr3",
+      "l3b_lr9to3",
+      "roberta_ce3",
+      "roberta_ce9to3",
+      "roberta_ce9to3_pair",
+      "roberta_ev_ce9to3_pair",
+      "deberta_ce3",
+      "deberta_ce9to3_pair"
+    ],
+    "x_base_required_for_b9_uncertainty": "All 9 Base-9 models are required mainly for b9_vote_entropy and b9_disagreement_rate in X_base; roberta_ev_ce9to3_pair also consumes BAAI/bge-base-en-v1.5 evidence_answer.",
+    "theoretical_eval_retrain_scope": "Dev inference in track3_neural_pairwise.py used a single Full-Train run per arm (seed=42), NOT a 5-fold ensemble. Reconstructing Eval neural predictions while reusing existing Train OOF npz theoretically requires 6 Full-Train neural runs + L2/L3a/L3b + BAAI/bge-base-en-v1.5 (NOT 6*5+6=36 runs), still excluded by Research Scope Freeze and weight non-identity.",
     "arch_c_eval_status": "unavailable",
     "m6_eval_status": "unavailable",
     "m10_eval_status": "unavailable",
-    "reason": "Phase 3 neural models (roberta_ce3, roberta_ce9to3, roberta_ce9to3_pair, roberta_ev_ce9to3_pair, deberta_ce3, deberta_ce9to3_pair) saved Train/Dev probabilities (neural_*.npz) only — NO model checkpoints were persisted on disk (track3_neural_pairwise.py has no save_pretrained/torch.save). Consequently Base-9 disagreement, ensemble_raw, and Arch C/M6/M10 Eval inputs cannot be reproduced faithfully without retraining 6 neural models (explicitly excluded by Research Scope Freeze). Per protocol, Arch C, M6, and M10 are marked 'unavailable' on Eval 237 (no zero/constant substitution)."
+    "reason": "Phase 3 neural models (roberta_ce3, roberta_ce9to3, roberta_ce9to3_pair, roberta_ev_ce9to3_pair, deberta_ce3, deberta_ce9to3_pair) saved Train/Dev probabilities (neural_*.npz) only — NO model checkpoints were persisted on disk (track3_neural_pairwise.py has no save_pretrained/torch.save). While ensemble_raw is 0.35*L3b + 0.40*DeBERTaPair + 0.25*RoBERTaPair (NOT a 9-model average), all 9 Base-9 models are still needed for b9_vote_entropy and b9_disagreement_rate in X_base (plus BGE eval cache). Theoretically reconstructing Eval neural predictions while reusing existing OOF requires 6 Full-Train runs (matching track3_neural_pairwise.py Dev protocol, NOT 36), plus L2/L3a/L3b and BGE — still excluded by Research Scope Freeze and weight non-identity. Per protocol, Arch C, M6, and M10 are marked 'unavailable' on Eval 237 (no zero/constant substitution)."
   }
 }

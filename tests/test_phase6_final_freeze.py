@@ -162,3 +162,65 @@ def test_no_sensitive_or_raw_files_tracked_in_git() -> None:
         assert not pl.endswith(".safetensors"), f"Weights tracked: {path}"
         assert "api-key" not in pl and "api_key" not in pl, f"Possible secret tracked: {path}"
         assert "task1_eval_labels" not in pl, f"Eval gold tracked: {path}"
+
+
+def test_agent_handoff_and_doc_rigor_parity() -> None:
+    import re
+
+    ah_path = ROOT / "AGENT_HANDOFF.md"
+    man_path = OUT_FINAL_DIR / "agent_transfer_manifest.json"
+    assert ah_path.exists() and ah_path.stat().st_size > 2000
+    assert man_path.exists()
+
+    ah_text = ah_path.read_text(encoding="utf-8")
+    man = json.loads(man_path.read_text(encoding="utf-8"))
+
+    # 1. Required rigor facts in AGENT_HANDOFF.md
+    for token in ("0.35", "0.40", "0.25", "Full-Train", "SG42", "0.883", "dev_0000", "test_0000"):
+        assert token in ah_text, f"Missing required rigor token '{token}' in AGENT_HANDOFF.md"
+
+    # 2. Local relative markdown links resolve in AGENT_HANDOFF.md, FINAL_FREEZE.md, README.md
+    link_re = re.compile(r"\[[^\]]+\]\(([^)#]+)(?:#[^)]*)?\)")
+    for doc_p in (ah_path, ROOT / "FINAL_FREEZE.md", ROOT / "README.md"):
+        txt = doc_p.read_text(encoding="utf-8")
+        for target in link_re.findall(txt):
+            if target.startswith(("http://", "https://", "mailto:", "file://")):
+                continue
+            resolved = (doc_p.parent / target).resolve()
+            assert resolved.exists(), f"Broken link '{target}' in {doc_p.name}"
+
+    # 3. Manifest metric parity against unified_scoreboard.csv, f4b_model_params.json, f6_model_params.json
+    sb = pd.read_csv(OUT_FINAL_DIR / "unified_scoreboard.csv").set_index("model_id")
+    for mid, info in man["models"].items():
+        if mid not in sb.index:
+            continue
+        row = sb.loc[mid]
+        for m_key, s_col in (("oof_f1", "oof_f1"), ("dev_f1", "dev_f1"), ("disj_f1", "disj_f1"), ("eval_f1", "eval_f1")):
+            sv = float(row[s_col]) if pd.notna(row[s_col]) else None
+            assert info[m_key] == (round(sv, 4) if sv is not None else None), (
+                f"Manifest drift {mid}.{m_key}: {info[m_key]} vs {sv}"
+            )
+    f4p = json.loads((PORTABLE_DIR / "f4b_model_params.json").read_text(encoding="utf-8"))
+    f6p = json.loads((PORTABLE_DIR / "f6_model_params.json").read_text(encoding="utf-8"))
+    assert man["code_verified_formulas"]["f4b_locked_recipe"]["locked_full_train_C"] == f4p["meta_lr_9x3"]["selected_C"]
+    assert man["code_verified_formulas"]["f4b_locked_recipe"]["locked_e2u_C"] == f4p["expert2_llama_rcn"]["selected_C"]
+    assert man["code_verified_formulas"]["f4b_locked_recipe"]["locked_e3u_C"] == f4p["expert3_qwen_evid_sib"]["selected_C"]
+    assert man["code_verified_formulas"]["f6_gating_recipe"]["gate_sigmoid_b"] == f6p["gate_sigmoid_b"]
+
+    # 4. Forbidden stale/erroneous strings absent from final freeze docs
+    forbidden = (
+        "211/231",
+        "0.1770",
+        "26.53%",
+        "77.55%",
+        "43/49",
+        "依 NLL 從 (0.03, 0.1, 0.3, 1.0) 選取",
+        "108.1s",
+        "-0.0753",
+    )
+    check_docs = [ah_path, ROOT / "FINAL_FREEZE.md"] + sorted((ROOT / "reports").glob("CLARITY_*.md"))
+    for dp in check_docs:
+        txt = dp.read_text(encoding="utf-8")
+        for bad in forbidden:
+            assert bad not in txt, f"Forbidden stale string '{bad}' found in {dp.relative_to(ROOT)}"
+

@@ -1,0 +1,157 @@
+{
+  "manifest_version": "1.0-agent-transfer",
+  "frozen_date": "2026-12-21",
+  "status": "RESEARCH_FROZEN",
+  "anchors": {
+    "branch": "experiments-cthou",
+    "starting_commit": "e354f2a",
+    "pre_eval_commit": "7fda3a4602ecadd2c1be32e3c5587b3c443889d9",
+    "initial_freeze_commit": "f3aed57947845ef49f685b2c80b731c101a0c928",
+    "teammate_reference_readonly": "origin/experiments-cpoe@2c25b22",
+    "folds_file": "outputs/handoff/folds_url_5fold.csv",
+    "folds_git_blob_sha": "93db904fd6353bc6d8b4413ada79cf6683c9b410",
+    "eval_csv_blind_sha256": "8d70692c262985819c8d08e59e5e11b4ed984fd951aa4a2c016cf5439bfb374e",
+    "eval_gold_sha256": "d452123c7afdd62a20aa84157572dec0a5559260055a4577376c46aed9b11fba",
+    "eval_gold_source": "CSE-UOI task1_eval_labels.txt (commit 5d62a9b5cc865027588fed1ecddf484b4bf05190)",
+    "eval_provenance": "public-label offline reevaluation (NOT official leaderboard submission)"
+  },
+  "contracts": {
+    "class_order": ["Clear Reply", "Ambivalent", "Clear Non-Reply"],
+    "encoder_protocol": "sel",
+    "uid_mapping": {
+      "train_oof": "train_0000..train_3447 (matches origin/experiments-cpoe 1:1)",
+      "dev_to_cpoe_join_rule": "dev_probs_locked.csv uses dev_0000..dev_0307; origin/experiments-cpoe uses test_0000..test_0307 (same 0..307 order; map 'dev_' -> 'test_' before join)",
+      "eval_237": "eval_0000..eval_0236 (matches origin/experiments-cpoe 1:1)"
+    },
+    "eval_text_drift": {
+      "iq_leading_newline": "211/237",
+      "ia_leading_newline": "231/237",
+      "ia_speaker_prefix_match": "237/237",
+      "eval_question_order_range": [0, 2],
+      "train_question_order_range": [1, 73],
+      "eval_answer_words_median_cleaned": 57.0,
+      "eval_answer_words_p90_cleaned": 358.0,
+      "eval_answer_words_median_raw": 59.0,
+      "eval_answer_words_p90_raw": 360.0
+    },
+    "eval_turn_grouping": "(url_key, interview_answer_clean) — never question_order",
+    "eval_turn_denominators": {
+      "rows": 237,
+      "urls": 43,
+      "turns": 191,
+      "strict_mixed_turns": 0,
+      "strict_same_turns": 43,
+      "single_turns": 148
+    }
+  },
+  "code_verified_formulas": {
+    "ensemble_raw": "0.35 * P_l3b_lr9to3 + 0.40 * P_deberta_ce9to3_pair + 0.25 * P_roberta_ce9to3_pair (NOT a 9-model average; prediction_alignment.py L244-245)",
+    "base9_models": [
+      "l2_lgbm",
+      "l3a_lr3",
+      "l3b_lr9to3",
+      "roberta_ce3",
+      "roberta_ce9to3",
+      "roberta_ce9to3_pair",
+      "roberta_ev_ce9to3_pair",
+      "deberta_ce3",
+      "deberta_ce9to3_pair"
+    ],
+    "base9_role": "All 9 models are required mainly for b9_vote_entropy and b9_disagreement_rate in X_base (build_error_matrix.py L151-203); roberta_ev_ce9to3_pair also requires BAAI/bge-base-en-v1.5 evidence_answer.",
+    "x_base_dims": 18,
+    "m9_dims": 36,
+    "m9_blocks": "sg43(3) + d0(3) + Llama_16_RCN(16) + Qwen_suff(4) + Qwen_ns(3) + E1_sib(7)",
+    "m10_dims": 57,
+    "m10_minus_m9_diff": "p_sg42 (3d) + X_base (18d) = 21 dims",
+    "f4b_locked_recipe": {
+      "c_selection_metric": "OOF Macro-F1 (metrics_p6.py nested_url_cv_fit_predict)",
+      "lr_c_grid": [0.03, 0.1, 0.3, 1.0],
+      "locked_full_train_C": 0.3,
+      "locked_e2u_C": 0.3,
+      "locked_e3u_C": 1.0,
+      "diagnostic_nll_cv_C": 0.03,
+      "diagnostic_artifact": "outputs/phase6_final/f4b_lr_coefficients.json",
+      "e1_e3_coupling": "E3 col 14 sib_ml_cr_gap_to_max uses E1 P(Clear Reply); decoupled diagnostic achieves OOF=0.6949 / Dev=0.7832 / Disj=0.8126"
+    },
+    "f6_gating_recipe": {
+      "formula": "P_F6(x) = g(u) * P_M9(x) + (1 - g(u)) * P_E1(x)",
+      "reg": 0.5,
+      "gate_sigmoid_b": 0.883208,
+      "eval_g_range": [0.8808, 0.8841],
+      "eval_g_mean": 0.8829,
+      "eval_g_std": 0.00067,
+      "attribution_note": "Eval 237 Macro-F1=0.8058 belongs to F6 (~0.883*M9 + 0.117*E1), NOT standalone M9."
+    },
+    "unavailable_theoretical_retrain_scope": "Dev in track3_neural_pairwise.py used 1 Full-Train run per arm (seed=42), NOT 5-fold ensemble. Reconstructing Eval neural preds while reusing Train OOF npz theoretically requires 6 Full-Train neural runs + L2/L3a/L3b + BAAI/bge-base-en-v1.5 (NOT 36 runs), still excluded by Research Scope Freeze and weight non-identity."
+  },
+  "models": {
+    "majority_ambivalent": {"oof_f1": 0.2478, "dev_f1": 0.2672, "disj_f1": 0.2646, "eval_f1": 0.2203, "eval_status": "locked"},
+    "tfidf_lr": {"oof_f1": 0.488, "dev_f1": 0.4072, "disj_f1": 0.3989, "eval_f1": 0.4886, "eval_status": "locked"},
+    "M1_sg43_sel_raw": {"oof_f1": 0.6641, "dev_f1": 0.6868, "disj_f1": 0.7194, "eval_f1": 0.7793, "eval_status": "locked"},
+    "M2_d0_sel_raw": {"oof_f1": 0.6738, "dev_f1": 0.6772, "disj_f1": 0.646, "eval_f1": 0.7172, "eval_status": "locked"},
+    "M3a_sg43_d0_avg_raw": {"oof_f1": 0.6817, "dev_f1": 0.6741, "disj_f1": 0.6695, "eval_f1": 0.7617, "eval_status": "locked"},
+    "E2u_llama_concepts_lr": {"oof_f1": 0.587, "dev_f1": 0.6429, "disj_f1": 0.6777, "eval_f1": 0.7139, "eval_status": "locked"},
+    "our_qwen_exp1_direct": {"oof_f1": null, "dev_f1": 0.652, "disj_f1": 0.6737, "eval_f1": 0.7685, "eval_status": "locked"},
+    "our_qwen_exp3_evidence": {"oof_f1": 0.6492, "dev_f1": 0.7045, "disj_f1": 0.7282, "eval_f1": 0.8035, "eval_status": "locked"},
+    "E3u_qwen_evid_sib_lr": {"oof_f1": 0.5492, "dev_f1": 0.5972, "disj_f1": 0.5183, "eval_f1": 0.6929, "eval_status": "locked"},
+    "M_llm_only_pure_no_enc_sib": {"oof_f1": 0.6667, "dev_f1": 0.7128, "disj_f1": 0.7455, "eval_f1": null, "eval_status": "not_in_locked_eval"},
+    "our_arch_c_nested_clean": {"oof_f1": 0.6741, "dev_f1": 0.7259, "disj_f1": 0.7542, "eval_f1": null, "eval_status": "unavailable"},
+    "M6_archc_plus_llama_concepts": {"oof_f1": 0.6936, "dev_f1": 0.7649, "disj_f1": 0.8267, "eval_f1": null, "eval_status": "unavailable"},
+    "M9_unified_no_ourbase": {"oof_f1": 0.6991, "dev_f1": 0.7488, "disj_f1": 0.8003, "eval_f1": null, "eval_status": "internal_to_F6_not_standalone_locked"},
+    "M10_unified_full": {"oof_f1": 0.7043, "dev_f1": 0.7753, "disj_f1": 0.8212, "eval_f1": null, "eval_status": "unavailable"},
+    "F1_avg_3exp_E1_E2_E3": {"oof_f1": 0.6832, "dev_f1": 0.7354, "disj_f1": 0.773, "eval_f1": 0.7808, "eval_status": "locked"},
+    "F2_fixed_poe_3exp_CPoE": {"oof_f1": 0.7, "dev_f1": 0.7435, "disj_f1": 0.7549, "eval_f1": 0.7767, "eval_status": "locked"},
+    "F3_weighted_temp_poe": {"oof_f1": 0.7037, "dev_f1": 0.7462, "disj_f1": 0.7572, "eval_f1": null, "eval_status": "not_in_locked_eval"},
+    "F4b_lr_stack_expert_probs": {"oof_f1": 0.6932, "dev_f1": 0.792, "disj_f1": 0.8307, "eval_f1": 0.796, "eval_status": "locked"},
+    "F6_conditional_gating": {"oof_f1": 0.705, "dev_f1": 0.7631, "disj_f1": 0.801, "eval_f1": 0.8058, "eval_status": "locked"}
+  },
+  "drop_in_assets": [
+    "AGENT_HANDOFF.md",
+    "outputs/phase6_final/portable/oof_probs_locked.csv",
+    "outputs/phase6_final/portable/dev_probs_locked.csv",
+    "outputs/phase6_final/portable/frozen_eval_predictions.csv",
+    "outputs/phase6_final/portable/frozen_eval_probs.csv",
+    "outputs/phase6_final/portable/eval_features_numeric_only.csv",
+    "outputs/phase6_final/portable/f4b_model_params.json",
+    "outputs/phase6_final/portable/f6_model_params.json",
+    "experiments/phase5_llm/prompts.py"
+  ],
+  "gotchas": [
+    "dev_probs_locked.csv uses dev_0000..dev_0307 while origin/experiments-cpoe uses test_0000..test_0307.",
+    "ALL Eval 237 paired URL-bootstrap 95% CIs cross 0 (43 URLs); do NOT claim statistically significant Macro-F1 superiority on Eval.",
+    "F4b/F6/M10 are Tier 3 conditional on val-selected upstream sel encoders (SG43 +0.0316, D0 +0.0195), NOT end-to-end zero-leak.",
+    "F6 collapses to near-constant ~0.883*M9 + 0.117*E1; do NOT describe as adaptive dynamic gating.",
+    "25% routed rows triggers 32.4% turns, 36.9% Qwen completion tokens, and 36.7% Qwen measured latency (excl. base encoder).",
+    "Dev 308 and Disjoint 190 are non-independent; 56-URL Train resampling draws median 665 rows (vs Dev 308 rows).",
+    "expert_ablation.csv single-expert rows apply a meta-LR wrapper; unified_scoreboard.csv reports raw expert scores."
+  ],
+  "negative_results": [
+    "Dynamic gating collapsed to near-constant blend (F6 sigmoid(b)=0.8832).",
+    "F1 + prior intercept shift gave Dev delta 0.0000.",
+    "Scalar weighted average hurt Dev (-0.0151).",
+    "E3u alone has OOF CNR recall=0.1685 (Disjoint 0.0000).",
+    "Retrained sibling-swap understates sub-question reliance; pair with fixed-model swap."
+  ],
+  "cli_commands": {
+    "cached": "python experiments/phase6_final/cli.py --mode cached",
+    "verify": "python experiments/phase6_final/cli.py --mode verify",
+    "reproduce_f4b": "python experiments/phase6_final/cli.py --mode reproduce-f4b",
+    "figures": "python experiments/phase6_final/cli.py --mode figures"
+  },
+  "recommended_reading_order": {
+    "ai_agent": [
+      "AGENT_HANDOFF.md",
+      "outputs/phase6_final/agent_transfer_manifest.json",
+      "outputs/phase6_final/unified_scoreboard.csv",
+      "outputs/phase6_final/statistical_tests.csv",
+      "outputs/phase6_final/portable/"
+    ],
+    "human_teammate": [
+      "reports/CLARITY_FINAL_HANDOFF.md",
+      "reports/CLARITY_FINAL_RESEARCH_REPORT.md",
+      "reports/CLARITY_MODEL_CARDS.md",
+      "reports/CLARITY_PRESENTATION_KIT.md",
+      "reports/CLARITY_FINAL_AUDIT.md"
+    ]
+  }
+}
