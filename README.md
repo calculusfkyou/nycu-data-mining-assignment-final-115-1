@@ -84,6 +84,26 @@
 - Dev 和 train 有 39 個 URL 重疊。
 - CPoE 和 D0 都只跑了一個 seed。
 
+### 延伸（隊友分支 `experiments-cthou`，未合併進 main）
+
+隊友在 `experiments-cthou` 分支以本分支的 CPoE 為基礎往下做。
+
+**做法**：把三組「專家」的預測機率交給 LR，從資料學融合權重（F4b、F6）。三組專家是：
+- SG43 加 D0 的 encoder
+- 本分支的 Llama 概念專家
+- 新加入的 Qwen3.5-9B 證據特徵
+
+**他們報告的 Eval Task 1 分數**（本分支沒有重算）：
+- F6：.806
+- F4b：.796
+- 只用 Qwen 證據：.804
+
+**解讀時請注意**：
+- Eval 上所有成對比較的 CI 都跨 0，分數差異沒有統計顯著性。
+- F4b 和 F6 的上游 encoder 是依 validation 選 epoch 的預測，不是端到端無洩漏的設定。
+
+詳見該分支的 `FINAL_FREEZE.md`。
+
 ---
 
 ## 3. 如何重現
